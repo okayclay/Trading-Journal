@@ -1,0 +1,61 @@
+{
+    "positions": [
+        {
+            "instrument": "USD_JPY",
+            "long": {
+                "units": "0",
+                "pl": "-7091.3214",
+                "resettablePL": "-7091.3214",
+                "financing": "418.1549",
+                "dividendAdjustment": "0.0000",
+                "guaranteedExecutionFees": "0.0000",
+                "unrealizedPL": "0.0000"
+            },
+            "short": {
+                "units": "0",
+                "pl": "-299.7050",
+                "resettablePL": "-299.7050",
+                "financing": "-201.7351",
+                "dividendAdjustment": "0.0000",
+                "guaranteedExecutionFees": "0.0000",
+                "unrealizedPL": "0.0000"
+            },
+            "pl": "-7391.0264",
+            "resettablePL": "-7391.0264",
+            "financing": "216.4198",
+            "commission": "0.0000",
+            "dividendAdjustment": "0.0000",
+            "guaranteedExecutionFees": "0.0000",
+            "unrealizedPL": "0.0000"
+        },
+        {
+            "instrument": "EUR_USD",
+            "long": {
+                "units": "0",
+                "pl": "-1870.9700",
+                "resettablePL": "-1870.9700",
+                "financing": "-62.6773",
+                "dividendAdjustment": "0.0000",
+                "guaranteedExecutionFees": "0.0000",
+                "unrealizedPL": "0.0000"
+            },
+            "short": {
+                "units": "0",
+                "pl": "16233.8668",
+                "resettablePL": "16233.8668",
+                "financing": "114.2155",
+                "dividendAdjustment": "0.0000",
+                "guaranteedExecutionFees": "0.0000",
+                "unrealizedPL": "0.0000"
+            },
+            "pl": "14362.8968",
+            "resettablePL": "14362.8968",
+            "financing": "51.5382",
+            "commission": "0.0000",
+            "dividendAdjustment": "0.0000",
+            "guaranteedExecutionFees": "0.0000",
+            "unrealizedPL": "0.0000"
+        }
+    ],
+    "lastTransactionID": "1059"
+}

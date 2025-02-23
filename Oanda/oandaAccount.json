@@ -1,0 +1,2594 @@
+{
+    "transactions": [
+        {
+            "id": "979",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "979",
+            "requestID": "5609775166226903656",
+            "time": "2025-02-17T12:25:55.323431877Z",
+            "type": "MARKET_ORDER",
+            "instrument": "USD_JPY",
+            "units": "-20000",
+            "timeInForce": "FOK",
+            "positionFill": "DEFAULT",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "980",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "979",
+            "requestID": "5609775166226903656",
+            "time": "2025-02-17T12:25:55.323431877Z",
+            "type": "ORDER_FILL",
+            "orderID": "979",
+            "instrument": "USD_JPY",
+            "units": "-20000",
+            "requestedUnits": "-20000",
+            "price": "151.453",
+            "pl": "0.0000",
+            "quotePL": "0",
+            "financing": "0.0000",
+            "baseFinancing": "0",
+            "commission": "0.0000",
+            "accountBalance": "99960.2099",
+            "gainQuoteHomeConversionFactor": "0.006569326219",
+            "lossQuoteHomeConversionFactor": "0.006635349598",
+            "guaranteedExecutionFee": "0.0000",
+            "quoteGuaranteedExecutionFee": "0",
+            "halfSpreadCost": "1.1224",
+            "fullVWAP": "151.453",
+            "reason": "MARKET_ORDER",
+            "tradeOpened": {
+                "price": "151.453",
+                "tradeID": "980",
+                "units": "-20000",
+                "guaranteedExecutionFee": "0.0000",
+                "quoteGuaranteedExecutionFee": "0",
+                "halfSpreadCost": "1.1224",
+                "initialMarginRequired": "1000.0000",
+                "guaranteedExecutionFeeHomeConversionCost": "0.00000000000000"
+            },
+            "fullPrice": {
+                "closeoutBid": "151.443",
+                "closeoutAsk": "151.480",
+                "timestamp": "2025-02-17T12:25:55.308515658Z",
+                "bids": [
+                    {
+                        "price": "151.453",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "151.452",
+                        "liquidity": "2500000"
+                    },
+                    {
+                        "price": "151.450",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "151.447",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "151.445",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "151.443",
+                        "liquidity": "10000000"
+                    }
+                ],
+                "asks": [
+                    {
+                        "price": "151.470",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "151.471",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "151.472",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "151.474",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "151.476",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "151.478",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "151.480",
+                        "liquidity": "10000000"
+                    }
+                ]
+            },
+            "homeConversionFactors": {
+                "gainQuoteHome": {
+                    "factor": "0.00656932621910"
+                },
+                "lossQuoteHome": {
+                    "factor": "0.00663534959818"
+                },
+                "gainBaseHome": {
+                    "factor": "1"
+                },
+                "lossBaseHome": {
+                    "factor": "1"
+                }
+            },
+            "plHomeConversionCost": "0.00000000000000",
+            "baseFinancingHomeConversionCost": "0",
+            "guaranteedExecutionFeeHomeConversionCost": "0.00000000000000",
+            "homeConversionCost": "0.00000000000000"
+        },
+        {
+            "id": "981",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "981",
+            "requestID": "3592162533189929345",
+            "time": "2025-02-17T12:26:01.251984447Z",
+            "type": "STOP_LOSS_ORDER",
+            "tradeID": "980",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "price": "152.050",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "982",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "982",
+            "requestID": "6204250317105411326",
+            "time": "2025-02-17T12:26:10.265754209Z",
+            "type": "TAKE_PROFIT_ORDER",
+            "tradeID": "980",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "price": "149.578",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "983",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "982",
+            "requestID": "6204250317105411326",
+            "time": "2025-02-17T12:26:10.265754209Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "981",
+            "replacedByOrderID": "984",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "984",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "982",
+            "requestID": "6204250317105411326",
+            "time": "2025-02-17T12:26:10.265754209Z",
+            "type": "STOP_LOSS_ORDER",
+            "tradeID": "980",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "price": "152.050",
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "981",
+            "cancellingTransactionID": "983"
+        },
+        {
+            "id": "985",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "985",
+            "requestID": "6204250317201882260",
+            "time": "2025-02-17T12:26:33.699128543Z",
+            "type": "MARKET_ORDER",
+            "instrument": "EUR_USD",
+            "units": "567283",
+            "timeInForce": "FOK",
+            "positionFill": "DEFAULT",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "986",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "985",
+            "requestID": "6204250317201882260",
+            "time": "2025-02-17T12:26:33.699128543Z",
+            "type": "ORDER_FILL",
+            "orderID": "985",
+            "instrument": "EUR_USD",
+            "units": "567283",
+            "requestedUnits": "567283",
+            "price": "1.04780",
+            "pl": "0.0000",
+            "quotePL": "0",
+            "financing": "0.0000",
+            "baseFinancing": "0",
+            "commission": "0.0000",
+            "accountBalance": "99960.2099",
+            "gainQuoteHomeConversionFactor": "1",
+            "lossQuoteHomeConversionFactor": "1",
+            "guaranteedExecutionFee": "0.0000",
+            "quoteGuaranteedExecutionFee": "0",
+            "halfSpreadCost": "48.2191",
+            "fullVWAP": "1.04780",
+            "reason": "MARKET_ORDER",
+            "tradeOpened": {
+                "price": "1.04780",
+                "tradeID": "986",
+                "units": "567283",
+                "guaranteedExecutionFee": "0.0000",
+                "quoteGuaranteedExecutionFee": "0",
+                "halfSpreadCost": "48.2191",
+                "initialMarginRequired": "11887.0749",
+                "guaranteedExecutionFeeHomeConversionCost": "0"
+            },
+            "fullPrice": {
+                "closeoutBid": "1.04754",
+                "closeoutAsk": "1.04789",
+                "timestamp": "2025-02-17T12:26:32.711340284Z",
+                "bids": [
+                    {
+                        "price": "1.04763",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04762",
+                        "liquidity": "2500000"
+                    },
+                    {
+                        "price": "1.04761",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04760",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "1.04757",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "1.04754",
+                        "liquidity": "10000000"
+                    }
+                ],
+                "asks": [
+                    {
+                        "price": "1.04780",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04781",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04782",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04783",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04784",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "1.04786",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "1.04789",
+                        "liquidity": "10000000"
+                    }
+                ]
+            },
+            "homeConversionFactors": {
+                "gainQuoteHome": {
+                    "factor": "1"
+                },
+                "lossQuoteHome": {
+                    "factor": "1"
+                },
+                "gainBaseHome": {
+                    "factor": "1.04248140"
+                },
+                "lossBaseHome": {
+                    "factor": "1.05295860"
+                }
+            },
+            "plHomeConversionCost": "0",
+            "baseFinancingHomeConversionCost": "0.00000000",
+            "guaranteedExecutionFeeHomeConversionCost": "0",
+            "homeConversionCost": "0.00000000"
+        },
+        {
+            "id": "987",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "987",
+            "requestID": "4745084037952808472",
+            "time": "2025-02-17T12:26:38.701638996Z",
+            "type": "STOP_LOSS_ORDER",
+            "tradeID": "986",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "price": "1.04563",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "988",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "988",
+            "requestID": "6204250317243826151",
+            "time": "2025-02-17T12:26:43.459788286Z",
+            "type": "TAKE_PROFIT_ORDER",
+            "tradeID": "986",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "price": "1.05329",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "989",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "988",
+            "requestID": "6204250317243826151",
+            "time": "2025-02-17T12:26:43.459788286Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "987",
+            "replacedByOrderID": "990",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "990",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "988",
+            "requestID": "6204250317243826151",
+            "time": "2025-02-17T12:26:43.459788286Z",
+            "type": "STOP_LOSS_ORDER",
+            "tradeID": "986",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "price": "1.04563",
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "987",
+            "cancellingTransactionID": "989"
+        },
+        {
+            "id": "991",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "991",
+            "time": "2025-02-17T22:00:00.000000000Z",
+            "type": "DAILY_FINANCING",
+            "financing": "-46.4983",
+            "accountBalance": "99913.7116",
+            "positionFinancings": [
+                {
+                    "instrument": "EUR_USD",
+                    "financing": "-43.7202",
+                    "baseFinancing": "-41.49714000000000",
+                    "accountFinancingMode": "DAILY_INSTRUMENT",
+                    "homeConversionFactors": {
+                        "gainQuoteHome": null,
+                        "lossQuoteHome": null,
+                        "gainBaseHome": {
+                            "factor": "1.04308835"
+                        },
+                        "lossBaseHome": {
+                            "factor": "1.05357165"
+                        }
+                    },
+                    "openTradeFinancings": [
+                        {
+                            "tradeID": "986",
+                            "financing": "-43.7202",
+                            "baseFinancing": "-41.49714000000000",
+                            "financingRate": "-0.0267",
+                            "baseHomeConversionCost": "-0.21377874128100",
+                            "homeConversionCost": "-0.21377874128100"
+                        }
+                    ],
+                    "baseHomeConversionCost": "-0.21377874128100",
+                    "homeConversionCost": "-0.21377874128100"
+                },
+                {
+                    "instrument": "USD_JPY",
+                    "financing": "-2.7781",
+                    "baseFinancing": "-2.77808219178082",
+                    "accountFinancingMode": "DAILY_INSTRUMENT",
+                    "homeConversionFactors": {
+                        "gainQuoteHome": null,
+                        "lossQuoteHome": null,
+                        "gainBaseHome": {
+                            "factor": "1"
+                        },
+                        "lossBaseHome": {
+                            "factor": "1"
+                        }
+                    },
+                    "openTradeFinancings": [
+                        {
+                            "tradeID": "980",
+                            "financing": "-2.7781",
+                            "baseFinancing": "-2.77808219178082",
+                            "financingRate": "-0.0507",
+                            "baseHomeConversionCost": "0.00000000000000",
+                            "homeConversionCost": "0.00000000000000"
+                        }
+                    ],
+                    "baseHomeConversionCost": "0.00000000000000",
+                    "homeConversionCost": "0.00000000000000"
+                }
+            ],
+            "baseHomeConversionCost": "-0.21377874128100",
+            "homeConversionCost": "-0.21377874128100"
+        },
+        {
+            "id": "992",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "992",
+            "time": "2025-02-18T03:52:20.300932779Z",
+            "type": "ORDER_FILL",
+            "orderID": "984",
+            "instrument": "USD_JPY",
+            "units": "20000",
+            "requestedUnits": "20000",
+            "price": "152.050",
+            "pl": "-78.9241",
+            "quotePL": "-11940.000",
+            "financing": "0.0000",
+            "baseFinancing": "0.00000000000000",
+            "commission": "0.0000",
+            "accountBalance": "99834.7875",
+            "gainQuoteHomeConversionFactor": "0.006544287419",
+            "lossQuoteHomeConversionFactor": "0.006610059152",
+            "guaranteedExecutionFee": "0.0000",
+            "quoteGuaranteedExecutionFee": "0",
+            "halfSpreadCost": "1.1839",
+            "fullVWAP": "152.050",
+            "reason": "STOP_LOSS_ORDER",
+            "tradesClosed": [
+                {
+                    "tradeID": "980",
+                    "units": "20000",
+                    "realizedPL": "-78.9241",
+                    "financing": "0.0000",
+                    "baseFinancing": "0.00000000000000",
+                    "price": "152.050",
+                    "guaranteedExecutionFee": "0.0000",
+                    "quoteGuaranteedExecutionFee": "0",
+                    "halfSpreadCost": "1.1839",
+                    "plHomeConversionCost": "-0.38800861058700",
+                    "baseFinancingHomeConversionCost": "0.00000000000000",
+                    "guaranteedExecutionFeeHomeConversionCost": "0.00000000000000",
+                    "homeConversionCost": "-0.38800861058700"
+                }
+            ],
+            "fullPrice": {
+                "closeoutBid": "152.022",
+                "closeoutAsk": "152.060",
+                "timestamp": "2025-02-18T03:52:20.300932779Z",
+                "bids": [
+                    {
+                        "price": "152.032",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "152.031",
+                        "liquidity": "2500000"
+                    },
+                    {
+                        "price": "152.029",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "152.026",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "152.024",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "152.022",
+                        "liquidity": "10000000"
+                    }
+                ],
+                "asks": [
+                    {
+                        "price": "152.050",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "152.051",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "152.052",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "152.054",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "152.056",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "152.058",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "152.060",
+                        "liquidity": "10000000"
+                    }
+                ]
+            },
+            "homeConversionFactors": {
+                "gainQuoteHome": {
+                    "factor": "0.00654428741909"
+                },
+                "lossQuoteHome": {
+                    "factor": "0.00661005915195"
+                },
+                "gainBaseHome": {
+                    "factor": "1"
+                },
+                "lossBaseHome": {
+                    "factor": "1"
+                }
+            },
+            "plHomeConversionCost": "-0.38800861058700",
+            "baseFinancingHomeConversionCost": "0.00000000000000",
+            "guaranteedExecutionFeeHomeConversionCost": "0.00000000000000",
+            "homeConversionCost": "-0.38800861058700"
+        },
+        {
+            "id": "993",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "992",
+            "time": "2025-02-18T03:52:20.300932779Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "982",
+            "reason": "LINKED_TRADE_CLOSED",
+            "closedTradeID": "980",
+            "tradeCloseTransactionID": "992"
+        },
+        {
+            "id": "994",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "994",
+            "requestID": "5609775406965447351",
+            "time": "2025-02-18T04:22:31.199810635Z",
+            "type": "MARKET_ORDER",
+            "instrument": "USD_JPY",
+            "units": "50000",
+            "timeInForce": "FOK",
+            "positionFill": "DEFAULT",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "995",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "994",
+            "requestID": "5609775406965447351",
+            "time": "2025-02-18T04:22:31.199810635Z",
+            "type": "ORDER_FILL",
+            "orderID": "994",
+            "instrument": "USD_JPY",
+            "units": "50000",
+            "requestedUnits": "50000",
+            "price": "152.071",
+            "pl": "0.0000",
+            "quotePL": "0",
+            "financing": "0.0000",
+            "baseFinancing": "0",
+            "commission": "0.0000",
+            "accountBalance": "99834.7875",
+            "gainQuoteHomeConversionFactor": "0.006543362125",
+            "lossQuoteHomeConversionFactor": "0.006609124558",
+            "guaranteedExecutionFee": "0.0000",
+            "quoteGuaranteedExecutionFee": "0",
+            "halfSpreadCost": "2.7949",
+            "fullVWAP": "152.071",
+            "reason": "MARKET_ORDER",
+            "tradeOpened": {
+                "price": "152.071",
+                "tradeID": "995",
+                "units": "50000",
+                "guaranteedExecutionFee": "0.0000",
+                "quoteGuaranteedExecutionFee": "0",
+                "halfSpreadCost": "2.7949",
+                "initialMarginRequired": "2500.0000",
+                "guaranteedExecutionFeeHomeConversionCost": "0.00000000000000"
+            },
+            "fullPrice": {
+                "closeoutBid": "152.044",
+                "closeoutAsk": "152.081",
+                "timestamp": "2025-02-18T04:22:29.171691685Z",
+                "bids": [
+                    {
+                        "price": "152.054",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "152.053",
+                        "liquidity": "2500000"
+                    },
+                    {
+                        "price": "152.051",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "152.048",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "152.046",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "152.044",
+                        "liquidity": "10000000"
+                    }
+                ],
+                "asks": [
+                    {
+                        "price": "152.071",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "152.072",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "152.073",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "152.075",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "152.077",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "152.079",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "152.081",
+                        "liquidity": "10000000"
+                    }
+                ]
+            },
+            "homeConversionFactors": {
+                "gainQuoteHome": {
+                    "factor": "0.00654336212484"
+                },
+                "lossQuoteHome": {
+                    "factor": "0.00660912455826"
+                },
+                "gainBaseHome": {
+                    "factor": "1"
+                },
+                "lossBaseHome": {
+                    "factor": "1"
+                }
+            },
+            "plHomeConversionCost": "0.00000000000000",
+            "baseFinancingHomeConversionCost": "0",
+            "guaranteedExecutionFeeHomeConversionCost": "0.00000000000000",
+            "homeConversionCost": "0.00000000000000"
+        },
+        {
+            "id": "996",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "996",
+            "requestID": "2241082885854903376",
+            "time": "2025-02-18T04:23:10.404536832Z",
+            "type": "TAKE_PROFIT_ORDER",
+            "tradeID": "995",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "price": "152.961",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "997",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "997",
+            "requestID": "6204250557974043628",
+            "time": "2025-02-18T04:23:18.707623099Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "996",
+            "replacedByOrderID": "998",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "998",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "997",
+            "requestID": "6204250557974043628",
+            "time": "2025-02-18T04:23:18.707623099Z",
+            "type": "TAKE_PROFIT_ORDER",
+            "tradeID": "995",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "price": "152.961",
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "996",
+            "cancellingTransactionID": "997"
+        },
+        {
+            "id": "999",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "997",
+            "requestID": "6204250557974043628",
+            "time": "2025-02-18T04:23:18.707623099Z",
+            "type": "STOP_LOSS_ORDER",
+            "tradeID": "995",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "price": "151.042",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "1000",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1000",
+            "requestID": "2241082885913625340",
+            "time": "2025-02-18T04:23:24.205405581Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "998",
+            "replacedByOrderID": "1001",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "1001",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1000",
+            "requestID": "2241082885913625340",
+            "time": "2025-02-18T04:23:24.205405581Z",
+            "type": "TAKE_PROFIT_ORDER",
+            "tradeID": "995",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "price": "153.419",
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "998",
+            "cancellingTransactionID": "1000"
+        },
+        {
+            "id": "1002",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1000",
+            "requestID": "2241082885913625340",
+            "time": "2025-02-18T04:23:24.205405581Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "999",
+            "replacedByOrderID": "1003",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "1003",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1000",
+            "requestID": "2241082885913625340",
+            "time": "2025-02-18T04:23:24.205405581Z",
+            "type": "STOP_LOSS_ORDER",
+            "tradeID": "995",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "price": "151.042",
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "999",
+            "cancellingTransactionID": "1002"
+        },
+        {
+            "id": "1004",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1004",
+            "time": "2025-02-18T04:38:50.663998499Z",
+            "type": "ORDER_FILL",
+            "orderID": "990",
+            "instrument": "EUR_USD",
+            "units": "-567283",
+            "requestedUnits": "-567283",
+            "price": "1.04563",
+            "pl": "-1231.0041",
+            "quotePL": "-1231.00411",
+            "financing": "0.0000",
+            "baseFinancing": "0.00000000000000",
+            "commission": "0.0000",
+            "accountBalance": "98603.7834",
+            "gainQuoteHomeConversionFactor": "1",
+            "lossQuoteHomeConversionFactor": "1",
+            "guaranteedExecutionFee": "0.0000",
+            "quoteGuaranteedExecutionFee": "0",
+            "halfSpreadCost": "45.3826",
+            "fullVWAP": "1.04563",
+            "reason": "STOP_LOSS_ORDER",
+            "tradesClosed": [
+                {
+                    "tradeID": "986",
+                    "units": "-567283",
+                    "realizedPL": "-1231.0041",
+                    "financing": "0.0000",
+                    "baseFinancing": "0.00000000000000",
+                    "price": "1.04563",
+                    "guaranteedExecutionFee": "0.0000",
+                    "quoteGuaranteedExecutionFee": "0",
+                    "halfSpreadCost": "45.3826",
+                    "plHomeConversionCost": "0.00000",
+                    "baseFinancingHomeConversionCost": "0.00000000000000",
+                    "guaranteedExecutionFeeHomeConversionCost": "0",
+                    "homeConversionCost": "0.00000000000000"
+                }
+            ],
+            "fullPrice": {
+                "closeoutBid": "1.04554",
+                "closeoutAsk": "1.04588",
+                "timestamp": "2025-02-18T04:38:50.663998499Z",
+                "bids": [
+                    {
+                        "price": "1.04563",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04562",
+                        "liquidity": "2500000"
+                    },
+                    {
+                        "price": "1.04561",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04560",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "1.04557",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "1.04554",
+                        "liquidity": "10000000"
+                    }
+                ],
+                "asks": [
+                    {
+                        "price": "1.04579",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04580",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04581",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04582",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04583",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "1.04585",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "1.04588",
+                        "liquidity": "10000000"
+                    }
+                ]
+            },
+            "homeConversionFactors": {
+                "gainQuoteHome": {
+                    "factor": "1"
+                },
+                "lossQuoteHome": {
+                    "factor": "1"
+                },
+                "gainBaseHome": {
+                    "factor": "1.04048145"
+                },
+                "lossBaseHome": {
+                    "factor": "1.05093855"
+                }
+            },
+            "plHomeConversionCost": "0.00000",
+            "baseFinancingHomeConversionCost": "0.00000000000000",
+            "guaranteedExecutionFeeHomeConversionCost": "0",
+            "homeConversionCost": "0.00000000000000"
+        },
+        {
+            "id": "1005",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1004",
+            "time": "2025-02-18T04:38:50.663998499Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "988",
+            "reason": "LINKED_TRADE_CLOSED",
+            "closedTradeID": "986",
+            "tradeCloseTransactionID": "1004"
+        },
+        {
+            "id": "1006",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1006",
+            "requestID": "6204250689866834666",
+            "time": "2025-02-18T13:07:23.308190316Z",
+            "type": "MARKET_ORDER",
+            "instrument": "EUR_USD",
+            "units": "-567283",
+            "timeInForce": "FOK",
+            "positionFill": "DEFAULT",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "1007",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1006",
+            "requestID": "6204250689866834666",
+            "time": "2025-02-18T13:07:23.308190316Z",
+            "type": "ORDER_FILL",
+            "orderID": "1006",
+            "instrument": "EUR_USD",
+            "units": "-567283",
+            "requestedUnits": "-567283",
+            "price": "1.04522",
+            "pl": "0.0000",
+            "quotePL": "0",
+            "financing": "0.0000",
+            "baseFinancing": "0",
+            "commission": "0.0000",
+            "accountBalance": "98603.7834",
+            "gainQuoteHomeConversionFactor": "1",
+            "lossQuoteHomeConversionFactor": "1",
+            "guaranteedExecutionFee": "0.0000",
+            "quoteGuaranteedExecutionFee": "0",
+            "halfSpreadCost": "42.5462",
+            "fullVWAP": "1.04522",
+            "reason": "MARKET_ORDER",
+            "tradeOpened": {
+                "price": "1.04522",
+                "tradeID": "1007",
+                "units": "-567283",
+                "guaranteedExecutionFee": "0.0000",
+                "quoteGuaranteedExecutionFee": "0",
+                "halfSpreadCost": "42.5462",
+                "initialMarginRequired": "11859.6184",
+                "guaranteedExecutionFeeHomeConversionCost": "0"
+            },
+            "fullPrice": {
+                "closeoutBid": "1.04513",
+                "closeoutAsk": "1.04546",
+                "timestamp": "2025-02-18T13:07:22.368359859Z",
+                "bids": [
+                    {
+                        "price": "1.04522",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04521",
+                        "liquidity": "2500000"
+                    },
+                    {
+                        "price": "1.04520",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04519",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "1.04516",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "1.04513",
+                        "liquidity": "10000000"
+                    }
+                ],
+                "asks": [
+                    {
+                        "price": "1.04537",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04538",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04539",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04540",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04541",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "1.04543",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "1.04546",
+                        "liquidity": "10000000"
+                    }
+                ]
+            },
+            "homeConversionFactors": {
+                "gainQuoteHome": {
+                    "factor": "1"
+                },
+                "lossQuoteHome": {
+                    "factor": "1"
+                },
+                "gainBaseHome": {
+                    "factor": "1.04007350"
+                },
+                "lossBaseHome": {
+                    "factor": "1.05052650"
+                }
+            },
+            "plHomeConversionCost": "0",
+            "baseFinancingHomeConversionCost": "0.00000000",
+            "guaranteedExecutionFeeHomeConversionCost": "0",
+            "homeConversionCost": "0.00000000"
+        },
+        {
+            "id": "1008",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1008",
+            "requestID": "2241083017798040370",
+            "time": "2025-02-18T13:07:28.791681270Z",
+            "type": "TAKE_PROFIT_ORDER",
+            "tradeID": "1007",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "price": "1.03919",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "1009",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1009",
+            "requestID": "3592162906047838119",
+            "time": "2025-02-18T13:07:37.297297065Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1008",
+            "replacedByOrderID": "1010",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "1010",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1009",
+            "requestID": "3592162906047838119",
+            "time": "2025-02-18T13:07:37.297297065Z",
+            "type": "TAKE_PROFIT_ORDER",
+            "tradeID": "1007",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "price": "1.03919",
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "1008",
+            "cancellingTransactionID": "1009"
+        },
+        {
+            "id": "1011",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1009",
+            "requestID": "3592162906047838119",
+            "time": "2025-02-18T13:07:37.297297065Z",
+            "type": "STOP_LOSS_ORDER",
+            "tradeID": "1007",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "price": "1.04900",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "1012",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1012",
+            "time": "2025-02-18T22:00:00.000000000Z",
+            "type": "DAILY_FINANCING",
+            "financing": "14.6645",
+            "accountBalance": "98618.4479",
+            "positionFinancings": [
+                {
+                    "instrument": "EUR_USD",
+                    "financing": "10.5001",
+                    "baseFinancing": "10.10230000000000",
+                    "accountFinancingMode": "DAILY_INSTRUMENT",
+                    "homeConversionFactors": {
+                        "gainQuoteHome": null,
+                        "lossQuoteHome": null,
+                        "gainBaseHome": {
+                            "factor": "1.03937700"
+                        },
+                        "lossBaseHome": {
+                            "factor": "1.04982300"
+                        }
+                    },
+                    "openTradeFinancings": [
+                        {
+                            "tradeID": "1007",
+                            "financing": "10.5001",
+                            "baseFinancing": "10.10230000000000",
+                            "financingRate": "0.0065",
+                            "baseHomeConversionCost": "-0.05195612890000",
+                            "homeConversionCost": "-0.05195612890000"
+                        }
+                    ],
+                    "baseHomeConversionCost": "-0.05195612890000",
+                    "homeConversionCost": "-0.05195612890000"
+                },
+                {
+                    "instrument": "USD_JPY",
+                    "financing": "4.1644",
+                    "baseFinancing": "4.16438356164384",
+                    "accountFinancingMode": "DAILY_INSTRUMENT",
+                    "homeConversionFactors": {
+                        "gainQuoteHome": null,
+                        "lossQuoteHome": null,
+                        "gainBaseHome": {
+                            "factor": "1"
+                        },
+                        "lossBaseHome": {
+                            "factor": "1"
+                        }
+                    },
+                    "openTradeFinancings": [
+                        {
+                            "tradeID": "995",
+                            "financing": "4.1644",
+                            "baseFinancing": "4.16438356164384",
+                            "financingRate": "0.0304",
+                            "baseHomeConversionCost": "0.00000000000000",
+                            "homeConversionCost": "0.00000000000000"
+                        }
+                    ],
+                    "baseHomeConversionCost": "0.00000000000000",
+                    "homeConversionCost": "0.00000000000000"
+                }
+            ],
+            "baseHomeConversionCost": "-0.05195612890000",
+            "homeConversionCost": "-0.05195612890000"
+        },
+        {
+            "id": "1013",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1013",
+            "requestID": "4745084625850149632",
+            "time": "2025-02-19T03:22:43.722663071Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1001",
+            "reason": "CLIENT_REQUEST"
+        },
+        {
+            "id": "1014",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1014",
+            "requestID": "3592163121263180357",
+            "time": "2025-02-19T03:22:48.934606696Z",
+            "type": "MARKET_ORDER",
+            "instrument": "USD_JPY",
+            "units": "-50000",
+            "timeInForce": "FOK",
+            "positionFill": "REDUCE_ONLY",
+            "reason": "TRADE_CLOSE",
+            "tradeClose": {
+                "units": "50000",
+                "tradeID": "995"
+            }
+        },
+        {
+            "id": "1015",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1014",
+            "requestID": "3592163121263180357",
+            "time": "2025-02-19T03:22:48.934606696Z",
+            "type": "ORDER_FILL",
+            "orderID": "1014",
+            "instrument": "USD_JPY",
+            "units": "-50000",
+            "requestedUnits": "-50000",
+            "price": "151.928",
+            "pl": "-47.2947",
+            "quotePL": "-7150.000",
+            "financing": "0.0000",
+            "baseFinancing": "0.00000000000000",
+            "commission": "0.0000",
+            "accountBalance": "98571.1532",
+            "gainQuoteHomeConversionFactor": "0.006548831593",
+            "lossQuoteHomeConversionFactor": "0.006614648995",
+            "guaranteedExecutionFee": "0.0000",
+            "quoteGuaranteedExecutionFee": "0",
+            "halfSpreadCost": "2.4682",
+            "fullVWAP": "151.928",
+            "reason": "MARKET_ORDER_TRADE_CLOSE",
+            "tradesClosed": [
+                {
+                    "tradeID": "995",
+                    "units": "-50000",
+                    "realizedPL": "-47.2947",
+                    "financing": "0.0000",
+                    "baseFinancing": "0.00000000000000",
+                    "price": "151.928",
+                    "guaranteedExecutionFee": "0.0000",
+                    "quoteGuaranteedExecutionFee": "0",
+                    "halfSpreadCost": "2.4682",
+                    "plHomeConversionCost": "-0.23297421776200",
+                    "baseFinancingHomeConversionCost": "0.00000000000000",
+                    "guaranteedExecutionFeeHomeConversionCost": "0.00000000000000",
+                    "homeConversionCost": "-0.23297421776200"
+                }
+            ],
+            "fullPrice": {
+                "closeoutBid": "151.918",
+                "closeoutAsk": "151.953",
+                "timestamp": "2025-02-19T03:22:47.412716172Z",
+                "bids": [
+                    {
+                        "price": "151.928",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "151.927",
+                        "liquidity": "2500000"
+                    },
+                    {
+                        "price": "151.925",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "151.922",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "151.920",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "151.918",
+                        "liquidity": "10000000"
+                    }
+                ],
+                "asks": [
+                    {
+                        "price": "151.943",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "151.944",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "151.945",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "151.947",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "151.949",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "151.951",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "151.953",
+                        "liquidity": "10000000"
+                    }
+                ]
+            },
+            "homeConversionFactors": {
+                "gainQuoteHome": {
+                    "factor": "0.00654883159251"
+                },
+                "lossQuoteHome": {
+                    "factor": "0.00661464899545"
+                },
+                "gainBaseHome": {
+                    "factor": "1"
+                },
+                "lossBaseHome": {
+                    "factor": "1"
+                }
+            },
+            "plHomeConversionCost": "-0.23297421776200",
+            "baseFinancingHomeConversionCost": "0.00000000000000",
+            "guaranteedExecutionFeeHomeConversionCost": "0.00000000000000",
+            "homeConversionCost": "-0.23297421776200"
+        },
+        {
+            "id": "1016",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1014",
+            "requestID": "3592163121263180357",
+            "time": "2025-02-19T03:22:48.934606696Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1003",
+            "reason": "LINKED_TRADE_CLOSED",
+            "closedTradeID": "995",
+            "tradeCloseTransactionID": "1015"
+        },
+        {
+            "id": "1017",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1017",
+            "requestID": "2241083233281960502",
+            "time": "2025-02-19T03:23:43.597739176Z",
+            "type": "STOP_ORDER",
+            "instrument": "USD_JPY",
+            "units": "-50000",
+            "price": "151.464",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "partialFill": "DEFAULT",
+            "positionFill": "DEFAULT",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "1018",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1018",
+            "requestID": "4745084626131175593",
+            "time": "2025-02-19T03:23:50.429381400Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1017",
+            "replacedByOrderID": "1019",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "1019",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1018",
+            "requestID": "4745084626131175593",
+            "time": "2025-02-19T03:23:50.429381400Z",
+            "type": "STOP_ORDER",
+            "instrument": "USD_JPY",
+            "units": "-50000",
+            "price": "151.454",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "partialFill": "DEFAULT",
+            "positionFill": "DEFAULT",
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "1017"
+        },
+        {
+            "id": "1020",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1020",
+            "requestID": "2241083233336487556",
+            "time": "2025-02-19T03:23:56.825101385Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1019",
+            "replacedByOrderID": "1021",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "1021",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1020",
+            "requestID": "2241083233336487556",
+            "time": "2025-02-19T03:23:56.825101385Z",
+            "type": "STOP_ORDER",
+            "instrument": "USD_JPY",
+            "units": "-50000",
+            "price": "151.454",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "partialFill": "DEFAULT",
+            "positionFill": "DEFAULT",
+            "stopLossOnFill": {
+                "price": "152.369",
+                "timeInForce": "GTC",
+                "triggerMode": "TOP_OF_BOOK"
+            },
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "1019"
+        },
+        {
+            "id": "1022",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1022",
+            "requestID": "4745084626198285935",
+            "time": "2025-02-19T03:24:06.668351396Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1021",
+            "replacedByOrderID": "1023",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "1023",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1022",
+            "requestID": "4745084626198285935",
+            "time": "2025-02-19T03:24:06.668351396Z",
+            "type": "STOP_ORDER",
+            "instrument": "USD_JPY",
+            "units": "-50000",
+            "price": "151.454",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "partialFill": "DEFAULT",
+            "positionFill": "DEFAULT",
+            "takeProfitOnFill": {
+                "price": "149.600",
+                "timeInForce": "GTC"
+            },
+            "stopLossOnFill": {
+                "price": "152.369",
+                "timeInForce": "GTC",
+                "triggerMode": "TOP_OF_BOOK"
+            },
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "1021"
+        },
+        {
+            "id": "1024",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1024",
+            "requestID": "5609775754723859971",
+            "time": "2025-02-19T03:24:23.727349825Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1023",
+            "replacedByOrderID": "1025",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "1025",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1024",
+            "requestID": "5609775754723859971",
+            "time": "2025-02-19T03:24:23.727349825Z",
+            "type": "STOP_ORDER",
+            "instrument": "USD_JPY",
+            "units": "-327848",
+            "price": "151.454",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "partialFill": "DEFAULT",
+            "positionFill": "DEFAULT",
+            "takeProfitOnFill": {
+                "price": "149.600",
+                "timeInForce": "GTC"
+            },
+            "stopLossOnFill": {
+                "price": "152.369",
+                "timeInForce": "GTC",
+                "triggerMode": "TOP_OF_BOOK"
+            },
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "1023"
+        },
+        {
+            "id": "1026",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1026",
+            "requestID": "3592163246113235097",
+            "time": "2025-02-19T11:38:55.155473829Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1010",
+            "replacedByOrderID": "1027",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "1027",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1026",
+            "requestID": "3592163246113235097",
+            "time": "2025-02-19T11:38:55.155473829Z",
+            "type": "TAKE_PROFIT_ORDER",
+            "tradeID": "1007",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "price": "1.03919",
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "1010",
+            "cancellingTransactionID": "1026"
+        },
+        {
+            "id": "1028",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1026",
+            "requestID": "3592163246113235097",
+            "time": "2025-02-19T11:38:55.155473829Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1011",
+            "replacedByOrderID": "1029",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "1029",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1026",
+            "requestID": "3592163246113235097",
+            "time": "2025-02-19T11:38:55.155473829Z",
+            "type": "STOP_LOSS_ORDER",
+            "tradeID": "1007",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "price": "1.04769",
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "1011",
+            "cancellingTransactionID": "1028"
+        },
+        {
+            "id": "1030",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1030",
+            "requestID": "2241083358064943359",
+            "time": "2025-02-19T11:39:34.648755570Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1027",
+            "replacedByOrderID": "1031",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "1031",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1030",
+            "requestID": "2241083358064943359",
+            "time": "2025-02-19T11:39:34.648755570Z",
+            "type": "TAKE_PROFIT_ORDER",
+            "tradeID": "1007",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "price": "1.04149",
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "1027",
+            "cancellingTransactionID": "1030"
+        },
+        {
+            "id": "1032",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1030",
+            "requestID": "2241083358064943359",
+            "time": "2025-02-19T11:39:34.648755570Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1029",
+            "replacedByOrderID": "1033",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "1033",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1030",
+            "requestID": "2241083358064943359",
+            "time": "2025-02-19T11:39:34.648755570Z",
+            "type": "STOP_LOSS_ORDER",
+            "tradeID": "1007",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "price": "1.04769",
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "1029",
+            "cancellingTransactionID": "1032"
+        },
+        {
+            "id": "1034",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1034",
+            "requestID": "4745084776109835498",
+            "time": "2025-02-19T13:19:48.453635612Z",
+            "type": "MARKET_ORDER",
+            "instrument": "EUR_USD",
+            "units": "567283",
+            "timeInForce": "FOK",
+            "positionFill": "REDUCE_ONLY",
+            "reason": "TRADE_CLOSE",
+            "tradeClose": {
+                "units": "567283",
+                "tradeID": "1007"
+            }
+        },
+        {
+            "id": "1035",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1034",
+            "requestID": "4745084776109835498",
+            "time": "2025-02-19T13:19:48.453635612Z",
+            "type": "ORDER_FILL",
+            "orderID": "1034",
+            "instrument": "EUR_USD",
+            "units": "567283",
+            "requestedUnits": "567283",
+            "price": "1.04286",
+            "pl": "1338.7879",
+            "quotePL": "1338.78788",
+            "financing": "0.0000",
+            "baseFinancing": "0.00000000000000",
+            "commission": "0.0000",
+            "accountBalance": "99909.9411",
+            "gainQuoteHomeConversionFactor": "1",
+            "lossQuoteHomeConversionFactor": "1",
+            "guaranteedExecutionFee": "0.0000",
+            "quoteGuaranteedExecutionFee": "0",
+            "halfSpreadCost": "48.2191",
+            "fullVWAP": "1.04286",
+            "reason": "MARKET_ORDER_TRADE_CLOSE",
+            "tradesClosed": [
+                {
+                    "tradeID": "1007",
+                    "units": "567283",
+                    "realizedPL": "1338.7879",
+                    "financing": "0.0000",
+                    "baseFinancing": "0.00000000000000",
+                    "price": "1.04286",
+                    "guaranteedExecutionFee": "0.0000",
+                    "quoteGuaranteedExecutionFee": "0",
+                    "halfSpreadCost": "48.2191",
+                    "plHomeConversionCost": "0.00000",
+                    "baseFinancingHomeConversionCost": "0.00000000000000",
+                    "guaranteedExecutionFeeHomeConversionCost": "0",
+                    "homeConversionCost": "0.00000000000000"
+                }
+            ],
+            "fullPrice": {
+                "closeoutBid": "1.04260",
+                "closeoutAsk": "1.04295",
+                "timestamp": "2025-02-19T13:19:47.612143380Z",
+                "bids": [
+                    {
+                        "price": "1.04269",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04268",
+                        "liquidity": "2500000"
+                    },
+                    {
+                        "price": "1.04267",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04266",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "1.04263",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "1.04260",
+                        "liquidity": "10000000"
+                    }
+                ],
+                "asks": [
+                    {
+                        "price": "1.04286",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04287",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04288",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04289",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04290",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "1.04292",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "1.04295",
+                        "liquidity": "10000000"
+                    }
+                ]
+            },
+            "homeConversionFactors": {
+                "gainQuoteHome": {
+                    "factor": "1"
+                },
+                "lossQuoteHome": {
+                    "factor": "1"
+                },
+                "gainBaseHome": {
+                    "factor": "1.03756610"
+                },
+                "lossBaseHome": {
+                    "factor": "1.04799390"
+                }
+            },
+            "plHomeConversionCost": "0.00000",
+            "baseFinancingHomeConversionCost": "0.00000000000000",
+            "guaranteedExecutionFeeHomeConversionCost": "0",
+            "homeConversionCost": "0.00000000000000"
+        },
+        {
+            "id": "1036",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1034",
+            "requestID": "4745084776109835498",
+            "time": "2025-02-19T13:19:48.453635612Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1031",
+            "reason": "LINKED_TRADE_CLOSED",
+            "closedTradeID": "1007",
+            "tradeCloseTransactionID": "1035"
+        },
+        {
+            "id": "1037",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1034",
+            "requestID": "4745084776109835498",
+            "time": "2025-02-19T13:19:48.453635612Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1033",
+            "reason": "LINKED_TRADE_CLOSED",
+            "closedTradeID": "1007",
+            "tradeCloseTransactionID": "1035"
+        },
+        {
+            "id": "1038",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1038",
+            "time": "2025-02-19T14:42:07.161857692Z",
+            "type": "ORDER_FILL",
+            "orderID": "1025",
+            "instrument": "USD_JPY",
+            "units": "-327848",
+            "requestedUnits": "-327848",
+            "price": "151.454",
+            "pl": "0.0000",
+            "quotePL": "0",
+            "financing": "0.0000",
+            "baseFinancing": "0",
+            "commission": "0.0000",
+            "accountBalance": "99909.9411",
+            "gainQuoteHomeConversionFactor": "0.00656930453",
+            "lossQuoteHomeConversionFactor": "0.006635327691",
+            "guaranteedExecutionFee": "0.0000",
+            "quoteGuaranteedExecutionFee": "0",
+            "halfSpreadCost": "17.3164",
+            "fullVWAP": "151.454",
+            "reason": "STOP_ORDER",
+            "tradeOpened": {
+                "price": "151.454",
+                "tradeID": "1038",
+                "units": "-327848",
+                "guaranteedExecutionFee": "0.0000",
+                "quoteGuaranteedExecutionFee": "0",
+                "halfSpreadCost": "17.3164",
+                "initialMarginRequired": "16392.4000",
+                "guaranteedExecutionFeeHomeConversionCost": "0.00000000000000"
+            },
+            "fullPrice": {
+                "closeoutBid": "151.444",
+                "closeoutAsk": "151.480",
+                "timestamp": "2025-02-19T14:42:07.161857692Z",
+                "bids": [
+                    {
+                        "price": "151.454",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "151.453",
+                        "liquidity": "2500000"
+                    },
+                    {
+                        "price": "151.451",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "151.448",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "151.446",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "151.444",
+                        "liquidity": "10000000"
+                    }
+                ],
+                "asks": [
+                    {
+                        "price": "151.470",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "151.471",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "151.472",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "151.474",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "151.476",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "151.478",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "151.480",
+                        "liquidity": "10000000"
+                    }
+                ]
+            },
+            "homeConversionFactors": {
+                "gainQuoteHome": {
+                    "factor": "0.00656930453035"
+                },
+                "lossQuoteHome": {
+                    "factor": "0.00663532769145"
+                },
+                "gainBaseHome": {
+                    "factor": "1"
+                },
+                "lossBaseHome": {
+                    "factor": "1"
+                }
+            },
+            "plHomeConversionCost": "0.00000000000000",
+            "baseFinancingHomeConversionCost": "0",
+            "guaranteedExecutionFeeHomeConversionCost": "0.00000000000000",
+            "homeConversionCost": "0.00000000000000"
+        },
+        {
+            "id": "1039",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1038",
+            "time": "2025-02-19T14:42:07.161857692Z",
+            "type": "TAKE_PROFIT_ORDER",
+            "tradeID": "1038",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "price": "149.600",
+            "reason": "ON_FILL"
+        },
+        {
+            "id": "1040",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1038",
+            "time": "2025-02-19T14:42:07.161857692Z",
+            "type": "STOP_LOSS_ORDER",
+            "tradeID": "1038",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "price": "152.369",
+            "reason": "ON_FILL"
+        },
+        {
+            "id": "1041",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1041",
+            "time": "2025-02-19T22:00:00.000000000Z",
+            "type": "DAILY_FINANCING",
+            "financing": "-45.6293",
+            "accountBalance": "99864.3118",
+            "positionFinancings": [
+                {
+                    "instrument": "USD_JPY",
+                    "financing": "-45.6293",
+                    "baseFinancing": "-45.62925589041096",
+                    "accountFinancingMode": "DAILY_INSTRUMENT",
+                    "homeConversionFactors": {
+                        "gainQuoteHome": null,
+                        "lossQuoteHome": null,
+                        "gainBaseHome": {
+                            "factor": "1"
+                        },
+                        "lossBaseHome": {
+                            "factor": "1"
+                        }
+                    },
+                    "openTradeFinancings": [
+                        {
+                            "tradeID": "1038",
+                            "financing": "-45.6293",
+                            "baseFinancing": "-45.62925589041096",
+                            "financingRate": "-0.0508",
+                            "baseHomeConversionCost": "0.00000000000000",
+                            "homeConversionCost": "0.00000000000000"
+                        }
+                    ],
+                    "baseHomeConversionCost": "0.00000000000000",
+                    "homeConversionCost": "0.00000000000000"
+                }
+            ],
+            "baseHomeConversionCost": "0.00000000000000",
+            "homeConversionCost": "0.00000000000000"
+        },
+        {
+            "id": "1042",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1042",
+            "requestID": "6204251389758610016",
+            "time": "2025-02-20T11:28:31.103855363Z",
+            "type": "MARKET_ORDER",
+            "instrument": "EUR_USD",
+            "units": "567283",
+            "timeInForce": "FOK",
+            "positionFill": "DEFAULT",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "1043",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1042",
+            "requestID": "6204251389758610016",
+            "time": "2025-02-20T11:28:31.103855363Z",
+            "type": "ORDER_FILL",
+            "orderID": "1042",
+            "instrument": "EUR_USD",
+            "units": "567283",
+            "requestedUnits": "567283",
+            "price": "1.04415",
+            "pl": "0.0000",
+            "quotePL": "0",
+            "financing": "0.0000",
+            "baseFinancing": "0",
+            "commission": "0.0000",
+            "accountBalance": "99864.3118",
+            "gainQuoteHomeConversionFactor": "1",
+            "lossQuoteHomeConversionFactor": "1",
+            "guaranteedExecutionFee": "0.0000",
+            "quoteGuaranteedExecutionFee": "0",
+            "halfSpreadCost": "45.3826",
+            "fullVWAP": "1.04415",
+            "reason": "MARKET_ORDER",
+            "tradeOpened": {
+                "price": "1.04415",
+                "tradeID": "1043",
+                "units": "567283",
+                "guaranteedExecutionFee": "0.0000",
+                "quoteGuaranteedExecutionFee": "0",
+                "halfSpreadCost": "45.3826",
+                "initialMarginRequired": "11845.6632",
+                "guaranteedExecutionFeeHomeConversionCost": "0"
+            },
+            "fullPrice": {
+                "closeoutBid": "1.04390",
+                "closeoutAsk": "1.04424",
+                "timestamp": "2025-02-20T11:28:28.415970576Z",
+                "bids": [
+                    {
+                        "price": "1.04399",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04398",
+                        "liquidity": "2500000"
+                    },
+                    {
+                        "price": "1.04397",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04396",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "1.04393",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "1.04390",
+                        "liquidity": "10000000"
+                    }
+                ],
+                "asks": [
+                    {
+                        "price": "1.04415",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04416",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04417",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04418",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04419",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "1.04421",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "1.04424",
+                        "liquidity": "10000000"
+                    }
+                ]
+            },
+            "homeConversionFactors": {
+                "gainQuoteHome": {
+                    "factor": "1"
+                },
+                "lossQuoteHome": {
+                    "factor": "1"
+                },
+                "gainBaseHome": {
+                    "factor": "1.03884965"
+                },
+                "lossBaseHome": {
+                    "factor": "1.04929035"
+                }
+            },
+            "plHomeConversionCost": "0",
+            "baseFinancingHomeConversionCost": "0.00000000",
+            "guaranteedExecutionFeeHomeConversionCost": "0",
+            "homeConversionCost": "0.00000000"
+        },
+        {
+            "id": "1044",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1044",
+            "requestID": "3592163605914485552",
+            "time": "2025-02-20T11:28:38.533358826Z",
+            "type": "STOP_LOSS_ORDER",
+            "tradeID": "1043",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "price": "1.03947",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "1045",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1045",
+            "requestID": "2241083717732158540",
+            "time": "2025-02-20T11:28:45.144657487Z",
+            "type": "TAKE_PROFIT_ORDER",
+            "tradeID": "1043",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "price": "1.05523",
+            "reason": "CLIENT_ORDER"
+        },
+        {
+            "id": "1046",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1045",
+            "requestID": "2241083717732158540",
+            "time": "2025-02-20T11:28:45.144657487Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1044",
+            "replacedByOrderID": "1047",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "1047",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1045",
+            "requestID": "2241083717732158540",
+            "time": "2025-02-20T11:28:45.144657487Z",
+            "type": "STOP_LOSS_ORDER",
+            "tradeID": "1043",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "price": "1.03947",
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "1044",
+            "cancellingTransactionID": "1046"
+        },
+        {
+            "id": "1048",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1048",
+            "requestID": "5609776239115029215",
+            "time": "2025-02-20T11:29:11.405605095Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1039",
+            "replacedByOrderID": "1049",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "1049",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1048",
+            "requestID": "5609776239115029215",
+            "time": "2025-02-20T11:29:11.405605095Z",
+            "type": "TAKE_PROFIT_ORDER",
+            "tradeID": "1038",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "price": "149.600",
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "1039",
+            "cancellingTransactionID": "1048"
+        },
+        {
+            "id": "1050",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1048",
+            "requestID": "5609776239115029215",
+            "time": "2025-02-20T11:29:11.405605095Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1040",
+            "replacedByOrderID": "1051",
+            "reason": "CLIENT_REQUEST_REPLACED"
+        },
+        {
+            "id": "1051",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1048",
+            "requestID": "5609776239115029215",
+            "time": "2025-02-20T11:29:11.405605095Z",
+            "type": "STOP_LOSS_ORDER",
+            "tradeID": "1038",
+            "timeInForce": "GTC",
+            "triggerCondition": "DEFAULT",
+            "triggerMode": "TOP_OF_BOOK",
+            "price": "151.204",
+            "reason": "REPLACEMENT",
+            "replacesOrderID": "1040",
+            "cancellingTransactionID": "1050"
+        },
+        {
+            "id": "1052",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1052",
+            "requestID": "6204251391100813945",
+            "time": "2025-02-20T11:33:51.626768229Z",
+            "type": "MARKET_ORDER",
+            "instrument": "USD_JPY",
+            "units": "327848",
+            "timeInForce": "FOK",
+            "positionFill": "REDUCE_ONLY",
+            "reason": "TRADE_CLOSE",
+            "tradeClose": {
+                "units": "327848",
+                "tradeID": "1038"
+            }
+        },
+        {
+            "id": "1053",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1052",
+            "requestID": "6204251391100813945",
+            "time": "2025-02-20T11:33:51.626768229Z",
+            "type": "ORDER_FILL",
+            "orderID": "1052",
+            "instrument": "USD_JPY",
+            "units": "327848",
+            "requestedUnits": "327848",
+            "price": "150.156",
+            "pl": "2820.0107",
+            "quotePL": "425546.704",
+            "financing": "0.0000",
+            "baseFinancing": "0.00000000000000",
+            "commission": "0.0000",
+            "accountBalance": "102684.3225",
+            "gainQuoteHomeConversionFactor": "0.006626794915",
+            "lossQuoteHomeConversionFactor": "0.006693395868",
+            "guaranteedExecutionFee": "0.0000",
+            "quoteGuaranteedExecutionFee": "0",
+            "halfSpreadCost": "17.4680",
+            "fullVWAP": "150.156",
+            "reason": "MARKET_ORDER_TRADE_CLOSE",
+            "tradesClosed": [
+                {
+                    "tradeID": "1038",
+                    "units": "327848",
+                    "realizedPL": "2820.0107",
+                    "financing": "0.0000",
+                    "baseFinancing": "0.00000000000000",
+                    "price": "150.156",
+                    "guaranteedExecutionFee": "0.0000",
+                    "quoteGuaranteedExecutionFee": "0",
+                    "halfSpreadCost": "17.4680",
+                    "plHomeConversionCost": "-14.01990084907442",
+                    "baseFinancingHomeConversionCost": "0.00000000000000",
+                    "guaranteedExecutionFeeHomeConversionCost": "0.00000000000000",
+                    "homeConversionCost": "-14.01990084907442"
+                }
+            ],
+            "fullPrice": {
+                "closeoutBid": "150.130",
+                "closeoutAsk": "150.166",
+                "timestamp": "2025-02-20T11:33:50.441610780Z",
+                "bids": [
+                    {
+                        "price": "150.140",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "150.139",
+                        "liquidity": "2500000"
+                    },
+                    {
+                        "price": "150.137",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "150.134",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "150.132",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "150.130",
+                        "liquidity": "10000000"
+                    }
+                ],
+                "asks": [
+                    {
+                        "price": "150.156",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "150.157",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "150.158",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "150.160",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "150.162",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "150.164",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "150.166",
+                        "liquidity": "10000000"
+                    }
+                ]
+            },
+            "homeConversionFactors": {
+                "gainQuoteHome": {
+                    "factor": "0.00662679491452"
+                },
+                "lossQuoteHome": {
+                    "factor": "0.00669339586844"
+                },
+                "gainBaseHome": {
+                    "factor": "1"
+                },
+                "lossBaseHome": {
+                    "factor": "1"
+                }
+            },
+            "plHomeConversionCost": "-14.01990084907442",
+            "baseFinancingHomeConversionCost": "0.00000000000000",
+            "guaranteedExecutionFeeHomeConversionCost": "0.00000000000000",
+            "homeConversionCost": "-14.01990084907442"
+        },
+        {
+            "id": "1054",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1052",
+            "requestID": "6204251391100813945",
+            "time": "2025-02-20T11:33:51.626768229Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1049",
+            "reason": "LINKED_TRADE_CLOSED",
+            "closedTradeID": "1038",
+            "tradeCloseTransactionID": "1053"
+        },
+        {
+            "id": "1055",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1052",
+            "requestID": "6204251391100813945",
+            "time": "2025-02-20T11:33:51.626768229Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1051",
+            "reason": "LINKED_TRADE_CLOSED",
+            "closedTradeID": "1038",
+            "tradeCloseTransactionID": "1053"
+        },
+        {
+            "id": "1056",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1056",
+            "requestID": "2241083719380561494",
+            "time": "2025-02-20T11:35:18.115660729Z",
+            "type": "MARKET_ORDER",
+            "instrument": "EUR_USD",
+            "units": "-567283",
+            "timeInForce": "FOK",
+            "positionFill": "REDUCE_ONLY",
+            "reason": "TRADE_CLOSE",
+            "tradeClose": {
+                "units": "567283",
+                "tradeID": "1043"
+            }
+        },
+        {
+            "id": "1057",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1056",
+            "requestID": "2241083719380561494",
+            "time": "2025-02-20T11:35:18.115660729Z",
+            "type": "ORDER_FILL",
+            "orderID": "1056",
+            "instrument": "EUR_USD",
+            "units": "-567283",
+            "requestedUnits": "-567283",
+            "price": "1.04357",
+            "pl": "-329.0241",
+            "quotePL": "-329.02414",
+            "financing": "0.0000",
+            "baseFinancing": "0.00000000000000",
+            "commission": "0.0000",
+            "accountBalance": "102355.2984",
+            "gainQuoteHomeConversionFactor": "1",
+            "lossQuoteHomeConversionFactor": "1",
+            "guaranteedExecutionFee": "0.0000",
+            "quoteGuaranteedExecutionFee": "0",
+            "halfSpreadCost": "45.3826",
+            "fullVWAP": "1.04357",
+            "reason": "MARKET_ORDER_TRADE_CLOSE",
+            "tradesClosed": [
+                {
+                    "tradeID": "1043",
+                    "units": "-567283",
+                    "realizedPL": "-329.0241",
+                    "financing": "0.0000",
+                    "baseFinancing": "0.00000000000000",
+                    "price": "1.04357",
+                    "guaranteedExecutionFee": "0.0000",
+                    "quoteGuaranteedExecutionFee": "0",
+                    "halfSpreadCost": "45.3826",
+                    "plHomeConversionCost": "0.00000",
+                    "baseFinancingHomeConversionCost": "0.00000000000000",
+                    "guaranteedExecutionFeeHomeConversionCost": "0",
+                    "homeConversionCost": "0.00000000000000"
+                }
+            ],
+            "fullPrice": {
+                "closeoutBid": "1.04348",
+                "closeoutAsk": "1.04382",
+                "timestamp": "2025-02-20T11:35:17.334752548Z",
+                "bids": [
+                    {
+                        "price": "1.04357",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04356",
+                        "liquidity": "2500000"
+                    },
+                    {
+                        "price": "1.04355",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04354",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "1.04351",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "1.04348",
+                        "liquidity": "10000000"
+                    }
+                ],
+                "asks": [
+                    {
+                        "price": "1.04373",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04374",
+                        "liquidity": "500000"
+                    },
+                    {
+                        "price": "1.04375",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04376",
+                        "liquidity": "2000000"
+                    },
+                    {
+                        "price": "1.04377",
+                        "liquidity": "5000000"
+                    },
+                    {
+                        "price": "1.04379",
+                        "liquidity": "10000000"
+                    },
+                    {
+                        "price": "1.04382",
+                        "liquidity": "10000000"
+                    }
+                ]
+            },
+            "homeConversionFactors": {
+                "gainQuoteHome": {
+                    "factor": "1"
+                },
+                "lossQuoteHome": {
+                    "factor": "1"
+                },
+                "gainBaseHome": {
+                    "factor": "1.03843175"
+                },
+                "lossBaseHome": {
+                    "factor": "1.04886825"
+                }
+            },
+            "plHomeConversionCost": "0.00000",
+            "baseFinancingHomeConversionCost": "0.00000000000000",
+            "guaranteedExecutionFeeHomeConversionCost": "0",
+            "homeConversionCost": "0.00000000000000"
+        },
+        {
+            "id": "1058",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1056",
+            "requestID": "2241083719380561494",
+            "time": "2025-02-20T11:35:18.115660729Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1045",
+            "reason": "LINKED_TRADE_CLOSED",
+            "closedTradeID": "1043",
+            "tradeCloseTransactionID": "1057"
+        },
+        {
+            "id": "1059",
+            "accountID": "101-001-26119648-001",
+            "userID": 26119648,
+            "batchID": "1056",
+            "requestID": "2241083719380561494",
+            "time": "2025-02-20T11:35:18.115660729Z",
+            "type": "ORDER_CANCEL",
+            "orderID": "1047",
+            "reason": "LINKED_TRADE_CLOSED",
+            "closedTradeID": "1043",
+            "tradeCloseTransactionID": "1057"
+        }
+    ],
+    "lastTransactionID": "1059"
+}
