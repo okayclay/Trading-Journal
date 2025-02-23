@@ -4,6 +4,7 @@ let TestData = [
 ];
 
 var yourGlobalVariable; 
+var parsedData;
 
 function GrabOandaData() {
 	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/transactions/idrange?from=979&to=1059&type=MARKET_ORDER', {
@@ -13,15 +14,15 @@ function GrabOandaData() {
 	})
   .then(response => {
 	if (response.ok) {
-		globalThis.yourGlobalVariable = response.json(); // Parse the response data as JSON
-		return  globalThis.yourGlobalVariable;
+		return response.json(); // Parse the response data as JSON
 	} else {
 	  throw new Error('API request failed');
 	}
   })
   .then(data => {
 	// Process the response data here
-	console.log(data); // Example: Logging the data to the console
+	addData(data.transactions);
+	console.log(data.transactions);
   })
   .catch(error => {
 	// Handle any errors here
@@ -31,23 +32,27 @@ function GrabOandaData() {
     
 function addData(data) {
 	var table = document.getElementById("log");
+	console.log("ADD DATA FROM " + data); // Example: Logging the data to the console
 	
     // Create table rows
-    data.forEach(item => {
-        const row = tbody.insertRow();
-        for (const key in item) {
-            const cell = row.insertCell();
-            cell.textContent = item[key];
-        }
-    });
-
-    return table;
+    for (const object of data) 
+	{
+        const row = table.insertRow();
+		
+		for (let i = 0; i < 2; i++)
+		{
+			var cell = row.insertCell(i);
+			switch(i) 
+			{
+			  case 0:
+					cell.innerHTML = object.time;
+				break;
+			  case 1:
+					cell.innerHTML = object.instrument;
+				break;
+			  default:
+				// code block
+			}
+		}
+    }
 }
-
-/*
-  var row = table.insertRow(0);
-  var cell1 = row.insertCell(0);
-  var cell2 = row.insertCell(1);
-  cell1.innerHTML = "NEW CELL1";
-  cell2.innerHTML = "NEW CELL2";
-*/
