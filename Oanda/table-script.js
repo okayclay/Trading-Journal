@@ -7,7 +7,7 @@ var yourGlobalVariable;
 var parsedData;
 
 function GrabOandaData() {
-	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/transactions/idrange?from=979&to=1088&type=MARKET_ORDER', {
+	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/trades?state=CLOSED&beforeID=1091', {
 	  headers: {
 		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
 	  }
@@ -21,8 +21,8 @@ function GrabOandaData() {
   })
   .then(data => {
 	// Process the response data here
-	addData(data.transactions);
-	console.log(data.transactions);
+	addData(data.trades);
+	console.log(data);
   })
   .catch(error => {
 	// Handle any errors here
