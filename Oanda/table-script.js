@@ -86,9 +86,47 @@ function addData(data) {
 					cell.innerHTML = object.realizedPL;
 				break;
 				
+				case 11:	//duration
+					cell.innerHTML = getDuration(object.openTime, object.closeTime);
+					break;
+				
 			  default:
 				// code block
+				break;
 			}
 		}
     }
+}
+
+function getDuration(startDate, endDate) 
+{
+	let durationString ='';
+	const start = new Date(startDate).getTime();
+	const end = new Date(endDate).getTime();
+
+	if (isNaN(start) || isNaN(end)) 
+	{
+		return "Invalid date format";
+	}
+
+	const diff = end - start;
+
+	const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+	const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+	const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+	const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+  
+	if(days > 0)
+	  durationString += days + 'days ';
+  
+	if(hours > 0)
+		durationString += hours + ' hours ';
+  
+	if(minutes > 0)
+		durationString += minutes + ' minutes and ';
+  
+	if(seconds > 0)
+		durationString += seconds + ' seconds';
+	
+	return durationString;
 }
