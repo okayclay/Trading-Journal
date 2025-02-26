@@ -35,21 +35,57 @@ function addData(data) {
 	console.log("ADD DATA FROM " + data); // Example: Logging the data to the console
 	
     // Create table rows
-    for (const object of data) 
+    for (const object of data) //loop through trades
 	{
         const row = table.insertRow();
 		
-		for (let i = 0; i < 2; i++)
+		for (let i = 0; i < 12; i++)	//loop through trade data
 		{
 			var cell = row.insertCell(i);
 			switch(i) 
 			{
-			  case 0:
-					cell.innerHTML = new Date(object.time);
+			  case 0:	//open date
+					cell.innerHTML = new Date(object.openTime);
 				break;
-			  case 1:
+			  case 1:	//close
+					cell.innerHTML = new Date(object.closeTime);
+				break;
+				
+				case 2:	//Symbol
 					cell.innerHTML = object.instrument;
 				break;
+				
+				case 3: // Action
+				break;
+				
+				case 4:	//Units
+					cell.innerHTML = object.initialUnits;
+				break;
+				
+				case 5:	//SL
+					if(object.stopLossOrder)
+						cell.innerHTML = object.stopLossOrder.price;
+				break;
+				
+				case 6:	//TP
+					if(object.takeProfitOrder)	//we love a null check
+						cell.innerHTML = object.takeProfitOrder.price;
+				break;
+				
+				case 7:	//open price
+					cell.innerHTML = object.price;
+				break
+				
+				case 8:	//close price
+				break;
+				
+				case 9:	//pips
+				break;
+				
+				case 10:	//profit
+					cell.innerHTML = object.realizedPL;
+				break;
+				
 			  default:
 				// code block
 			}
