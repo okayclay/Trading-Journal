@@ -79,24 +79,22 @@ function addData(data) {
 				break;
 				
 				case 9:	//pips
+					cell.innerHTML = calculatePips(object.price, object.averageClosePrice, object.instrument);
 				break;
 				
 				case 10:	//profit
-					x = object.realizedPL;
+					x = parseFloat(object.realizedPL);
 					if(x > 1)
 						tradesWon += 1;
 					
-					cell.innerHTML = x;
-					
+					cell.innerHTML = "$"+ x.toFixed(2);				
 				break;
 				
 				case 11:	//duration
 					cell.innerHTML = getDuration(object.openTime, object.closeTime);
 					break;
 				
-			  default:
-				// code block
-				break;
+			  default: console.log("Loop shouldn't get this far"); break;
 			}
 		}
 		index += 1;
@@ -159,4 +157,19 @@ function getAction(trade)
 		else if (SL < price)
 			return "BUY";
 	}
+}
+
+function calculatePips(x, y, symbol)
+{
+	num = 0;
+	if(symbol == "EUR_USD")
+	{
+		num = (Math.abs(x-y)) / 0.00001;
+	}
+	else if (symbol == "USD_JPY")
+	{
+		num = (Math.abs(x-y)) / 0.001;
+	}
+	
+	return Math.ceil(num);	//no decimals, cant have half or quarter of a pip
 }
