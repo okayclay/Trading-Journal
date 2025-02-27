@@ -1,10 +1,5 @@
-let TestData = [
-    { Name: 'John Doe', Age: 30, City: 'New York', OpenDate: "TODAY", CloseDate: "Tomorrow", Symbol: "E/U", Action: "Sell", Units: 1 },
-    { Name: 'Jane Smith', Age: 25, City: 'Los Angeles',OpenDate: "TODAY", CloseDate: "Tomorrow", Symbol: "U/J", Action: "Buy", Units: 1 }
-];
-
-var yourGlobalVariable; 
-var parsedData;
+var totalTrades = 0;
+var tradesWon = 0;
 
 function GrabOandaData() {
 	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/trades?state=CLOSED&beforeID=1091', {
@@ -22,6 +17,8 @@ function GrabOandaData() {
   .then(data => {
 	// Process the response data here
 	addData(data.trades);
+	totalTrades = data.trades.length;
+	console.log(tradesWon);
 	console.log(data);
   })
   .catch(error => {
@@ -31,8 +28,8 @@ function GrabOandaData() {
 }
     
 function addData(data) {
+	var index = 0;
 	var table = document.getElementById("log");
-	console.log("ADD DATA FROM " + data); // Example: Logging the data to the console
 	
     // Create table rows
     for (const object of data) //loop through trades
@@ -56,6 +53,7 @@ function addData(data) {
 				break;
 				
 				case 3: // Action
+					cell.innerHTML = getAction(object);
 				break;
 				
 				case 4:	//Units
@@ -83,7 +81,12 @@ function addData(data) {
 				break;
 				
 				case 10:	//profit
-					cell.innerHTML = object.realizedPL;
+					x = object.realizedPL;
+					if(x > 1)
+						tradesWon += 1;
+					
+					cell.innerHTML = x;
+					
 				break;
 				
 				case 11:	//duration
@@ -95,6 +98,7 @@ function addData(data) {
 				break;
 			}
 		}
+		index += 1;
     }
 }
 
@@ -117,7 +121,7 @@ function getDuration(startDate, endDate)
 	const seconds = Math.floor((diff % (1000 * 60)) / 1000);
   
 	if(days > 0)
-	  durationString += days + 'days ';
+	  durationString += days + ' days ';
   
 	if(hours > 0)
 		durationString += hours + ' hours ';
@@ -129,4 +133,29 @@ function getDuration(startDate, endDate)
 		durationString += seconds + ' seconds';
 	
 	return durationString;
+}
+
+function getAction(trade)
+{
+	price = trade.price;
+	
+	if(trade.takeProfitOrder)	//if TP is higher than opening pricee then this was a buy, and vice versa
+	{
+		TP = trade.takeProfitOrder.price;
+		
+		if(TP > price)
+			return "BUY";
+		else if (TP < price)
+			return "SELL";
+	}
+	
+	if(trade.stopLossOrder)
+	{
+		SL = trade.stopLossOrder.price;
+		
+		if(SL > price)
+			return "SELL";
+		else if (SL < price)
+			return "BUY";
+	}
 }
