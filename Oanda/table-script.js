@@ -75,6 +75,7 @@ function addData(data) {
 				break
 				
 				case 8:	//close price
+					cell.innerHTML = object.averageClosePrice;
 				break;
 				
 				case 9:	//pips
