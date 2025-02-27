@@ -1,41 +1,3 @@
-.container {
-  position: relative;
-  text-align: center;
-  color: red;
-  margin:50px;
-}
-
-.bottom-left {
-  position: absolute;
-  bottom: 8px;
-  left: 16px;
-}
-
-.top-left {
-  position: absolute;
-  top: 8px;
-  left: 16px;
-}
-
-.top-right {
-  position: absolute;
-  top: 8px;
-  right: 16px;
-}
-
-.bottom-right {
-  position: absolute;
-  bottom: 8px;
-  right: 16px;
-}
-
-.centered {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
 img {
 	height:500px;
 	object-fit: contain;
@@ -88,6 +50,11 @@ body {
   color: blue;
 }
 
+/* visited link */
+.topnav a:visited {
+  color: green;
+}
+
 /*Now lets make a custom layout*/
 .parent {
 	display: grid;
@@ -106,20 +73,19 @@ td == cell
 th == header
 
 */
-table {
+#log {
 	font-family: Arial, Helvetica, sans-serif;
     width: 100%;
     border-collapse: collapse;
 }
 
-th, td {
+#log th, td {
     border: 1px solid #ddd;
     padding: 8px;
     text-align: center;
-    text-align: center;
 }
 
-th {
+#log th {
   padding-top: 12px;
   padding-bottom: 12px;
   text-align: center;
@@ -127,45 +93,9 @@ th {
   color: white;
 }
 
-tr:nth-child(even){background-color: #f2f2f2;}
+#log tr:nth-child(even){background-color: #f2f2f2;}
 
-tr:hover {background-color: #ddd;}
-
-/* Create two unequal columns that floats next to each other */
-/* Left column */
-.leftcolumn {   
-  float: left;
-  width: 75%;
-}
-
-/* Right column */
-.rightcolumn {
-  float: left;
-  width: 25%;
-  background-color: #f1f1f1;
-  padding-left: 20px;
-}
-
-/* Fake image */
-.fakeimg {
-  background-color: #aaa;
-  width: 100%;
-  padding: 20px;
-}
-
-/* Add a card effect for articles */
-.card {
-  background-color: white;
-  padding: 20px;
-  margin-top: 20px;
-}
-
-/* Clear floats after the columns */
-.row:after {
-  content: "";
-  display: table;
-  clear: both;
-}
+#log tr:hover {background-color: #ddd;}
 
 /* Footer */
 .footer {
