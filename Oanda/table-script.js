@@ -1,5 +1,6 @@
 var totalTrades = 0;
 var tradesWon = 0;
+var activeTab ="";
 
 function GrabOandaData() {
 	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/trades?state=CLOSED&beforeID=1153', {
@@ -176,17 +177,32 @@ function calculatePips(x, y, symbol)
 	return Math.ceil(num);	//no decimals, cant have half or quarter of a pip
 }
 
-function openCity(evt, cityName) 
+function openTab(evt, tabName) 
 {
   var i, tabcontent, tablinks;
+  
+  //close all the tabs
   tabcontent = document.getElementsByClassName("tabcontent");
   for (i = 0; i < tabcontent.length; i++) {
     tabcontent[i].style.display = "none";
   }
+  
+  //reset all the links
   tablinks = document.getElementsByClassName("tablinks");
   for (i = 0; i < tablinks.length; i++) {
     tablinks[i].className = tablinks[i].className.replace(" active", "");
   }
-  document.getElementById(cityName).style.display = "block";
-  evt.currentTarget.className += " active";
+  
+  if(activeTab != tabName)	//added the ability to close all tabs
+  {
+	  //now show & activate the one we selected
+	  document.getElementById(tabName).style.display = "block";
+	  evt.currentTarget.className += " active";
+	  
+	  activeTab = tabName;
+  }
+  else
+  {
+	  activeTab = ""
+  }
 }
