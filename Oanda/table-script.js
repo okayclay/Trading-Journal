@@ -2,7 +2,7 @@ var totalTrades = 0;
 var tradesWon = 0;
 
 function GrabOandaData() {
-	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/trades?state=CLOSED&beforeID=1091', {
+	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/trades?state=CLOSED&beforeID=1153', {
 	  headers: {
 		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
 	  }
@@ -27,13 +27,16 @@ function GrabOandaData() {
   });
 }
     
-function addData(data) {
-	var index = 0;
+function addData(data) 
+{
 	var table = document.getElementById("log");
 	
     // Create table rows
     for (const object of data) //loop through trades
-	{
+	{	
+		if(object.realizedPL ==0)
+			continue;
+		
         const row = table.insertRow();
 		
 		for (let i = 0; i < 12; i++)	//loop through trade data
@@ -97,7 +100,6 @@ function addData(data) {
 			  default: console.log("Loop shouldn't get this far"); break;
 			}
 		}
-		index += 1;
     }
 }
 
@@ -172,4 +174,19 @@ function calculatePips(x, y, symbol)
 	}
 	
 	return Math.ceil(num);	//no decimals, cant have half or quarter of a pip
+}
+
+function openCity(evt, cityName) 
+{
+  var i, tabcontent, tablinks;
+  tabcontent = document.getElementsByClassName("tabcontent");
+  for (i = 0; i < tabcontent.length; i++) {
+    tabcontent[i].style.display = "none";
+  }
+  tablinks = document.getElementsByClassName("tablinks");
+  for (i = 0; i < tablinks.length; i++) {
+    tablinks[i].className = tablinks[i].className.replace(" active", "");
+  }
+  document.getElementById(cityName).style.display = "block";
+  evt.currentTarget.className += " active";
 }
