@@ -2,7 +2,38 @@ var totalTrades = 0;
 var tradesWon = 0;
 var activeTab ="";
 
-function GrabOandaData() {
+function grabAllOandaData()
+{
+	GrabPositions();
+	GrabTradeHistory();
+}
+
+function GrabPositions()
+{
+	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/positions', {
+	  headers: {
+		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
+	  }
+	})
+  .then(response => {
+	if (response.ok) {
+		return response.json(); // Parse the response data as JSON
+	} else {
+	  throw new Error('API request failed');
+	}
+  })
+  .then(data => {
+	// Process the response data here
+	buildSummaryTable(data.positions);
+	console.log(data);
+  })
+  .catch(error => {
+	// Handle any errors here
+	console.error(error); // Example: Logging the error to the console
+  });
+}
+
+function GrabTradeHistory() {
 	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/trades?state=CLOSED&beforeID=1153', {
 	  headers: {
 		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
@@ -17,10 +48,10 @@ function GrabOandaData() {
   })
   .then(data => {
 	// Process the response data here
-	addData(data.trades);
+	addHistoryData(data.trades);
 	totalTrades = data.trades.length;
-	console.log(tradesWon);
-	console.log(data);
+	//console.log(tradesWon);
+	//console.log(data);
   })
   .catch(error => {
 	// Handle any errors here
@@ -28,14 +59,14 @@ function GrabOandaData() {
   });
 }
     
-function addData(data) 
+function addHistoryData(data) 
 {
 	var table = document.getElementById("log");
 	
     // Create table rows
     for (const object of data) //loop through trades
 	{	
-		if(object.realizedPL ==0)
+		if(object.realizedPL == 0)
 			continue;
 		
         const row = table.insertRow();
@@ -205,4 +236,32 @@ function openTab(evt, tabName)
   {
 	  activeTab = ""
   }
+}
+
+function buildSummaryTable(data)
+{	
+	var table = document.getElementById("summary");
+    // Create table rows
+    for (const object of data) //loop through trades
+	{	
+        const row = table.insertRow();
+			
+		for (let i = 0; i < 10; i++)	//loop through trade data
+		{
+			var cell = row.insertCell(i);
+			switch(i) 
+			{
+				case 0:	cell.innerHTML = object.instrument; break;
+				
+				case 3:	cell.innerHTML = object.long.pl;
+				
+				case 6: cell.innerHTML = object.short.pl;
+				
+				case 9: cell.innerHTML = object.pl;
+					
+				default:
+					break;
+			}
+		}
+	}
 }
