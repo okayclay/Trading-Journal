@@ -2,10 +2,14 @@ var totalTrades = 0;
 var tradesWon = 0;
 var activeTab ="";
 
+var symbols = [];
+var symbolCount = [];
+
 function grabAllOandaData()
 {
 	GrabPositions();
 	GrabTradeHistory();
+	GrabAccountInformation();
 }
 
 function GrabPositions()
@@ -25,7 +29,7 @@ function GrabPositions()
   .then(data => {
 	// Process the response data here
 	buildSummaryTable(data.positions);
-	console.log(data);
+	console.log("Positions: " + data);
   })
   .catch(error => {
 	// Handle any errors here
@@ -51,7 +55,7 @@ function GrabTradeHistory() {
 	addHistoryData(data.trades);
 	totalTrades = data.trades.length;
 	//console.log(tradesWon);
-	//console.log(data);
+	console.log("Log: " + data);
   })
   .catch(error => {
 	// Handle any errors here
@@ -59,6 +63,29 @@ function GrabTradeHistory() {
   });
 }
     
+function GrabAccountInformation()
+{
+	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/', {
+	  headers: {
+		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
+	  }
+	})
+  .then(response => {
+	if (response.ok) {
+		return response.json(); // Parse the response data as JSON
+	} else {
+	  throw new Error('API request failed');
+	}
+  })
+  .then(data => {
+	console.log("Account Information: " + data);
+  })
+  .catch(error => {
+	// Handle any errors here
+	console.error(error); // Example: Logging the error to the console
+  });
+}	
+	
 function addHistoryData(data) 
 {
 	var table = document.getElementById("log");
@@ -241,6 +268,8 @@ function openTab(evt, tabName)
 function buildSummaryTable(data)
 {	
 	var table = document.getElementById("summary");
+	var index = 0;
+	
     // Create table rows
     for (const object of data) //loop through trades
 	{	
@@ -251,7 +280,15 @@ function buildSummaryTable(data)
 			var cell = row.insertCell(i);
 			switch(i) 
 			{
-				case 0:	cell.innerHTML = object.instrument; break;
+				case 0:	
+					var name = object.instrument;		
+					if(!symbols.includes(name))
+					{
+						symbols[index] = name;
+						index++;
+					}		
+					cell.innerHTML = name;
+				break;
 				
 				case 3:	cell.innerHTML = object.long.pl;
 				
@@ -264,4 +301,5 @@ function buildSummaryTable(data)
 			}
 		}
 	}
+	console.log(symbols);
 }
