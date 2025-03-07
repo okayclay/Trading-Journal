@@ -78,7 +78,8 @@ function GrabAccountInformation()
 	}
   })
   .then(data => {
-	console.log("Account Information: " + data);
+	populateStats(data.account);
+	console.log(data);
   })
   .catch(error => {
 	// Handle any errors here
@@ -268,7 +269,7 @@ function openTab(evt, tabName)
 function buildSummaryTable(data)
 {	
 	var table = document.getElementById("summary");
-	var index = 0;
+	let index = 0;
 	
     // Create table rows
     for (const object of data) //loop through trades
@@ -290,16 +291,84 @@ function buildSummaryTable(data)
 					cell.innerHTML = name;
 				break;
 				
-				case 3:	cell.innerHTML = object.long.pl;
+				case 3:	cell.innerHTML = object.long.pl;	break;
 				
-				case 6: cell.innerHTML = object.short.pl;
+				case 6: cell.innerHTML = object.short.pl;	break;
 				
-				case 9: cell.innerHTML = object.pl;
+				case 9: cell.innerHTML = object.pl;	break;
 					
 				default:
 					break;
 			}
 		}
 	}
-	console.log(symbols);
+	//console.log(symbols);
+}
+
+function populateStats(data)
+{
+	let gain = 0;
+	var table = document.getElementById("stats");
+	for (let i = 0; i < 10; i++)	//loop through trade data
+	{
+	  var header = table.createTHead();
+	  var row = header.insertRow(0);
+	  var cell = row.insertCell(0);	//for the table header
+	  
+	  var info = row.insertCell(1);
+	  switch(i) 
+	  {
+		case 9:	
+			cell.innerHTML = "Gain";
+			break;
+			
+		case 8:
+			cell.innerHTML = "Abs. Gain";
+			break;
+				
+		case 7:
+			cell.innerHTML = "Daily";
+			break;
+			
+		case 6:
+			cell.innerHTML = "Monthly";
+			break;
+			
+		case 5: 
+			cell.innerHTML = "Balance";
+			info.innerHTML = formatAsCurrency(data.balance);
+			break;
+			
+		case 4:
+			cell.innerHTML = "Highest";
+			break;
+
+		case 3:
+			cell.innerHTML = "Profit";
+			info.innerHTML = data.pl;
+			break;
+			
+		case 2:
+			cell.innerHTML = "Interest";
+			info.innerHTML = data.financing;
+			break;
+			
+		case 1:
+			cell.innerHTML = "Deposits";
+			break;
+			
+		case 0:
+			cell.innerHTML = "Withdrawals";
+			break;
+				
+		default:
+				break;
+		}
+	}
+}
+
+function formatAsCurrency(num)
+{
+	const cellValue = parseFloat(num);
+	return cellValue.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 }
