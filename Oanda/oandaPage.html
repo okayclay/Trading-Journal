@@ -6,7 +6,7 @@
 	<link rel="stylesheet" href="style.css">
     <script type = "text/javascript" src="table-script.js"></script>
 	</head>
-	<body onload="grabAllOandaData()">
+	<body onload="GrabPositions()">
 		<div class="header">
 		  <h1>Oanda Account</h1>
 		</div>
@@ -30,8 +30,28 @@
 			</div>
 
 			<div id="London" class="tabcontent">
-			  <h3>London</h3>
-			  <p>London is the capital city of England.</p>
+				<table class="stats" id="trades">
+				<tr>
+					<th>Trades:</th>
+					<th>Longs Won:</th>
+					<th>Best Trade ($):</th>
+				</tr>
+				<tr>
+					<th>Profitability:</th>
+					<th>Shorts Won:</th>
+					<th>Worst Trade ($):</th>
+				</tr>
+				<tr>
+					<th>Pips:</th>
+					<th>Average Win:</th>
+					<th>Best Trade (Pips):</th>
+				</tr>
+				<tr>			
+					<th>Average Trade Length:</th>
+					<th>Average Loss:</th>
+					<th>Worst Trade (Pips):</th>
+				</tr>
+				</table>
 			</div>
 
 			<div id="Paris" class="tabcontent">

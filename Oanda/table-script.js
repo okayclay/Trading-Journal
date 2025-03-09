@@ -4,14 +4,6 @@ var activeTab ="";
 var lastTransactionID = 0;
 
 var symbols = [];
-var symbolCount = [];
-
-function grabAllOandaData()
-{
-	GrabPositions();
-	GrabTradeHistory();
-	GrabAccountInformation();
-}
 
 function GrabPositions()
 {
@@ -29,10 +21,12 @@ function GrabPositions()
   })
   .then(data => {
 	// Process the response data here
-	buildSummaryTable(data.positions);
-	//since this is first, grab the last transaction ID for use later
-	lastTransactionID = data.lastTransactionID;
-	console.log(lastTransactionID);
+	console.log(data);
+	if(buildSummaryTable(data.positions))
+	{
+		lastTransactionID = data.lastTransactionID;
+		GrabTradeHistory();
+	}
   })
   .catch(error => {
 	// Handle any errors here
@@ -55,11 +49,13 @@ function GrabTradeHistory()
 	}
   })
   .then(data => {
-	// Process the response data here
-	addHistoryData(data.trades);
 	totalTrades = data.trades.length;
-	//console.log(tradesWon);
-	//console.log(data);
+	console.log(data);
+	// Process the response data here
+	if(addHistoryData(data.trades))
+	{
+		GrabAccountInformation();
+	}
   })
   .catch(error => {
 	// Handle any errors here
@@ -82,8 +78,9 @@ function GrabAccountInformation()
 	}
   })
   .then(data => {
+	console.log(data);
 	populateStats(data.account);
-	//console.log(data);
+	populateTradesTable(data.account);
   })
   .catch(error => {
 	// Handle any errors here
@@ -166,6 +163,7 @@ function addHistoryData(data)
 			}
 		}
     }
+	return true;
 }
 
 function getDuration(startDate, endDate) 
@@ -307,7 +305,7 @@ function buildSummaryTable(data)
 			}
 		}
 	}
-	//console.log(symbols);
+	return true;	//to indicate done
 }
 
 function populateStats(data)
@@ -372,6 +370,14 @@ function populateStats(data)
 				break;
 		}
 	}
+}
+
+function populateTradesTable(data)
+{
+	let gain = 0;
+	var table = document.getElementById("trades");
+	
+	return true;
 }
 
 function formatAsCurrency(num)
