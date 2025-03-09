@@ -78,7 +78,7 @@ th {
   padding-top: 12px;
   padding-bottom: 12px;
   text-align: center;
-  background-color: #04AA6D;
+  background-color: gray;
   color: white;
 }
 
@@ -88,14 +88,13 @@ tr:hover {background-color: #ddd;}
 
 
 table.stats {
-	border: 1px solid;
+	border: none;
 }
 
 table.stats td, table.stats th {
     border: none;
     padding: 8px;
     text-align: center;
-	background-color: gray;
 }
 
 /* Footer */

@@ -1,6 +1,7 @@
 var totalTrades = 0;
 var tradesWon = 0;
 var activeTab ="";
+var lastTransactionID = 0;
 
 var symbols = [];
 var symbolCount = [];
@@ -29,7 +30,9 @@ function GrabPositions()
   .then(data => {
 	// Process the response data here
 	buildSummaryTable(data.positions);
-	console.log("Positions: " + data);
+	//since this is first, grab the last transaction ID for use later
+	lastTransactionID = data.lastTransactionID;
+	console.log(lastTransactionID);
   })
   .catch(error => {
 	// Handle any errors here
@@ -38,7 +41,7 @@ function GrabPositions()
 }
 
 function GrabTradeHistory() {
-	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/trades?state=CLOSED&beforeID=1153', {
+	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/trades?state=CLOSED&beforeID=1244', {
 	  headers: {
 		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
 	  }
@@ -55,7 +58,7 @@ function GrabTradeHistory() {
 	addHistoryData(data.trades);
 	totalTrades = data.trades.length;
 	//console.log(tradesWon);
-	console.log("Log: " + data);
+	//console.log(data);
   })
   .catch(error => {
 	// Handle any errors here
@@ -79,7 +82,7 @@ function GrabAccountInformation()
   })
   .then(data => {
 	populateStats(data.account);
-	console.log(data);
+	//console.log(data);
   })
   .catch(error => {
 	// Handle any errors here
@@ -150,7 +153,7 @@ function addHistoryData(data)
 					if(x > 1)
 						tradesWon += 1;
 					
-					cell.innerHTML = "$"+ x.toFixed(2);				
+					cell.innerHTML = formatAsCurrency(x);		
 				break;
 				
 				case 11:	//duration
@@ -345,12 +348,12 @@ function populateStats(data)
 
 		case 3:
 			cell.innerHTML = "Profit";
-			info.innerHTML = data.pl;
+			info.innerHTML = formatAsCurrency(data.pl);
 			break;
 			
 		case 2:
 			cell.innerHTML = "Interest";
-			info.innerHTML = data.financing;
+			info.innerHTML = formatAsCurrency(data.financing);
 			break;
 			
 		case 1:
@@ -371,4 +374,9 @@ function formatAsCurrency(num)
 {
 	const cellValue = parseFloat(num);
 	return cellValue.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+}
+
+function colorizeLogCells()
+{
+	
 }
