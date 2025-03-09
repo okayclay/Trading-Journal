@@ -86,12 +86,11 @@ tr:nth-child(even){background-color: #f2f2f2;}
 
 tr:hover {background-color: #ddd;}
 
-
 table.stats {
 	border: none;
 }
 
-table.stats td, table.stats th {
+table.stats th, table.stats td {
     border: none;
     padding: 8px;
     text-align: center;
@@ -141,6 +140,12 @@ table.stats td, table.stats th {
   border: 1px solid #ccc;
   border-top: none;
 }
+
+/* color palette */
+.lossCell {background-color:  #FF5858; }
+.gainCell {background-color:  #6AE05E; }
+.lossText {color:  #FF5858; }
+.gainText {color:  #177D07; }
 
 /* Responsive layout - when the screen is less than 800px wide, make the two columns stack on top of each other instead of next to each other */
 @media screen and (max-width: 800px) {

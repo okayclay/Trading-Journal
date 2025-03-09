@@ -40,7 +40,8 @@ function GrabPositions()
   });
 }
 
-function GrabTradeHistory() {
+function GrabTradeHistory() 
+{
 	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/trades?state=CLOSED&beforeID=1244', {
 	  headers: {
 		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
@@ -123,7 +124,7 @@ function addHistoryData(data)
 				break;
 				
 				case 4:	//Units
-					cell.innerHTML = object.initialUnits;
+					cell.innerHTML = Math.abs(object.initialUnits);
 				break;
 				
 				case 5:	//SL
@@ -149,11 +150,12 @@ function addHistoryData(data)
 				break;
 				
 				case 10:	//profit
-					x = parseFloat(object.realizedPL);
+					/*x = parseFloat();
 					if(x > 1)
 						tradesWon += 1;
-					
-					cell.innerHTML = formatAsCurrency(x);		
+					*/
+					cell.innerHTML = formatAsCurrency(object.realizedPL);
+					colorizeLogCells(row, object.realizedPL);
 				break;
 				
 				case 11:	//duration
@@ -349,11 +351,13 @@ function populateStats(data)
 		case 3:
 			cell.innerHTML = "Profit";
 			info.innerHTML = formatAsCurrency(data.pl);
+			colorizeText(info, data.pl);
 			break;
 			
 		case 2:
 			cell.innerHTML = "Interest";
 			info.innerHTML = formatAsCurrency(data.financing);
+			colorizeText(info, data.financing);
 			break;
 			
 		case 1:
@@ -376,7 +380,18 @@ function formatAsCurrency(num)
 	return cellValue.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 }
 
-function colorizeLogCells()
+function colorizeLogCells(row, value)
 {
-	
+	if(value < 0)
+		row.className = "lossCell";
+	else if (value > 0)
+		row.className = "gainCell";	
+}
+
+function colorizeText(textElement, value)
+{
+	if(value < 0)
+		textElement.className = "lossText";
+	else if (value > 0)
+		textElement.className = "gainText";		
 }
