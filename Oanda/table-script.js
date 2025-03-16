@@ -5,6 +5,8 @@ let globalIndex = 0;
 
 function grabAccountData()
 {
+	setAccountVariables();
+	
 	//do all api calls first
 	GrabPositions();
 	GrabAccountInformation();
@@ -89,12 +91,13 @@ function GrabAccountInformation()
 }	
 //#endregion api calls
 
-function wait(ms){
-   var start = new Date().getTime();
-   var end = start;
-   while(end < start + ms) {
-     end = new Date().getTime();
-  }
+function setAccountVariables()
+{
+	oandaAccount.bestProfit = 0;
+	oandaAccount.worstLoss = 0;
+	
+	oandaAccount.mostPips = 0;
+	oandaAccount.worstPips = 0;
 }
 
 async function buildTables()
@@ -160,12 +163,15 @@ async function buildTradeHistoryTable()
 				break;
 				
 				case 9:	//pips
-					cell.innerHTML = calculatePips(object.price, object.averageClosePrice, object.instrument);
+					let p = calculatePips(object.price, object.averageClosePrice, object.instrument);
+					cell.innerHTML = p;
+					setPipStats(p);
 				break;
 				
 				case 10:	//profit
 					cell.innerHTML = formatAsCurrency(object.realizedPL);
 					colorizeLogCells(row, object.realizedPL);
+					setBestWorstTrade(object.realizedPL);
 				break;
 				
 				case 11:	//duration
@@ -403,7 +409,8 @@ async function populateTradesTable()
 			   cell2.innerHTML = getLongsWon();
 				   
 			   var cell3 = row.insertCell(5);
-			   cell3.innerHTML = "Insert Data";
+			   cell3.innerHTML = formatAsCurrency(oandaAccount.bestProfit);
+			   colorizeText(cell3, oandaAccount.bestProfit);
 			break;
 			
 			case 1:
@@ -414,7 +421,8 @@ async function populateTradesTable()
 			   cell2.innerHTML = getShortsWon();
 				   
 			   var cell3 = row.insertCell(5);
-			   cell3.innerHTML = "Insert Data";
+			   cell3.innerHTML = formatAsCurrency(oandaAccount.worstLoss);
+			   colorizeText(cell3, oandaAccount.worstLoss);
 			break;
 			
 			case 2:
@@ -425,7 +433,7 @@ async function populateTradesTable()
 			   cell2.innerHTML = "Insert Data";
 				   
 			   var cell3 = row.insertCell(5);
-			   cell3.innerHTML = "Insert Data";
+			   cell3.innerHTML = oandaAccount.mostPips;
 			break;
 			
 			case 3:
@@ -434,6 +442,9 @@ async function populateTradesTable()
 			   
 			   var cell2 = row.insertCell(3);
 			   cell2.innerHTML = "Insert Data";
+			   
+			   var cell3 = row.insertCell(5);
+			   cell3.innerHTML = oandaAccount.worstPips;
 			break;
 			
 			default:	break;
@@ -560,4 +571,20 @@ function getShortsWon()
 		num += item.shortsWon;
 	});
 	return num;
+}
+
+function setBestWorstTrade(num)
+{
+	if(num > oandaAccount.bestProfit)
+		oandaAccount.bestProfit = num;
+	else if (num < oandaAccount.worstLoss)
+		oandaAccount.worstLoss = num;
+}
+
+function setPipStats(pips)
+{
+	if(pips > oandaAccount.mostPips)
+		oandaAccount.mostPips = pips;
+	else if (pips < oandaAccount.worstPips)
+		oandaAccount.worstPips = pips;
 }
