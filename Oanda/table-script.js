@@ -1,7 +1,17 @@
 var activeTab ="";
 
 const oandaAccount = new Object();
+let globalIndex = 0;
 
+function grabAccountData()
+{
+	//do all api calls first
+	GrabPositions();
+	GrabAccountInformation();
+	GrabTradeHistory();	//most important!
+}
+
+//#region api calls
 function GrabPositions()
 {
 	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/positions', {
@@ -18,11 +28,8 @@ function GrabPositions()
   })
   .then(data => {
 	// Process the response data here
-	if(buildSummaryTable(data.positions))
-	{
-		oandaAccount.lastTransactionID = data.lastTransactionID;
-		GrabTradeHistory();
-	}
+	oandaAccount.lastTransactionID = data.lastTransactionID;
+	oandaAccount.positions = data.positions;
   })
   .catch(error => {
 	// Handle any errors here
@@ -45,13 +52,11 @@ function GrabTradeHistory()
 	}
   })
   .then(data => {
+	// Process the response data here
 	oandaAccount.trades = data.trades;
 	oandaAccount.totalTrades = data.trades.length;
-	// Process the response data here
-	if(addHistoryData(data.trades))
-	{
-		GrabAccountInformation();
-	}
+	console.log(oandaAccount);
+	buildTables();
   })
   .catch(error => {
 	// Handle any errors here
@@ -75,21 +80,37 @@ function GrabAccountInformation()
   })
   .then(data => {
 	  oandaAccount.basics = data.account;
-	populateStats(data.account);
-	populateTradesTable(data.account);
+	  oandaAccount.symbols = [];
   })
   .catch(error => {
 	// Handle any errors here
 	console.error(error); // Example: Logging the error to the console
   });
 }	
-	
-function addHistoryData(data) 
+//#endregion api calls
+
+function wait(ms){
+   var start = new Date().getTime();
+   var end = start;
+   while(end < start + ms) {
+     end = new Date().getTime();
+  }
+}
+
+async function buildTables()
+{
+	await buildTradeHistoryTable();
+	await buildSummaryTable();
+	await populateStats();
+	await populateTradesTable();
+}	
+
+async function buildTradeHistoryTable() 
 {
 	var table = document.getElementById("log");
 	
     // Create table rows
-    for (const object of data) //loop through trades
+    for (const object of oandaAccount.trades) //loop through trades
 	{	
 		if(object.realizedPL == 0)
 			continue;
@@ -262,14 +283,13 @@ function openTab(evt, tabName)
   }
 }
 
-function buildSummaryTable(data)
+async function buildSummaryTable()
 {	
 	var table = document.getElementById("summary");
 	let index = 0;
-	oandaAccount.symbols = [];
 	
     // Create table rows
-    for (const object of data) //loop through trades
+    for (const object of oandaAccount.positions) //loop through trades
 	{	
         const row = table.insertRow();
 			
@@ -278,16 +298,14 @@ function buildSummaryTable(data)
 			var cell = row.insertCell(i);
 			switch(i) 
 			{
-				case 0:	
-					var name = object.instrument;		
-					if(newSymbol(index, name))
-						index++;
-					cell.innerHTML = name;
-				break;
+				case 0:	 cell.innerHTML = object.instrument; break;
 				
-				case 3:	cell.innerHTML = object.long.pl;	break;
+				case 1: cell.innerHTML = oandaAccount.symbols[index].longsTotal;	break;
 				
-				case 6: cell.innerHTML = object.short.pl;	break;
+				case 3:	cell.innerHTML = oandaAccount.symbols[index].longsProfit;	break;		
+				case 4:	cell.innerHTML = oandaAccount.symbols[index].shortsTotal;	break;
+				
+				case 6: cell.innerHTML = oandaAccount.symbols[index].shortsProfit;	break;
 				
 				case 9: cell.innerHTML = object.pl;	break;
 					
@@ -295,11 +313,12 @@ function buildSummaryTable(data)
 					break;
 			}
 		}
+		index++;
 	}
 	return true;	//to indicate done
 }
 
-function populateStats(data)
+async function populateStats()
 {
 	let gain = 0;
 	var table = document.getElementById("stats");
@@ -330,7 +349,7 @@ function populateStats(data)
 			
 		case 5: 
 			cell.innerHTML = "Balance";
-			info.innerHTML = formatAsCurrency(data.balance);
+			info.innerHTML = formatAsCurrency(oandaAccount.basics.balance);
 			break;
 			
 		case 4:
@@ -339,14 +358,14 @@ function populateStats(data)
 
 		case 3:
 			cell.innerHTML = "Profit";
-			info.innerHTML = formatAsCurrency(data.pl);
-			colorizeText(info, data.pl);
+			info.innerHTML = formatAsCurrency(oandaAccount.basics.pl);
+			colorizeText(info, oandaAccount.basics.pl);
 			break;
 			
 		case 2:
 			cell.innerHTML = "Interest";
-			info.innerHTML = formatAsCurrency(data.financing);
-			colorizeText(info, data.financing);
+			info.innerHTML = formatAsCurrency(oandaAccount.basics.financing);
+			colorizeText(info, oandaAccount.basics.financing);
 			break;
 			
 		case 1:
@@ -363,7 +382,7 @@ function populateStats(data)
 	}
 }
 
-function populateTradesTable(data)
+async function populateTradesTable()
 {
 	let gain = 0;
 	let index = 0;
@@ -446,9 +465,19 @@ function colorizeText(textElement, value)
 		textElement.className = "gainText";		
 }
 
-function newSymbol(index, name)
+function newSymbol(name)
 {	
-	if(!oandaAccount.symbols.includes(name))
+	let valid = true;
+	if(oandaAccount.symbols.length > 0)
+	{
+		oandaAccount.symbols.forEach(function(item) 
+		{
+			if(item.name == name)
+				valid = false;
+		});
+	}
+
+	if(valid)
 	{
 		instrument = new Object();
 		instrument.name = name;
@@ -463,7 +492,7 @@ function newSymbol(index, name)
 		instrument.longsProfit = 0;
 		instrument.shortsProfit = 0;
 		
-		oandaAccount.symbols[index] = instrument;
+		oandaAccount.symbols[globalIndex] = instrument;
 		return true;
 	}
 	return false;
@@ -472,10 +501,17 @@ function newSymbol(index, name)
 function updateTrade(obj)
 {
 	let num = parseFloat(obj.realizedPL);
+	let found = false;
+	
+	if(newSymbol(obj.instrument))
+		globalIndex++;
+	
 	oandaAccount.symbols.forEach(function(item) 
 	{
 		if(item.name == obj.instrument)
 		{
+			found = true;
+			
 			//update trade data in the account object
 			if(getAction(obj) == "BUY")
 			{
@@ -500,6 +536,10 @@ function updateTrade(obj)
 			return;
 		}
 	});
+	
+	if(!found)
+		newSymbol(globalIndex, obj.instrument);
+		
 }
 
 function getLongsWon()
@@ -521,5 +561,3 @@ function getShortsWon()
 	});
 	return num;
 }
-
-console.log(oandaAccount);
