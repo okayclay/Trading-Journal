@@ -1,9 +1,6 @@
-var totalTrades = 0;
-var tradesWon = 0;
 var activeTab ="";
-var lastTransactionID = 0;
 
-var symbols = [];
+const oandaAccount = new Object();
 
 function GrabPositions()
 {
@@ -21,10 +18,9 @@ function GrabPositions()
   })
   .then(data => {
 	// Process the response data here
-	console.log(data);
 	if(buildSummaryTable(data.positions))
 	{
-		lastTransactionID = data.lastTransactionID;
+		oandaAccount.lastTransactionID = data.lastTransactionID;
 		GrabTradeHistory();
 	}
   })
@@ -36,7 +32,7 @@ function GrabPositions()
 
 function GrabTradeHistory() 
 {
-	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/trades?state=CLOSED&beforeID=1244', {
+	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/trades?state=CLOSED&beforeID=1387', {
 	  headers: {
 		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
 	  }
@@ -49,8 +45,8 @@ function GrabTradeHistory()
 	}
   })
   .then(data => {
-	totalTrades = data.trades.length;
-	console.log(data);
+	oandaAccount.trades = data.trades;
+	oandaAccount.totalTrades = data.trades.length;
 	// Process the response data here
 	if(addHistoryData(data.trades))
 	{
@@ -78,7 +74,7 @@ function GrabAccountInformation()
 	}
   })
   .then(data => {
-	console.log(data);
+	  oandaAccount.basics = data.account;
 	populateStats(data.account);
 	populateTradesTable(data.account);
   })
@@ -105,10 +101,10 @@ function addHistoryData(data)
 			var cell = row.insertCell(i);
 			switch(i) 
 			{
-			  case 0:	//open date
+				case 0:	//open date
 					cell.innerHTML = new Date(object.openTime);
 				break;
-			  case 1:	//close
+				case 1:	//close
 					cell.innerHTML = new Date(object.closeTime);
 				break;
 				
@@ -147,10 +143,6 @@ function addHistoryData(data)
 				break;
 				
 				case 10:	//profit
-					/*x = parseFloat();
-					if(x > 1)
-						tradesWon += 1;
-					*/
 					cell.innerHTML = formatAsCurrency(object.realizedPL);
 					colorizeLogCells(row, object.realizedPL);
 				break;
@@ -162,6 +154,7 @@ function addHistoryData(data)
 			  default: console.log("Loop shouldn't get this far"); break;
 			}
 		}
+		updateTrade(object);
     }
 	return true;
 }
@@ -273,6 +266,7 @@ function buildSummaryTable(data)
 {	
 	var table = document.getElementById("summary");
 	let index = 0;
+	oandaAccount.symbols = [];
 	
     // Create table rows
     for (const object of data) //loop through trades
@@ -286,11 +280,8 @@ function buildSummaryTable(data)
 			{
 				case 0:	
 					var name = object.instrument;		
-					if(!symbols.includes(name))
-					{
-						symbols[index] = name;
+					if(newSymbol(index, name))
 						index++;
-					}		
 					cell.innerHTML = name;
 				break;
 				
@@ -375,8 +366,32 @@ function populateStats(data)
 function populateTradesTable(data)
 {
 	let gain = 0;
+	let index = 0;
 	var table = document.getElementById("trades");
-	
+	const rows = table.rows;
+
+// Iterate through rows
+	for (let i = 0; i < rows.length; i++) 
+	{
+		switch(i)
+		{
+			case 0:	
+			  const row = rows[i];
+			  
+			   var cell1 = row.insertCell(1);
+			   cell1.innerHTML = oandaAccount.totalTrades;   
+			   /*
+			   var cell2 = row.insertCell(3);
+			   cell2.innerHTML = "Me";
+				   
+			   var cell3 = row.insertCell(5);
+			   cell3.innerHTML = "Not";*/
+			break;
+			
+			default:	break;
+		}
+	   
+	}
 	return true;
 }
 
@@ -401,3 +416,61 @@ function colorizeText(textElement, value)
 	else if (value > 0)
 		textElement.className = "gainText";		
 }
+
+function newSymbol(index, name)
+{	
+	if(!oandaAccount.symbols.includes(name))
+	{
+		instrument = new Object();
+		instrument.name = name;
+		instrument.totalTrades = 0;
+		
+		instrument.shortsTotal = 0;
+		instrument.longsTotal = 0;
+		
+		instrument.longsWon = 0;
+		instrument.shortsWon = 0;
+		
+		instrument.longsProfit = 0;
+		instrument.shortsProfit = 0;
+		
+		oandaAccount.symbols[index] = instrument;
+		return true;
+	}
+	return false;
+}
+
+function updateTrade(obj)
+{
+	let num = parseFloat(obj.realizedPL);
+	oandaAccount.symbols.forEach(function(item) 
+	{
+		if(item.name == obj.instrument)
+		{
+			//update trade data in the account object
+			if(getAction(obj) == "BUY")
+			{
+				// update long info
+				item.longsTotal++;
+				item.longsProfit += num;
+				
+				if(num > 0)
+					item.longsWon++;
+			}
+			else
+			{
+				//update short info
+				item.shortsTotal++;
+				item.shortsProfit += num;
+				
+				if(num > 0)
+					item.shortsWon++;
+			}
+			
+			item.totalTrades++;
+			return;
+		}
+	});
+}
+
+console.log(oandaAccount);
