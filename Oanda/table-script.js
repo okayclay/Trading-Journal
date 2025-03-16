@@ -373,19 +373,48 @@ function populateTradesTable(data)
 // Iterate through rows
 	for (let i = 0; i < rows.length; i++) 
 	{
+		const row = rows[i];
 		switch(i)
 		{
 			case 0:	
-			  const row = rows[i];
-			  
 			   var cell1 = row.insertCell(1);
 			   cell1.innerHTML = oandaAccount.totalTrades;   
-			   /*
+			   
 			   var cell2 = row.insertCell(3);
-			   cell2.innerHTML = "Me";
+			   cell2.innerHTML = getLongsWon();
 				   
 			   var cell3 = row.insertCell(5);
-			   cell3.innerHTML = "Not";*/
+			   cell3.innerHTML = "Insert Data";
+			break;
+			
+			case 1:
+			   var cell1 = row.insertCell(1);
+			   cell1.innerHTML = "Insert Data";   
+			   
+			   var cell2 = row.insertCell(3);
+			   cell2.innerHTML = getShortsWon();
+				   
+			   var cell3 = row.insertCell(5);
+			   cell3.innerHTML = "Insert Data";
+			break;
+			
+			case 2:
+			   var cell1 = row.insertCell(1);
+			   cell1.innerHTML = "Insert Data";   
+			   
+			   var cell2 = row.insertCell(3);
+			   cell2.innerHTML = "Insert Data";
+				   
+			   var cell3 = row.insertCell(5);
+			   cell3.innerHTML = "Insert Data";
+			break;
+			
+			case 3:
+			   var cell1 = row.insertCell(1);
+			   cell1.innerHTML = "Insert Data";   
+			   
+			   var cell2 = row.insertCell(3);
+			   cell2.innerHTML = "Insert Data";
 			break;
 			
 			default:	break;
@@ -471,6 +500,26 @@ function updateTrade(obj)
 			return;
 		}
 	});
+}
+
+function getLongsWon()
+{
+	let num = 0;
+	oandaAccount.symbols.forEach(function(item) 
+	{
+		num += item.longsWon;
+	});
+	return num;
+}
+
+function getShortsWon()
+{
+	let num = 0;
+	oandaAccount.symbols.forEach(function(item) 
+	{
+		num += item.shortsWon;
+	});
+	return num;
 }
 
 console.log(oandaAccount);
