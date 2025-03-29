@@ -82,7 +82,6 @@ function GrabAccountInformation()
   })
   .then(data => {
 	  oandaAccount.basics = data.account;
-	  oandaAccount.symbols = [];
   })
   .catch(error => {
 	// Handle any errors here
@@ -93,6 +92,8 @@ function GrabAccountInformation()
 
 function setAccountVariables()
 {
+	oandaAccount.symbols = [];
+	
 	oandaAccount.bestProfit = 0;
 	oandaAccount.worstLoss = 0;
 	
