@@ -166,12 +166,11 @@ async function buildTradeHistoryTable()
 				case 9:	//pips
 					let p = calculatePips(object.price, object.averageClosePrice, object.instrument);
 					cell.innerHTML = p;
-					setPipStats(p);
 				break;
 				
 				case 10:	//profit
 					cell.innerHTML = formatAsCurrency(object.realizedPL);
-					colorizeLogCells(row, object.realizedPL);
+					colorizeLogCells(row, object);
 					setBestWorstTrade(object.realizedPL);
 				break;
 				
@@ -461,12 +460,29 @@ function formatAsCurrency(num)
 	return cellValue.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 }
 
-function colorizeLogCells(row, value)
-{
-	if(value < 0)
+function colorizeLogCells(row, trade)
+{	
+	//pips
+	let p = calculatePips(trade.price, trade.averageClosePrice, trade.instrument);
+	
+	//do pips here too
+	if(trade.realizedPL < 0)
+	{
+		//so find worst amount of pips
 		row.className = "lossCell";
-	else if (value > 0)
+		
+		if(p > oandaAccount.worstPips)
+			oandaAccount.worstPips = p;
+			
+	}
+	else if (trade.realizedPL > 0)
+	{
+		//so find best amount of pips
 		row.className = "gainCell";	
+		
+		if(p > oandaAccount.mostPips)
+			oandaAccount.mostPips = p;
+	}
 }
 
 function colorizeText(textElement, value)
@@ -577,15 +593,16 @@ function getShortsWon()
 function setBestWorstTrade(num)
 {
 	if(num > oandaAccount.bestProfit)
+	{
 		oandaAccount.bestProfit = num;
+	}
 	else if (num < oandaAccount.worstLoss)
+	{
 		oandaAccount.worstLoss = num;
+	}
 }
 
-function setPipStats(pips)
+function calculateAverage()
 {
-	if(pips > oandaAccount.mostPips)
-		oandaAccount.mostPips = pips;
-	else if (pips < oandaAccount.worstPips)
-		oandaAccount.worstPips = pips;
+	
 }
