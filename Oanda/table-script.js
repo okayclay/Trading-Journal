@@ -8,15 +8,14 @@ function grabAccountData()
 	setAccountVariables();
 	
 	//do all api calls first
-	GrabPositions();
+	//GrabPositions();
 	GrabAccountInformation();
 	GrabTradeHistory();	//most important!
 }
 
-//#region api calls
-function GrabPositions()
+function GrabTradeHistory() 
 {
-	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/positions', {
+	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/trades?state=CLOSED', {
 	  headers: {
 		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
 	  }
@@ -31,30 +30,6 @@ function GrabPositions()
   .then(data => {
 	// Process the response data here
 	oandaAccount.lastTransactionID = data.lastTransactionID;
-	oandaAccount.positions = data.positions;
-  })
-  .catch(error => {
-	// Handle any errors here
-	console.error(error); // Example: Logging the error to the console
-  });
-}
-
-function GrabTradeHistory() 
-{
-	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/trades?state=CLOSED&beforeID=1387', {
-	  headers: {
-		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
-	  }
-	})
-  .then(response => {
-	if (response.ok) {
-		return response.json(); // Parse the response data as JSON
-	} else {
-	  throw new Error('API request failed');
-	}
-  })
-  .then(data => {
-	// Process the response data here
 	oandaAccount.trades = data.trades;
 	oandaAccount.totalTrades = data.trades.length;
 	console.log(oandaAccount);
@@ -295,7 +270,7 @@ async function buildSummaryTable()
 	let index = 0;
 	
     // Create table rows
-    for (const object of oandaAccount.positions) //loop through trades
+    for (const object of oandaAccount.basics.positions) //loop through trades
 	{	
         const row = table.insertRow();
 			
@@ -602,7 +577,8 @@ function setBestWorstTrade(num)
 	}
 }
 
-function calculateAverage()
+function calculateAverageWin()
 {
 	
 }
+
