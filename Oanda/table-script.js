@@ -2,7 +2,7 @@ var activeTab ="";
 
 const oandaAccount = new Object();
 let globalIndex = 0;
-let transactionsPages = [];
+let tradeIndex = 0;
 
 function grabAccountData()
 {
@@ -16,7 +16,7 @@ function grabAccountData()
 
 function grabALLtransactions()
 {
-	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/transactions/?from=2024-06-01T23:52:16.953896884Z', {
+	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/transactions/?from=2024-06-22T00:11:53.871960883Z&type=ORDER_FILL', {
 	  headers: {
 		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
 	  }
@@ -29,7 +29,6 @@ function grabALLtransactions()
 	}
   })
   .then(data => {
-	  transactionsPages = data.pages;
 	  //console.log(data);
 	  loopThroughAllTransactions(data);
   })
@@ -63,6 +62,7 @@ function grabSpecificTransactionPage(page)
   })
   .then(data => {
 	  console.log(data);
+	  saveClosedTrades(data.transactions);
   })
   .catch(error => {
 	// Handle any errors here
@@ -120,6 +120,20 @@ function GrabAccountInformation()
 	console.error(error); // Example: Logging the error to the console
   });
 }	
+
+function saveClosedTrades(data)
+{
+    for (const trade of data) //loop through trades
+	{
+		if(trade.tradesClosed)
+		{
+			oandaAccount.transactions[tradeIndex] = trade;
+			tradeIndex++;
+		}
+	}
+	console.log(oandaAccount.transactions);
+	return true;	//when done
+}
 //#endregion api calls
 
 function setAccountVariables()
@@ -131,6 +145,8 @@ function setAccountVariables()
 	
 	oandaAccount.mostPips = 0;
 	oandaAccount.worstPips = 0;
+	
+	oandaAccount.transactions = [];
 }
 
 async function buildTables()
