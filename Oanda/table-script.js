@@ -2,15 +2,72 @@ var activeTab ="";
 
 const oandaAccount = new Object();
 let globalIndex = 0;
+let transactionsPages = [];
 
 function grabAccountData()
 {
 	setAccountVariables();
 	
 	//do all api calls first
-	//GrabPositions();
+	grabALLtransactions();
 	GrabAccountInformation();
 	GrabTradeHistory();	//most important!
+}
+
+function grabALLtransactions()
+{
+	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/transactions/?from=2024-06-01T23:52:16.953896884Z', {
+	  headers: {
+		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
+	  }
+	})
+  .then(response => {
+	if (response.ok) {
+		return response.json(); // Parse the response data as JSON
+	} else {
+	  throw new Error('API request failed');
+	}
+  })
+  .then(data => {
+	  transactionsPages = data.pages;
+	  //console.log(data);
+	  loopThroughAllTransactions(data);
+  })
+  .catch(error => {
+	// Handle any errors here
+	console.error(error); // Example: Logging the error to the console
+  });
+}
+
+function loopThroughAllTransactions(data)
+{
+	data.pages.forEach(function(item) 
+	{
+		grabSpecificTransactionPage(item);
+	});
+}
+
+function grabSpecificTransactionPage(page)
+{
+	fetch(page, {
+	  headers: {
+		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
+	  }
+	})
+  .then(response => {
+	if (response.ok) {
+		return response.json(); // Parse the response data as JSON
+	} else {
+	  throw new Error('API request failed');
+	}
+  })
+  .then(data => {
+	  console.log(data);
+  })
+  .catch(error => {
+	// Handle any errors here
+	console.error(error); // Example: Logging the error to the console
+  });
 }
 
 function GrabTradeHistory() 
@@ -32,7 +89,7 @@ function GrabTradeHistory()
 	oandaAccount.lastTransactionID = data.lastTransactionID;
 	oandaAccount.trades = data.trades;
 	oandaAccount.totalTrades = data.trades.length;
-	console.log(oandaAccount);
+	//console.log(oandaAccount);
 	buildTables();
   })
   .catch(error => {
