@@ -13,34 +13,8 @@ async function grabAccountData()
 	//do all api calls first
 	grabALLTransactions();
 	await delay(5000);
-	//grabAllTradeTransactions();
 	GrabAccountInformation();
 	GrabTradeHistory();	//most important!	
-}
-
-function grabAllTradeTransactions()
-{
-	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/transactions/?from=2024-06-22T00:11:53.871960883Z&type=ORDER_FILL', {
-	  headers: {
-		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
-	  }
-	})
-  .then(response => {
-	if (response.ok) {
-		return response.json(); // Parse the response data as JSON
-	} else {
-	  throw new Error('API request failed');
-	}
-  })
-  .then(data => {
-	 // console.log(data);
-	 console.log("Grabbed transactions\n");
-	 loopThroughAllTransactions(data);
-  })
-  .catch(error => {
-	// Handle any errors here
-	console.error(error); // Example: Logging the error to the console
-  });
 }
 
 async function grabALLTransactions()
@@ -58,7 +32,7 @@ async function grabALLTransactions()
 	}
   })
   .then(data => {
-	//  console.log(data);
+	//console.log(data);
 	loopThroughAllTransactions(data);
   })
   .catch(error => {
@@ -69,7 +43,6 @@ async function grabALLTransactions()
 
 function loopThroughAllTransactions(data)
 {
-	 console.log("looping through transactions\n");
 	data.pages.forEach(function(item) 
 	{
 		grabSpecificTransactionPage(item);
@@ -91,9 +64,9 @@ function grabSpecificTransactionPage(page)
 	}
   })
   .then(data => {
-	 // console.log(data);
-	 findHighest(data.transactions);
-	  //saveClosedTrades(data.transactions);
+	  console.log(data);
+	  findHighest(data.transactions);
+	  filterTransactionTypes(data.transactions);
   })
   .catch(error => {
 	// Handle any errors here
@@ -152,20 +125,41 @@ function GrabAccountInformation()
   });
 }	
 
-function saveClosedTrades(data)
-{
-    for (const trade of data) //loop through trades
+function saveClosedTrades(trade)
+{ 
+	if(trade.tradesClosed)
 	{
-		if(trade.tradesClosed)
-		{
-			oandaAccount.transactions[tradeIndex] = trade;
-			tradeIndex++;
-		}
+		oandaAccount.transactions[tradeIndex] = trade;
+		tradeIndex++;
 	}
-	//console.log(oandaAccount.transactions);
-	return true;	//when done
 }
 //#endregion api calls
+
+function filterTransactionTypes(data)
+{
+	for (const trade of data) //loop through trades
+	{
+		switch(trade.type)
+		{
+			case "ORDER_FILL": 		saveClosedTrades(trade); 	break;
+			case "TRANSFER_FUNDS" :	addUpTransfers(trade);		break;
+			default:											break;
+		}
+	}
+}
+
+function addUpTransfers(transfer)
+{
+	if(transfer.amount > 0)	//deposit
+	{
+		oandaAccount.deposits += transfer.amount;
+	}
+	else
+	{
+		//withdrawal
+		oandaAccount.withdrawals -= transfer.amount;
+	}
+}
 
 function setAccountVariables()
 {
@@ -181,6 +175,9 @@ function setAccountVariables()
 
 	balanceAmount = oandaAccount.initialBalance = 100000;	//TODO: hard code this for now, but circle back
 	oandaAccount.Highest = 0;	//the most profit I've had in the account at once
+	
+	oandaAccount.deposits = 0;
+	oandaAccount.withdrawals = 0;
 }
 
 async function buildTables()
@@ -444,7 +441,6 @@ function populateStats()
 			cell.innerHTML = "Highest";
 			info.innerHTML = formatAsCurrency(oandaAccount.Highest);
 			colorizeText(info, oandaAccount.Highest);
-			console.log("Using Highest\n");
 			break;
 
 		case 3:
@@ -461,14 +457,15 @@ function populateStats()
 			
 		case 1:
 			cell.innerHTML = "Deposits";
+			info.innerHTML = formatAsCurrency(oandaAccount.deposits);
 			break;
 			
 		case 0:
 			cell.innerHTML = "Withdrawals";
+			info.innerHTML = formatAsCurrency(oandaAccount.withdrawals);
 			break;
 				
-		default:
-				break;
+		default: 	break;
 		}
 	}
 }
@@ -695,7 +692,6 @@ function calculateAverageWin()
 //lets do deposits, withdrawals and highest next
 function findHighest(data)
 {
-	 console.log("find highest\n");
 	for (const trade of data) //loop through trades
 	{
 		if(trade.accountBalance && trade.accountBalance > balanceAmount)	//we love a null check
@@ -707,6 +703,5 @@ function findHighest(data)
 	if( (oandaAccount.Highest + oandaAccount.initialBalance) < balanceAmount)	//to avoid multiple subtracts
 	{
 		oandaAccount.Highest = balanceAmount - oandaAccount.initialBalance;
-		console.log("Setting highest\n");
 	}
 }
