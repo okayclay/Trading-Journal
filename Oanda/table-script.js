@@ -32,7 +32,6 @@ async function grabALLTransactions()
 	}
   })
   .then(data => {
-	//console.log(data);
 	loopThroughAllTransactions(data);
   })
   .catch(error => {
@@ -64,7 +63,6 @@ function grabSpecificTransactionPage(page)
 	}
   })
   .then(data => {
-	  console.log(data);
 	  findHighest(data.transactions);
 	  filterTransactionTypes(data.transactions);
   })
@@ -93,7 +91,6 @@ function GrabTradeHistory()
 	oandaAccount.lastTransactionID = data.lastTransactionID;
 	oandaAccount.trades = data.trades;
 	oandaAccount.totalTrades = data.trades.length;
-	//console.log(oandaAccount);
 	buildTables();
   })
   .catch(error => {
@@ -118,6 +115,7 @@ function GrabAccountInformation()
   })
   .then(data => {
 	  oandaAccount.basics = data.account;
+	  console.log(oandaAccount);
   })
   .catch(error => {
 	// Handle any errors here
@@ -405,7 +403,6 @@ function buildSummaryTable()
 
 function populateStats()
 {
-	let gain = 0;
 	var table = document.getElementById("stats");
 	for (let i = 0; i < 10; i++)	//loop through trade data
 	{
@@ -418,10 +415,17 @@ function populateStats()
 	  {
 		case 9:	
 			cell.innerHTML = "Gain";
+			let gain = 0.0;
+			gain = (oandaAccount.basics.balance - oandaAccount.initialBalance) / 1000.0;
+			info.innerHTML = gain.toFixed(2) + "%";
 			break;
 			
 		case 8:
 			cell.innerHTML = "Abs. Gain";
+			let x = 0.0;
+			x = oandaAccount.Highest / 1000.0;
+			info.innerHTML = x.toFixed(2) + "%";	
+			colorizeText(info, x);
 			break;
 				
 		case 7:
@@ -689,7 +693,6 @@ function calculateAverageWin()
 	
 }
 
-//lets do deposits, withdrawals and highest next
 function findHighest(data)
 {
 	for (const trade of data) //loop through trades
@@ -704,4 +707,11 @@ function findHighest(data)
 	{
 		oandaAccount.Highest = balanceAmount - oandaAccount.initialBalance;
 	}
+}
+
+function calculateGain()
+{
+	//(Balance - initialBalance) / 1000 -> formula
+	let gain = (oandaAccount.basics.balance - oandaAccount.initialBalance) / 1000.0;
+	return gain;
 }
