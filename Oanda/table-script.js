@@ -4,6 +4,7 @@ const oandaAccount = new Object();
 let globalIndex = 0;
 let tradeIndex = 0;
 let balanceAmount = 0;
+let okayToOpen = false;
 
 const delay = ms => new Promise(res => setTimeout(res, ms));
 
@@ -180,10 +181,16 @@ function setAccountVariables()
 
 async function buildTables()
 {
-	await buildTradeHistoryTable();
-	await buildSummaryTable();
-	await populateStats();
-	await populateTradesTable();
+	let con1 = await buildTradeHistoryTable();
+	let con2 = await buildSummaryTable();
+	let con3 = await populateStats();
+	let con4 = await populateTradesTable();
+	
+	while(!con1 && !con2 && !con3 && !con4)
+	{		
+		okayToOpen = false;
+	}
+	okayToOpen = true;
 }	
 
 function buildTradeHistoryTable() 
@@ -340,6 +347,12 @@ function openTab(evt, tabName)
 {
   var i, tabcontent, tablinks;
   
+  if(!okayToOpen)
+  {
+	  console.log("Not done loading\n");
+	  return;
+  }
+  
   //close all the tabs
   tabcontent = document.getElementsByClassName("tabcontent");
   for (i = 0; i < tabcontent.length; i++) {
@@ -472,6 +485,7 @@ function populateStats()
 		default: 	break;
 		}
 	}
+	return true;
 }
 
 function populateTradesTable()
@@ -707,11 +721,4 @@ function findHighest(data)
 	{
 		oandaAccount.Highest = balanceAmount - oandaAccount.initialBalance;
 	}
-}
-
-function calculateGain()
-{
-	//(Balance - initialBalance) / 1000 -> formula
-	let gain = (oandaAccount.basics.balance - oandaAccount.initialBalance) / 1000.0;
-	return gain;
 }
