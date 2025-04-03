@@ -5,6 +5,8 @@ let globalIndex = 0;
 let tradeIndex = 0;
 let balanceAmount = 0;
 let okayToOpen = false;
+let totalProfits = 0;	//amount of money made
+let totalLosses = 0;	//amount of money lost
 
 const delay = ms => new Promise(res => setTimeout(res, ms));
 
@@ -91,7 +93,6 @@ function GrabTradeHistory()
 	// Process the response data here
 	oandaAccount.lastTransactionID = data.lastTransactionID;
 	oandaAccount.trades = data.trades;
-	oandaAccount.totalTrades = data.trades.length;
 	buildTables();
   })
   .catch(error => {
@@ -177,11 +178,15 @@ function setAccountVariables()
 	
 	oandaAccount.deposits = 0;
 	oandaAccount.withdrawals = 0;
+	
+	oandaAccount.TradesWon = 0;
 }
 
 async function buildTables()
 {
 	let con1 = await buildTradeHistoryTable();
+	storeMoreValues();
+	
 	let con2 = await buildSummaryTable();
 	let con3 = await populateStats();
 	let con4 = await populateTradesTable();
@@ -192,6 +197,12 @@ async function buildTables()
 	}
 	okayToOpen = true;
 }	
+
+function storeMoreValues()
+{
+	oandaAccount.totalTrades = oandaAccount.trades.length;
+	oandaAccount.TradesWon = getLongsWon() + getShortsWon();
+}
 
 function buildTradeHistoryTable() 
 {
@@ -530,7 +541,9 @@ function populateTradesTable()
 			   cell1.innerHTML = "Insert Data";   
 			   
 			   var cell2 = row.insertCell(3);
-			   cell2.innerHTML = "Insert Data";
+			   var avg = totalProfits / oandaAccount.TradesWon;
+			   cell2.innerHTML = formatAsCurrency(avg);
+			   colorizeText(cell2, avg);
 				   
 			   var cell3 = row.insertCell(5);
 			   cell3.innerHTML = oandaAccount.mostPips;
@@ -541,7 +554,9 @@ function populateTradesTable()
 			   cell1.innerHTML = "Insert Data";   
 			   
 			   var cell2 = row.insertCell(3);
-			   cell2.innerHTML = "Insert Data";
+			   var avg = totalLosses / (oandaAccount.totalTrades - oandaAccount.TradesWon);
+			   cell2.innerHTML = formatAsCurrency(avg.toFixed(2));
+			   colorizeText(cell2, avg);
 			   
 			   var cell3 = row.insertCell(5);
 			   cell3.innerHTML = oandaAccount.worstPips;
@@ -648,7 +663,14 @@ function updateTrade(obj)
 				item.longsProfit += num;
 				
 				if(num > 0)
-					item.longsWon++;
+				{
+					item.longsWon++;		
+					totalProfits += num;
+				}
+				else
+				{
+					totalLosses += num;
+				}
 			}
 			else
 			{
@@ -657,7 +679,14 @@ function updateTrade(obj)
 				item.shortsProfit += num;
 				
 				if(num > 0)
+				{
 					item.shortsWon++;
+					totalProfits += num;
+				}
+				else
+				{
+					totalLosses += num;
+				}
 			}
 			
 			item.totalTrades++;
@@ -700,11 +729,6 @@ function setBestWorstTrade(num)
 	{
 		oandaAccount.worstLoss = num;
 	}
-}
-
-function calculateAverageWin()
-{
-	
 }
 
 function findHighest(data)
