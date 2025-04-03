@@ -7,6 +7,7 @@ let balanceAmount = 0;
 let okayToOpen = false;
 let totalProfits = 0;	//amount of money made
 let totalLosses = 0;	//amount of money lost
+let totalTradeLength = 0;
 
 const delay = ms => new Promise(res => setTimeout(res, ms));
 
@@ -284,7 +285,8 @@ function buildTradeHistoryTable()
 				break;
 				
 				case 11:	//duration
-					cell.innerHTML = getDuration(object.openTime, object.closeTime);
+					var x = getDuration(object.openTime, object.closeTime);
+					cell.innerHTML = convertDuration(x);
 					break;
 				
 			  default: console.log("Loop shouldn't get this far"); break;
@@ -297,7 +299,6 @@ function buildTradeHistoryTable()
 
 function getDuration(startDate, endDate) 
 {
-	let durationString ='';
 	const start = new Date(startDate).getTime();
 	const end = new Date(endDate).getTime();
 
@@ -307,7 +308,14 @@ function getDuration(startDate, endDate)
 	}
 
 	const diff = end - start;
+	totalTradeLength += diff;	//avg this out later
+	return diff;
+}
 
+function convertDuration(diff)
+{
+	let durationString ='';
+	
 	const days = Math.floor(diff / (1000 * 60 * 60 * 24));
 	const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
 	const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
@@ -326,6 +334,12 @@ function getDuration(startDate, endDate)
 		durationString += seconds + ' seconds';
 	
 	return durationString;
+}
+
+function getAvgTradeDuration()
+{
+	var x = totalTradeLength / oandaAccount.totalTrades;
+	return convertDuration(x);
 }
 
 function getAction(trade)
@@ -565,7 +579,7 @@ function populateTradesTable()
 			
 			case 3:
 			   var cell1 = row.insertCell(1);
-			   cell1.innerHTML = "Insert Data";   
+			   cell1.innerHTML = getAvgTradeDuration();   
 			   
 			   var cell2 = row.insertCell(3);
 			   var avg = totalLosses / (oandaAccount.totalTrades - oandaAccount.TradesWon);
