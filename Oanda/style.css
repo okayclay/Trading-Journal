@@ -62,19 +62,19 @@ td == cell
 th == header
 
 */
-table {
+table.default {
 	font-family: Arial, Helvetica, sans-serif;
     width: 100%;
     border-collapse: collapse;
 }
 
-th, td {
+table.default th, table.default td {
     border: 1px solid #ddd;
     padding: 8px;
     text-align: center;
 }
 
-th {
+table.default th {
   padding-top: 12px;
   padding-bottom: 12px;
   text-align: center;
@@ -82,12 +82,15 @@ th {
   color: white;
 }
 
-tr:hover {
+table.default tr:hover {
 	font-weight: bold
 }
 
 table.stats {
 	border: none;
+	font-family: Arial, Helvetica, sans-serif;
+    width: 100%;
+    border-collapse: collapse;
 }
 
 table.stats th
@@ -104,6 +107,36 @@ table.stats td {
     border: none;
     padding: 8px;
     text-align: center;
+}
+table.stats tr:hover {
+	font-weight: bold
+}
+
+table.trades {
+	border: none;
+	font-family: Arial, Helvetica, sans-serif;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table.trades th
+{
+    border: none;
+    padding: 8px;
+    text-align: center;
+	background-color: transparent;
+	color: black;
+	font-weight: normal;
+}
+
+table.trades td {
+    border: none;
+    padding: 8px;
+    text-align: center;
+}
+
+table.trades td:hover {
+	font-weight: bold
 }
 
 /* Footer */
