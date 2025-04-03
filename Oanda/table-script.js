@@ -525,8 +525,8 @@ function populateTradesTable()
 			break;
 			
 			case 1:
-			   var cell1 = row.insertCell(1);
-			   cell1.innerHTML = "Insert Data";   
+			  // var cell1 = row.insertCell(1);
+			  // cell1.innerHTML = "Insert Data";   
 			   
 			   var cell2 = row.insertCell(3);
 			   cell2.innerHTML = getShortsWon();
@@ -538,7 +538,7 @@ function populateTradesTable()
 			
 			case 2:
 			   var cell1 = row.insertCell(1);
-			   cell1.innerHTML = "Insert Data";   
+			   cell1.innerHTML = "Insert Data";
 			   
 			   var cell2 = row.insertCell(3);
 			   var avg = totalProfits / oandaAccount.TradesWon;

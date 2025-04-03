@@ -151,6 +151,13 @@ table.stats td {
   border-top: none;
 }
 
+hr.gradient
+{
+	background: linear-gradient(to right, red, yellow);
+	height: 5px;
+	border: 0;
+}
+
 /* color palette */
 .lossCell {background-color:  #FF5858; }
 .gainCell {background-color:  #6AE05E; }
