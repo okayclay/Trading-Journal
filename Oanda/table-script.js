@@ -10,8 +10,22 @@ let totalLosses = 0;	//amount of money lost
 
 const delay = ms => new Promise(res => setTimeout(res, ms));
 
+var myVar;
+
+function displayLoading()
+{
+	myVar = setTimeout(showPage, 5500);	
+}
+
+function showPage()
+{
+  document.getElementById("loader").style.display = "none";
+  document.getElementById("myDiv").style.display = "block";
+}
+
 async function grabAccountData()
 {
+	displayLoading();	//loading animation
 	setAccountVariables();
 	//do all api calls first
 	grabALLTransactions();
