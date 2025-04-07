@@ -147,6 +147,10 @@ function saveClosedTrades(trade)
 		oandaAccount.transactions[tradeIndex] = trade;
 		tradeIndex++;
 	}
+	else if (trade.tradeOpened)
+	{
+		console.log(trade);
+	}
 }
 //#endregion api calls
 
