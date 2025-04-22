@@ -1,9 +1,11 @@
+import * as tradeScript from './trade.js';
 const delay = ms => new Promise(res => setTimeout(res, ms));
 
 const oandaAccount = new Object();
 let balanceAmount = 0;
 let totalTradeLength = 0;
 let tradeIndex = 0;
+let index = 0;
 
 export function grabAccountData()
 {
@@ -150,14 +152,15 @@ function setAccountVariables()
 	oandaAccount.withdrawals = 0;
 	
 	oandaAccount.TradesWon = 0;
+
+	oandaAccount.temp = [];	//will hold trades until its perfect
 }
 
-function storeMoreValues()
+export function storeMoreValues()
 {
 	oandaAccount.totalTrades = oandaAccount.trades.length;
 	oandaAccount.TradesWon = getLongsWon() + getShortsWon();
 }
-
 
 function getLongsWon()
 {
@@ -207,7 +210,6 @@ function findHighest(data)
 	}
 }
 
-
 function getAvgTradeDuration()
 {
     var x = totalTradeLength / oandaAccount.totalTrades;
@@ -225,7 +227,11 @@ function saveClosedTrades(trade)
 	}
 	else if (trade.tradeOpened)
 	{
-		console.log(trade);
+		//this is where we use the new TradeClass
+		let x = new tradeScript.TradeClass(trade.accountID, trade.instrument, trade.id, trade.price, trade.time, trade.units);
+		oandaAccount.temp[index] = x;
+		index++;
+		console.log(x);
 	}
 }
 
@@ -240,4 +246,16 @@ function addUpTransfers(transfer)
 		//withdrawal
 		oandaAccount.withdrawals -= transfer.amount;
 	}
+}
+
+function findTrade(id)
+{
+	for (const trade of oandaAccount.trades) //loop through trades
+	{
+		if(trade.id == id)
+		{
+			return trade;
+		}
+	}
+	return null;
 }

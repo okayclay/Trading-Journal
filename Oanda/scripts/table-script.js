@@ -1,5 +1,4 @@
 import * as accountScript from './account.js';
-import * as tradeScript from './trade.js';
 
 var activeTab ="";
 
@@ -46,7 +45,7 @@ function showPage()
 async function buildTables()
 {
 	let con1 = await buildTradeHistoryTable();
-	storeMoreValues();
+	accountScript.storeMoreValues();
 	
 	let con2 = await buildSummaryTable();
 	let con3 = await populateStats();

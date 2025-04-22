@@ -1,4 +1,4 @@
-class TradeClass 
+export class TradeClass 
 {
 	constructor(accountID, instrument, id, openPrice, timeStamp, units)
 	{
