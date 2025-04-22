@@ -1,9 +1,15 @@
-async function grabAccountData()
+const delay = ms => new Promise(res => setTimeout(res, ms));
+
+const oandaAccount = new Object();
+let balanceAmount = 0;
+let totalTradeLength = 0;
+let tradeIndex = 0;
+
+export function grabAccountData()
 {
 	setAccountVariables();
 	//do all api calls first
 	grabALLTransactions();
-	await delay(5000);
 	GrabAccountInformation();
 	GrabTradeHistory();	//most important!	
 }
@@ -81,7 +87,6 @@ function GrabTradeHistory()
 	// Process the response data here
 	oandaAccount.lastTransactionID = data.lastTransactionID;
 	oandaAccount.trades = data.trades;
-	buildTables();
   })
   .catch(error => {
 	// Handle any errors here
@@ -207,4 +212,32 @@ function getAvgTradeDuration()
 {
     var x = totalTradeLength / oandaAccount.totalTrades;
     return convertDuration(x);
+}
+
+export function getTrades() { return oandaAccount.trades; }
+
+function saveClosedTrades(trade)
+{ 
+	if(trade.tradesClosed)
+	{
+		oandaAccount.transactions[tradeIndex] = trade;
+		tradeIndex++;
+	}
+	else if (trade.tradeOpened)
+	{
+		console.log(trade);
+	}
+}
+
+function addUpTransfers(transfer)
+{
+	if(transfer.amount > 0)	//deposit
+	{
+		oandaAccount.deposits += transfer.amount;
+	}
+	else
+	{
+		//withdrawal
+		oandaAccount.withdrawals -= transfer.amount;
+	}
 }

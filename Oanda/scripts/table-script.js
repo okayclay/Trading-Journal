@@ -3,16 +3,10 @@ import * as tradeScript from './trade.js';
 
 var activeTab ="";
 
-const oandaAccount = new Object();
 let globalIndex = 0;
-let tradeIndex = 0;
-let balanceAmount = 0;
 let okayToOpen = false;
 let totalProfits = 0;	//amount of money made
 let totalLosses = 0;	//amount of money lost
-let totalTradeLength = 0;
-
-const delay = ms => new Promise(res => setTimeout(res, ms));
 
 var myVar;
 
@@ -26,12 +20,15 @@ function initializePage()
 	displayLoading();	//loading animation
 
 	if(accountScript)
+	{
 		console.log("successfully loaded account script\n");
+		accountScript.grabAccountData();
+		myVar = setTimeout(buildTables, 5500);	//wait for the account data to load before building tables	
+	}
 	else
 		console.log("failed to load account script\n");
-
-	accountScript.grabAccountData();	//grab account data
 }
+
 
 function displayLoading()
 {
@@ -44,33 +41,7 @@ function showPage()
   document.getElementById("loader").style.display = "none";
   document.getElementById("myDiv").style.display = "block";
 }
-
-function saveClosedTrades(trade)
-{ 
-	if(trade.tradesClosed)
-	{
-		oandaAccount.transactions[tradeIndex] = trade;
-		tradeIndex++;
-	}
-	else if (trade.tradeOpened)
-	{
-		console.log(trade);
-	}
-}
 //#endregion api calls
-
-function addUpTransfers(transfer)
-{
-	if(transfer.amount > 0)	//deposit
-	{
-		oandaAccount.deposits += transfer.amount;
-	}
-	else
-	{
-		//withdrawal
-		oandaAccount.withdrawals -= transfer.amount;
-	}
-}
 
 async function buildTables()
 {
@@ -91,9 +62,9 @@ async function buildTables()
 function buildTradeHistoryTable() 
 {
 	var table = document.getElementById("log");
-	
+	console.log(accountScript.getTrades());
     // Create table rows
-    for (const object of oandaAccount.trades) //loop through trades
+    for (const object of accountScript.getTrades()) //loop through trades
 	{	
 		if(object.realizedPL == 0)
 			continue;
