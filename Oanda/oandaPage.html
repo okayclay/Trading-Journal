@@ -1,12 +1,19 @@
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trading Journal</title>
 	<link rel="stylesheet" href="style.css">
-    <script type = "text/javascript" src="table-script.js"></script>
+    <!-- <script language="JavaScript" type = "module" src="../Oanda/scripts/table-script.js"></script> -->
+	<script>
+        // Define the function that will be called onload
+        function myFunction() {
+            alert("Page has loaded!");
+        }
+    </script>
 	</head>
-	<body onload="grabAccountData()">
+	<body onload="myFunction()">
 		<div class="header">
 		  <h1>Oanda Account</h1>
 		</div>
@@ -16,7 +23,7 @@
 		  <a href="#">Link</a>
 		  <a href="#" style="float:right">Link</a> -->
 		</div>
-		<div id="loader"></div>
+		<div id="loader" style="display:none;"></div>
 		<div style="display:none;" id="myDiv" class="animate-bottom">
 			<div class="tab">
 			  <button class="tablinks" onclick="openTab(event, 'US')">Stats</button>
