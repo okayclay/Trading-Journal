@@ -16,6 +16,11 @@ const delay = ms => new Promise(res => setTimeout(res, ms));
 
 var myVar;
 
+$(document).ready(function() {
+	// Call the function defined in script1.js
+	initializePage();
+  });
+
 function initializePage()
 {
 	displayLoading();	//loading animation
