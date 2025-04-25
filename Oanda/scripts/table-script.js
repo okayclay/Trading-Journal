@@ -20,9 +20,9 @@ function initializePage()
 
 	if(accountScript)
 	{
-		console.log("successfully loaded account script\n");
+		//console.log("successfully loaded account script\n");
 		accountScript.grabAccountData();
-		myVar = setTimeout(buildTables, 5500);	//wait for the account data to load before building tables	
+		//myVar = setTimeout(buildTables, 5500);	//wait for the account data to load before building tables	
 	}
 	else
 		console.log("failed to load account script\n");
@@ -86,7 +86,7 @@ function buildTradeHistoryTable()
 				break;
 				
 				case 3: // Action
-					cell.innerHTML = getAction(object);
+				//	cell.innerHTML = getAction(object);
 				break;
 				
 				case 4:	//Units
@@ -112,25 +112,25 @@ function buildTradeHistoryTable()
 				break;
 				
 				case 9:	//pips
-					let p = calculatePips(object.price, object.averageClosePrice, object.instrument);
-					cell.innerHTML = p;
+				//	let p = calculatePips(object.price, object.averageClosePrice, object.instrument);
+				//	cell.innerHTML = p;
 				break;
 				
 				case 10:	//profit
 					cell.innerHTML = formatAsCurrency(object.realizedPL);
-					colorizeLogCells(row, object);
-					setBestWorstTrade(object.realizedPL);
+				//	colorizeLogCells(row, object);
+				//	setBestWorstTrade(object.realizedPL);
 				break;
 				
 				case 11:	//duration
-					var x = getDuration(object.openTime, object.closeTime);
-					cell.innerHTML = convertDuration(x);
+				//	var x = getDuration(object.openTime, object.closeTime);
+				//	cell.innerHTML = convertDuration(x);
 					break;
 				
 			  default: console.log("Loop shouldn't get this far"); break;
 			}
 		}
-		updateTrade(object);
+		//updateTrade(object);
     }
 	return true;
 }

@@ -221,28 +221,17 @@ function getAvgTradeDuration()
 export function getTrades() { return oandaAccount.trades; }
 
 function saveClosedTrades(trade)
-{ 
-	//console.log(trade)
+{
 	if(trade.tradesClosed)
 	{
-		//console.log("Close trade: " + trade.tradesClosed[0].tradeID);
 		let t = findTrade(trade.tradesClosed[0].tradeID);	//find the trade that was closed
-		//console.log(t);
 		if(t != null)
 		{
-		//	console.log("Trade was found");
 			t.closeTrade(trade.price, trade.time, trade.units);	//close the trade
-			//t.closeTrade(trade.price, trade.time, trade.units);	//close the trade
-		//	console.log(t);
-		}
-		else 
-		{
-		//	console.log("Trade was not found: "+ trade.tradesClosed[0].tradeID);
 		}
 	}
 	else if (trade.tradeOpened)
 	{
-		//console.log("Open new trade with ID: " + trade.id);
 		//this is where we use the new TradeClass
 		let x = new tradeScript.TradeClass(trade.accountID, trade.instrument, trade.id, trade.price, trade.time, trade.units);
 		oandaAccount.temp[index] = x;
