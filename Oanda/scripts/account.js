@@ -14,6 +14,9 @@ export function grabAccountData()
 	grabALLTransactions();
 	GrabAccountInformation();
 	GrabTradeHistory();	//most important!	
+
+	//show finished product
+	console.log(oandaAccount);
 }
 
 async function grabALLTransactions()
@@ -112,7 +115,6 @@ function GrabAccountInformation()
   })
   .then(data => {
 	  oandaAccount.basics = data.account;
-	  console.log(oandaAccount);
   })
   .catch(error => {
 	// Handle any errors here
@@ -220,18 +222,31 @@ export function getTrades() { return oandaAccount.trades; }
 
 function saveClosedTrades(trade)
 { 
+	//console.log(trade)
 	if(trade.tradesClosed)
 	{
-		oandaAccount.transactions[tradeIndex] = trade;
-		tradeIndex++;
+		//console.log("Close trade: " + trade.tradesClosed[0].tradeID);
+		let t = findTrade(trade.tradesClosed[0].tradeID);	//find the trade that was closed
+		//console.log(t);
+		if(t != null)
+		{
+		//	console.log("Trade was found");
+			t.closeTrade(trade.price, trade.time, trade.units);	//close the trade
+			//t.closeTrade(trade.price, trade.time, trade.units);	//close the trade
+		//	console.log(t);
+		}
+		else 
+		{
+		//	console.log("Trade was not found: "+ trade.tradesClosed[0].tradeID);
+		}
 	}
 	else if (trade.tradeOpened)
 	{
+		//console.log("Open new trade with ID: " + trade.id);
 		//this is where we use the new TradeClass
 		let x = new tradeScript.TradeClass(trade.accountID, trade.instrument, trade.id, trade.price, trade.time, trade.units);
 		oandaAccount.temp[index] = x;
 		index++;
-		console.log(x);
 	}
 }
 
@@ -250,11 +265,11 @@ function addUpTransfers(transfer)
 
 function findTrade(id)
 {
-	for (const trade of oandaAccount.trades) //loop through trades
+	for (let i = 0; i < oandaAccount.temp.length; i++) 
 	{
-		if(trade.id == id)
+		if(oandaAccount.temp[i].id == id)
 		{
-			return trade;
+			return oandaAccount.temp[i];
 		}
 	}
 	return null;

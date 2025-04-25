@@ -61,7 +61,6 @@ async function buildTables()
 function buildTradeHistoryTable() 
 {
 	var table = document.getElementById("log");
-	console.log(accountScript.getTrades());
     // Create table rows
     for (const object of accountScript.getTrades()) //loop through trades
 	{	
