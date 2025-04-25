@@ -15,7 +15,6 @@ export function grabAccountData()
 	//do all api calls first
 	grabALLTransactions();
 	GrabAccountInformation();
-	GrabTradeHistory();	//most important!	
 
 	//show finished product
 	console.log(oandaAccount);
@@ -75,31 +74,6 @@ function grabSpecificTransactionPage(page)
 	console.error(error); // Example: Logging the error to the console
   });
 }
-
-function GrabTradeHistory() 
-{
-	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/trades?state=CLOSED', {
-	  headers: {
-		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
-	  }
-	})
-  .then(response => {
-	if (response.ok) {
-		return response.json(); // Parse the response data as JSON
-	} else {
-	  throw new Error('API request failed');
-	}
-  })
-  .then(data => {
-	// Process the response data here
-	oandaAccount.lastTransactionID = data.lastTransactionID;
-	oandaAccount.trades = data.trades;
-  })
-  .catch(error => {
-	// Handle any errors here
-	console.error(error); // Example: Logging the error to the console
-  });
-}
     
 function GrabAccountInformation()
 {
@@ -130,9 +104,9 @@ function filterTransactionTypes(data)
 	{
 		switch(trade.type)
 		{
-			case "ORDER_FILL": 		saveTrades(trade); 	break;
-			case "TRANSFER_FUNDS" :	addUpTransfers(trade);		break;
-			default:											break;
+			case "ORDER_FILL": 		saveTrades(trade); 		break;
+			case "TRANSFER_FUNDS" :	addUpTransfers(trade);	break;
+			default:										break;
 		}
 	}
 }
@@ -146,8 +120,6 @@ function setAccountVariables()
 	
 	oandaAccount.mostPips = 0;
 	oandaAccount.worstPips = 0;
-	
-	oandaAccount.transactions = [];
 
 	balanceAmount = oandaAccount.initialBalance = 100000;	//TODO: hard code this for now, but circle back
 	oandaAccount.Highest = 0;	//the most profit I've had in the account at once
@@ -157,7 +129,7 @@ function setAccountVariables()
 	
 	oandaAccount.TradesWon = 0;
 
-	oandaAccount.temp = [];	//will hold trades until its perfect
+	oandaAccount.trades = [];
 }
 
 export function storeMoreValues()
@@ -254,7 +226,7 @@ function saveTrades(trade)
 	{
 		//this is where we use the new TradeClass
 		let x = new tradeScript.TradeClass(trade.accountID, trade.instrument, trade.id, trade.price, trade.time, trade.units);
-		oandaAccount.temp[index] = x;
+		oandaAccount.trades[index] = x;
 		index++;
 	}
 }
@@ -274,11 +246,11 @@ function addUpTransfers(transfer)
 
 function findTrade(id)
 {
-	for (let i = 0; i < oandaAccount.temp.length; i++) 
+	for (let i = 0; i < oandaAccount.trades.length; i++) 
 	{
-		if(oandaAccount.temp[i].id == id)
+		if(oandaAccount.trades[i].id == id)
 		{
-			return oandaAccount.temp[i];
+			return oandaAccount.trades[i];
 		}
 	}
 	return null;

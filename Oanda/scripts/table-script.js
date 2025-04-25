@@ -87,7 +87,7 @@ function buildTradeHistoryTable()
 {
 	var table = document.getElementById("log");
     // Create table rows
-    for (const object of accountScript.oandaAccount.temp) //loop through trades
+    for (const object of accountScript.oandaAccount.trades) //loop through trades
 	{	
 		if(object.realizedPL == 0)
 			continue;
@@ -100,10 +100,10 @@ function buildTradeHistoryTable()
 			switch(i) 
 			{
 				case 0:	//open date
-					cell.innerHTML = object.openDate;// new Date(object.openTime);
+					cell.innerHTML = new Date(object.openDate);
 				break;
 				case 1:	//close
-					cell.innerHTML = object.closeDate;// new Date(object.closeTime);
+					cell.innerHTML = new Date(object.closeDate);
 				break;
 				
 				case 2:	//Symbol
@@ -111,11 +111,11 @@ function buildTradeHistoryTable()
 				break;
 				
 				case 3: // Action
-					cell.innerHTML = object.action;// getAction(object);
+					cell.innerHTML = object.action;
 				break;
 				
 				case 4:	//Units
-					cell.innerHTML = object.units;// Math.abs(object.initialUnits);
+					cell.innerHTML = Math.abs(object.units);
 				break;
 				
 				case 5:	//SL
@@ -129,27 +129,24 @@ function buildTradeHistoryTable()
 				break;
 				
 				case 7:	//open price
-					cell.innerHTML = object.openPrice;// object.price;
+					cell.innerHTML = object.openPrice;
 				break
 				
 				case 8:	//close price
-					cell.innerHTML = object.closePrice;// object.averageClosePrice;
+					cell.innerHTML = object.closePrice;
 				break;
 				
 				case 9:	//pips
-				//	let p = calculatePips(object.price, object.averageClosePrice, object.instrument);
-					cell.innerHTML = object.pips;// p;
+					cell.innerHTML = object.pips;
 				break;
 				
 				case 10:	//profit
 					cell.innerHTML = formatAsCurrency(object.profit);
 					colorizeLogCells(row, object.profit, object.pips);
-				//	setBestWorstTrade(object.realizedPL);
 				break;
 				
 				case 11:	//duration
-				//	var x = getDuration(object.openTime, object.closeTime);
-					cell.innerHTML = object.duration;// convertDuration(x);
+					cell.innerHTML = object.duration;
 					break;
 				
 			  default: console.log("Loop shouldn't get this far"); break;
