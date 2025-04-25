@@ -7,6 +7,8 @@ let totalTradeLength = 0;
 let tradeIndex = 0;
 let index = 0;
 
+let globalIndex = 0;
+
 export function grabAccountData()
 {
 	setAccountVariables();
@@ -162,6 +164,8 @@ export function storeMoreValues()
 {
 	oandaAccount.totalTrades = oandaAccount.trades.length;
 	oandaAccount.TradesWon = getLongsWon() + getShortsWon();
+	oandaAccount.totalProfits = 0;	//amount of money made
+	oandaAccount.totalLosses = 0;	//amount of money lost
 }
 
 export function getLongsWon()
@@ -193,6 +197,20 @@ function setBestWorstTrade(num)
 	else if (num < oandaAccount.worstLoss)
 	{
 		oandaAccount.worstLoss = num;
+	}
+}
+
+function setPipStats(pips, profit)
+{	
+	if(profit < 0)
+	{
+		if(pips > oandaAccount.worstPips)
+			oandaAccount.worstPips = pips;
+	}
+	else
+	{
+		if(pips > oandaAccount.mostPips)
+			oandaAccount.mostPips = pips;
 	}
 }
 
@@ -229,6 +247,7 @@ function saveTrades(trade)
 		{
 			t.closeTrade(trade.price, trade.time, trade.tradesClosed[0].realizedPL);	//close the trade
 			updateAccountStats(t);	//update the account stats
+			setPipStats(t.pips, t.profit);	//update the pip stats
 		}
 	}
 	else if (trade.tradeOpened)
@@ -267,11 +286,58 @@ function findTrade(id)
 
 function updateAccountStats(trade)
 {
-	//lets
-	for (let i = 0; i < oandaAccount.symbols.length; i++) 
+	let found = false;
+	
+	if(newSymbol(trade.instrument))
+		globalIndex++;
+	
+	oandaAccount.symbols.forEach(function(item) 
 	{
-		
-	}
+		if(item.name == trade.instrument)
+		{
+			found = true;
+			
+			//update trade data in the account object
+			if(trade.action == "BUY")
+			{
+				// update long info
+				item.longsTotal++;
+				item.longsProfit += trade.profit;
+				
+				if(trade.profit > 0)
+				{
+					item.longsWon++;		
+					oandaAccount.totalProfits += trade.profit;
+				}
+				else
+				{
+					oandaAccount.totalLosses += trade.profit;
+				}
+			}
+			else
+			{
+				//update short info
+				item.shortsTotal++;
+				item.shortsProfit += trade.profit;
+				
+				if(trade.profit > 0)
+				{
+					item.shortsWon++;
+					oandaAccount.totalProfits += trade.profit;
+				}
+				else
+				{
+					oandaAccount.totalLosses += trade.profit;
+				}
+			}
+			setBestWorstTrade(trade.profit);	//update the best and worst trades
+			item.totalTrades++;
+			return;
+		}
+	});
+	
+	if(!found)
+		newSymbol(globalIndex, obj.instrument);	
 }
 
 function newSymbol(name)
@@ -288,7 +354,7 @@ function newSymbol(name)
 
 	if(valid)
 	{
-		instrument = new Object();
+		let instrument = new Object();
 		instrument.name = name;
 		instrument.totalTrades = 0;
 		

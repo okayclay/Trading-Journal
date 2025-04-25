@@ -1,11 +1,7 @@
 import * as accountScript from './account.js';
 
 var activeTab ="";
-
-let globalIndex = 0;
 let okayToOpen = false;
-let totalProfits = 0;	//amount of money made
-let totalLosses = 0;	//amount of money lost
 
 var myVar;
 
@@ -73,14 +69,14 @@ function showPage()
 
 async function buildTables()
 {
-	//let con1 = await buildTradeHistoryTable();
+	let con1 = await buildTradeHistoryTable();
 	accountScript.storeMoreValues();
 	
 	//let con2 = await buildSummaryTable();
 	let con3 = await populateStats();
 	let con4 = await populateTradesTable();
 	
-	while(!con3 && !con4)//&&!con1 && !con2 && !con3  )
+	while(!con1 && !con3 && !con4)//&& && !con2 && !con3  )
 	{		
 		okayToOpen = false;
 	}
@@ -91,7 +87,7 @@ function buildTradeHistoryTable()
 {
 	var table = document.getElementById("log");
     // Create table rows
-    for (const object of accountScript.getTrades()) //loop through trades
+    for (const object of accountScript.oandaAccount.temp) //loop through trades
 	{	
 		if(object.realizedPL == 0)
 			continue;
@@ -104,10 +100,10 @@ function buildTradeHistoryTable()
 			switch(i) 
 			{
 				case 0:	//open date
-					cell.innerHTML = new Date(object.openTime);
+					cell.innerHTML = object.openDate;// new Date(object.openTime);
 				break;
 				case 1:	//close
-					cell.innerHTML = new Date(object.closeTime);
+					cell.innerHTML = object.closeDate;// new Date(object.closeTime);
 				break;
 				
 				case 2:	//Symbol
@@ -115,11 +111,11 @@ function buildTradeHistoryTable()
 				break;
 				
 				case 3: // Action
-				//	cell.innerHTML = getAction(object);
+					cell.innerHTML = object.action;// getAction(object);
 				break;
 				
 				case 4:	//Units
-					cell.innerHTML = Math.abs(object.initialUnits);
+					cell.innerHTML = object.units;// Math.abs(object.initialUnits);
 				break;
 				
 				case 5:	//SL
@@ -133,33 +129,32 @@ function buildTradeHistoryTable()
 				break;
 				
 				case 7:	//open price
-					cell.innerHTML = object.price;
+					cell.innerHTML = object.openPrice;// object.price;
 				break
 				
 				case 8:	//close price
-					cell.innerHTML = object.averageClosePrice;
+					cell.innerHTML = object.closePrice;// object.averageClosePrice;
 				break;
 				
 				case 9:	//pips
 				//	let p = calculatePips(object.price, object.averageClosePrice, object.instrument);
-				//	cell.innerHTML = p;
+					cell.innerHTML = object.pips;// p;
 				break;
 				
 				case 10:	//profit
-					cell.innerHTML = formatAsCurrency(object.realizedPL);
-				//	colorizeLogCells(row, object);
+					cell.innerHTML = formatAsCurrency(object.profit);
+					colorizeLogCells(row, object.profit, object.pips);
 				//	setBestWorstTrade(object.realizedPL);
 				break;
 				
 				case 11:	//duration
 				//	var x = getDuration(object.openTime, object.closeTime);
-				//	cell.innerHTML = convertDuration(x);
+					cell.innerHTML = object.duration;// convertDuration(x);
 					break;
 				
 			  default: console.log("Loop shouldn't get this far"); break;
 			}
 		}
-		//updateTrade(object);
     }
 	return true;
 }
@@ -352,7 +347,7 @@ function populateTradesTable()
 			   cell1.innerHTML = "Insert Data";
 			   
 			   var cell2 = row.insertCell(3);
-			   var avg = totalProfits / accountScript.oandaAccount.TradesWon;
+			   var avg = accountScript.oandaAccount.totalProfits / accountScript.oandaAccount.TradesWon;
 			   cell2.innerHTML = formatAsCurrency(avg);
 			   colorizeText(cell2, avg);
 				   
@@ -365,7 +360,7 @@ function populateTradesTable()
 			   cell1.innerHTML = accountScript.getAvgTradeDuration();   
 			   
 			   var cell2 = row.insertCell(3);
-			   var avg = totalLosses / (accountScript.oandaAccount.totalTrades - accountScript.oandaAccount.TradesWon);
+			   var avg = accountScript.oandaAccount.totalLosses / (accountScript.oandaAccount.totalTrades - accountScript.oandaAccount.TradesWon);
 			   cell2.innerHTML = formatAsCurrency(avg.toFixed(2));
 			   colorizeText(cell2, avg);
 			   
@@ -386,28 +381,17 @@ function formatAsCurrency(num)
 	return cellValue.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 }
 
-function colorizeLogCells(row, trade)
-{	
-	//pips
-	let p = calculatePips(trade.price, trade.averageClosePrice, trade.instrument);
-	
-	//do pips here too
-	if(trade.realizedPL < 0)
+function colorizeLogCells(row, num)
+{
+	if(num < 0)
 	{
 		//so find worst amount of pips
 		row.className = "lossCell";
-		
-		if(p > oandaAccount.worstPips)
-			oandaAccount.worstPips = p;
-			
 	}
-	else if (trade.realizedPL > 0)
+	else if (num > 0)
 	{
 		//so find best amount of pips
 		row.className = "gainCell";	
-		
-		if(p > oandaAccount.mostPips)
-			oandaAccount.mostPips = p;
 	}
 }
 
@@ -417,61 +401,4 @@ function colorizeText(textElement, value)
 		textElement.className = "lossText";
 	else if (value > 0)
 		textElement.className = "gainText";		
-}
-
-function updateTrade(obj)
-{
-	let num = parseFloat(obj.realizedPL);
-	let found = false;
-	
-	if(newSymbol(obj.instrument))
-		globalIndex++;
-	
-	oandaAccount.symbols.forEach(function(item) 
-	{
-		if(item.name == obj.instrument)
-		{
-			found = true;
-			
-			//update trade data in the account object
-			if(getAction(obj) == "BUY")
-			{
-				// update long info
-				item.longsTotal++;
-				item.longsProfit += num;
-				
-				if(num > 0)
-				{
-					item.longsWon++;		
-					totalProfits += num;
-				}
-				else
-				{
-					totalLosses += num;
-				}
-			}
-			else
-			{
-				//update short info
-				item.shortsTotal++;
-				item.shortsProfit += num;
-				
-				if(num > 0)
-				{
-					item.shortsWon++;
-					totalProfits += num;
-				}
-				else
-				{
-					totalLosses += num;
-				}
-			}
-			
-			item.totalTrades++;
-			return;
-		}
-	});
-	
-	if(!found)
-		newSymbol(globalIndex, obj.instrument);		
 }

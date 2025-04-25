@@ -16,6 +16,7 @@ export class TradeClass
 		this.closeDate = timeStamp;
 		this.profit = profit;
 		this.setAction();
+		this.pips = calculatePips(this.openPrice, this.closePrice, this.instrument);
 		this.duration = convertDuration(this.setDuration());
 	}
 	
@@ -36,7 +37,6 @@ export class TradeClass
 			this.pips = 0;
 			return;
 		}
-		this.pips = calculatePips(this.openPrice, this.closePrice, this.instrument);
 	}
 
 	setDuration() 
