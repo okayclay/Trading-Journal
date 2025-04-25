@@ -128,7 +128,7 @@ function filterTransactionTypes(data)
 	{
 		switch(trade.type)
 		{
-			case "ORDER_FILL": 		saveClosedTrades(trade); 	break;
+			case "ORDER_FILL": 		saveTrades(trade); 	break;
 			case "TRANSFER_FUNDS" :	addUpTransfers(trade);		break;
 			default:											break;
 		}
@@ -164,7 +164,7 @@ export function storeMoreValues()
 	oandaAccount.TradesWon = getLongsWon() + getShortsWon();
 }
 
-function getLongsWon()
+export function getLongsWon()
 {
 	let num = 0;
 	oandaAccount.symbols.forEach(function(item) 
@@ -174,7 +174,7 @@ function getLongsWon()
 	return num;
 }
 
-function getShortsWon()
+export function getShortsWon()
 {
 	let num = 0;
 	oandaAccount.symbols.forEach(function(item) 
@@ -212,22 +212,23 @@ function findHighest(data)
 	}
 }
 
-function getAvgTradeDuration()
+export function getAvgTradeDuration()
 {
     var x = totalTradeLength / oandaAccount.totalTrades;
-    return convertDuration(x);
+    return tradeScript.convertDuration(x);
 }
 
 export function getTrades() { return oandaAccount.trades; }
 
-function saveClosedTrades(trade)
+function saveTrades(trade)
 {
 	if(trade.tradesClosed)
 	{
 		let t = findTrade(trade.tradesClosed[0].tradeID);	//find the trade that was closed
 		if(t != null)
 		{
-			t.closeTrade(trade.price, trade.time, trade.units);	//close the trade
+			t.closeTrade(trade.price, trade.time, trade.tradesClosed[0].realizedPL);	//close the trade
+			updateAccountStats(t);	//update the account stats
 		}
 	}
 	else if (trade.tradeOpened)
@@ -262,4 +263,46 @@ function findTrade(id)
 		}
 	}
 	return null;
+}
+
+function updateAccountStats(trade)
+{
+	//lets
+	for (let i = 0; i < oandaAccount.symbols.length; i++) 
+	{
+		
+	}
+}
+
+function newSymbol(name)
+{	
+	let valid = true;
+	if(oandaAccount.symbols.length > 0)
+	{
+		oandaAccount.symbols.forEach(function(item) 
+		{
+			if(item.name == name)
+				valid = false;
+		});
+	}
+
+	if(valid)
+	{
+		instrument = new Object();
+		instrument.name = name;
+		instrument.totalTrades = 0;
+		
+		instrument.shortsTotal = 0;
+		instrument.longsTotal = 0;
+		
+		instrument.longsWon = 0;
+		instrument.shortsWon = 0;
+		
+		instrument.longsProfit = 0;
+		instrument.shortsProfit = 0;
+		
+		oandaAccount.symbols[globalIndex] = instrument;
+		return true;
+	}
+	return false;
 }

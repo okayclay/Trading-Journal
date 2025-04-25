@@ -8,20 +8,6 @@ export class TradeClass
 		this.openPrice = openPrice;
 		this.openDate = timeStamp;
 		this.units = units;
-		
-		this.action = units;
-	}
-	
-	set action(x)
-	{
-		if(x > 0)
-		{
-			this.action = "BUY";
-		}
-		else if (x < 0)
-		{
-			this.action = "SELL";
-		}
 	}
 
 	closeTrade(closePrice, timeStamp, profit)
@@ -29,51 +15,47 @@ export class TradeClass
 		this.closePrice = closePrice;
 		this.closeDate = timeStamp;
 		this.profit = profit;
+		this.setAction();
+		this.duration = convertDuration(this.setDuration());
 	}
 	
-	getAction(trade)
-		{
-		price = trade.price;
-		
-		if(trade.takeProfitOrder)	//if TP is higher than opening pricee then this was a buy, and vice versa
-		{
-			TP = trade.takeProfitOrder.price;
-			
-			if(TP > price)
-				return "BUY";
-			else if (TP < price)
-				return "SELL";
-		}
-		
-		if(trade.stopLossOrder)
-		{
-			SL = trade.stopLossOrder.price;
-			
-			if(SL > price)
-				return "SELL";
-			else if (SL < price)
-				return "BUY";
-		}
-	}
-}
-
-
-function getDuration(startDate, endDate) 
-{
-	const start = new Date(startDate).getTime();
-	const end = new Date(endDate).getTime();
-
-	if (isNaN(start) || isNaN(end)) 
+	setAction()
 	{
-		return "Invalid date format";
+		//open price vs close price
+		if(this.closePrice > this.openPrice)	//long trade
+		{
+			this.action = "BUY";
+		}
+		else if (this.closePrice < this.openPrice)	//short trade
+		{
+			this.action = "SELL";
+		}
+		else
+		{
+			this.action = "ERROR";	//no action taken
+			this.pips = 0;
+			return;
+		}
+		this.pips = calculatePips(this.openPrice, this.closePrice, this.instrument);
 	}
 
-	const diff = end - start;
-	totalTradeLength += diff;	//avg this out later
-	return diff;
+	setDuration() 
+	{
+		const start = new Date(this.openDate).getTime();
+		const end = new Date(this.closeDate).getTime();
+	
+		if (isNaN(start) || isNaN(end)) 
+		{
+			return "Invalid date format";
+		}
+	
+		const diff = end - start;
+		//totalTradeLength += diff;	//avg this out later
+		return diff;
+	}
 }
 
-function convertDuration(diff)
+export function convertDuration(diff)
 {
 	let durationString ='';
 	
@@ -99,7 +81,7 @@ function convertDuration(diff)
 
 function calculatePips(x, y, symbol)
 {
-	num = 0;
+	let num = 0;
 	if(symbol == "EUR_USD")
 	{
 		num = (Math.abs(x-y)) / 0.00001;
@@ -111,4 +93,3 @@ function calculatePips(x, y, symbol)
 	
 	return Math.ceil(num);	//no decimals, cant have half or quarter of a pip
 }
-

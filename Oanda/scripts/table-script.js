@@ -78,9 +78,9 @@ async function buildTables()
 	
 	//let con2 = await buildSummaryTable();
 	let con3 = await populateStats();
-	//let con4 = await populateTradesTable();
+	let con4 = await populateTradesTable();
 	
-	while(!con3)//&&!con1 && !con2 && !con3  && !con4)
+	while(!con3 && !con4)//&&!con1 && !con2 && !con3  )
 	{		
 		okayToOpen = false;
 	}
@@ -314,7 +314,7 @@ function populateTradesTable()
 {
 	let gain = 0;
 	let index = 0;
-	var table = document.getElementById("trades");
+	var table = document.getElementById("tradesTable");
 	const rows = table.rows;
 
 // Iterate through rows
@@ -325,14 +325,14 @@ function populateTradesTable()
 		{
 			case 0:	
 			   var cell1 = row.insertCell(1);
-			   cell1.innerHTML = oandaAccount.totalTrades;   
+			   cell1.innerHTML = accountScript.oandaAccount.totalTrades;   
 			   
 			   var cell2 = row.insertCell(3);
-			   cell2.innerHTML = getLongsWon();
+			   cell2.innerHTML = accountScript.getLongsWon();
 				   
 			   var cell3 = row.insertCell(5);
-			   cell3.innerHTML = formatAsCurrency(oandaAccount.bestProfit);
-			   colorizeText(cell3, oandaAccount.bestProfit);
+			   cell3.innerHTML = formatAsCurrency(accountScript.oandaAccount.bestProfit);
+			   colorizeText(cell3, accountScript.oandaAccount.bestProfit);
 			break;
 			
 			case 1:
@@ -340,11 +340,11 @@ function populateTradesTable()
 			  // cell1.innerHTML = "Insert Data";   
 			   
 			   var cell2 = row.insertCell(3);
-			   cell2.innerHTML = getShortsWon();
+			   cell2.innerHTML = accountScript.getShortsWon();
 				   
 			   var cell3 = row.insertCell(5);
-			   cell3.innerHTML = formatAsCurrency(oandaAccount.worstLoss);
-			   colorizeText(cell3, oandaAccount.worstLoss);
+			   cell3.innerHTML = formatAsCurrency(accountScript.oandaAccount.worstLoss);
+			   colorizeText(cell3, accountScript.oandaAccount.worstLoss);
 			break;
 			
 			case 2:
@@ -352,25 +352,25 @@ function populateTradesTable()
 			   cell1.innerHTML = "Insert Data";
 			   
 			   var cell2 = row.insertCell(3);
-			   var avg = totalProfits / oandaAccount.TradesWon;
+			   var avg = totalProfits / accountScript.oandaAccount.TradesWon;
 			   cell2.innerHTML = formatAsCurrency(avg);
 			   colorizeText(cell2, avg);
 				   
 			   var cell3 = row.insertCell(5);
-			   cell3.innerHTML = oandaAccount.mostPips;
+			   cell3.innerHTML = accountScript.oandaAccount.mostPips;
 			break;
 			
 			case 3:
 			   var cell1 = row.insertCell(1);
-			   cell1.innerHTML = getAvgTradeDuration();   
+			   cell1.innerHTML = accountScript.getAvgTradeDuration();   
 			   
 			   var cell2 = row.insertCell(3);
-			   var avg = totalLosses / (oandaAccount.totalTrades - oandaAccount.TradesWon);
+			   var avg = totalLosses / (accountScript.oandaAccount.totalTrades - accountScript.oandaAccount.TradesWon);
 			   cell2.innerHTML = formatAsCurrency(avg.toFixed(2));
 			   colorizeText(cell2, avg);
 			   
 			   var cell3 = row.insertCell(5);
-			   cell3.innerHTML = oandaAccount.worstPips;
+			   cell3.innerHTML = accountScript.oandaAccount.worstPips;
 			break;
 			
 			default:	break;
@@ -417,39 +417,6 @@ function colorizeText(textElement, value)
 		textElement.className = "lossText";
 	else if (value > 0)
 		textElement.className = "gainText";		
-}
-
-function newSymbol(name)
-{	
-	let valid = true;
-	if(oandaAccount.symbols.length > 0)
-	{
-		oandaAccount.symbols.forEach(function(item) 
-		{
-			if(item.name == name)
-				valid = false;
-		});
-	}
-
-	if(valid)
-	{
-		instrument = new Object();
-		instrument.name = name;
-		instrument.totalTrades = 0;
-		
-		instrument.shortsTotal = 0;
-		instrument.longsTotal = 0;
-		
-		instrument.longsWon = 0;
-		instrument.shortsWon = 0;
-		
-		instrument.longsProfit = 0;
-		instrument.shortsProfit = 0;
-		
-		oandaAccount.symbols[globalIndex] = instrument;
-		return true;
-	}
-	return false;
 }
 
 function updateTrade(obj)
