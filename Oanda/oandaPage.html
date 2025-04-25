@@ -22,14 +22,14 @@
 		<div id="loader" style="display:none;"></div>
 		<div style="display:none;" id="myDiv" class="animate-bottom">
 			<div class="tab">
-			  <button class="tablinks" onclick="openTab(event, 'US')">Stats</button>
-			  <button class="tablinks" onclick="openTab(event, 'London')">Trades</button>
-			  <button class="tablinks" onclick="openTab(event, 'Paris')">Summary</button>
-			  <button class="tablinks" onclick="openTab(event, 'Tokyo')">Trade History</button>
+			  <button class="tablinks" id="statsTab">Stats</button>
+			  <button class="tablinks" id="tradesTab">Trades</button>
+			  <button class="tablinks" id="summaryTab">Summary</button>
+			  <button class="tablinks" id="historyTab">Trade History</button>
 			</div>
 			
 			<div id="US" class="tabcontent">
-				<table class="stats" id="stats">
+				<table class="stats" id="statsTable">
 				</table>
 			</div>
 

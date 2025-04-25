@@ -1,7 +1,7 @@
 import * as tradeScript from './trade.js';
 const delay = ms => new Promise(res => setTimeout(res, ms));
 
-const oandaAccount = new Object();
+export const oandaAccount = new Object();
 let balanceAmount = 0;
 let totalTradeLength = 0;
 let tradeIndex = 0;

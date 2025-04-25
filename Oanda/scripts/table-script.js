@@ -12,6 +12,7 @@ var myVar;
 $(document).ready(function() {
 	// Call the function defined in script1.js
 	initializePage();
+	assignEventHandlers();
   });
 
 function initializePage()
@@ -22,12 +23,40 @@ function initializePage()
 	{
 		//console.log("successfully loaded account script\n");
 		accountScript.grabAccountData();
-		//myVar = setTimeout(buildTables, 5500);	//wait for the account data to load before building tables	
+		myVar = setTimeout(buildTables, 5500);	//wait for the account data to load before building tables	
 	}
 	else
 		console.log("failed to load account script\n");
 }
 
+function assignEventHandlers()
+{
+	//set up tabs
+	const stab = document.getElementById("statsTab");
+	const tTab = document.getElementById("tradesTab");
+	const tab = document.getElementById("summaryTab");
+	const htab = document.getElementById("historyTab");
+
+	if(stab)
+		stab.addEventListener("click", function(event) { openTab(event, 'US');});
+	else
+		console.log("failed to load stats tab\n");
+
+	if(tTab)
+		tTab.addEventListener("click", function(event) { openTab(event, 'London'); });
+	else
+		console.log("failed to load trades tab\n");
+
+	if(tab)
+		tab.addEventListener("click", function(event) { openTab(event, 'Paris'); });
+	else
+		console.log("failed to load summary tab\n");
+
+	if(htab)
+		htab.addEventListener("click", function(event) { openTab(event, 'Tokyo'); });
+	else
+		console.log("failed to load history tab\n");
+}
 
 function displayLoading()
 {
@@ -44,14 +73,14 @@ function showPage()
 
 async function buildTables()
 {
-	let con1 = await buildTradeHistoryTable();
+	//let con1 = await buildTradeHistoryTable();
 	accountScript.storeMoreValues();
 	
-	let con2 = await buildSummaryTable();
+	//let con2 = await buildSummaryTable();
 	let con3 = await populateStats();
-	let con4 = await populateTradesTable();
+	//let con4 = await populateTradesTable();
 	
-	while(!con1 && !con2 && !con3 && !con4)
+	while(!con3)//&&!con1 && !con2 && !con3  && !con4)
 	{		
 		okayToOpen = false;
 	}
@@ -138,6 +167,7 @@ function buildTradeHistoryTable()
 function openTab(evt, tabName) 
 {
   var i, tabcontent, tablinks;
+  //console.log('clicked tab: ' + tabName);
   
   if(!okayToOpen)
   {
@@ -208,7 +238,7 @@ function buildSummaryTable()
 
 function populateStats()
 {
-	var table = document.getElementById("stats");
+	var table = document.getElementById("statsTable");
 	for (let i = 0; i < 10; i++)	//loop through trade data
 	{
 	  var header = table.createTHead();
@@ -218,63 +248,63 @@ function populateStats()
 	  var info = row.insertCell(1);
 	  switch(i) 
 	  {
-		case 9:	
-			cell.innerHTML = "Gain";
-			let gain = 0.0;
-			gain = (oandaAccount.basics.balance - oandaAccount.initialBalance) / 1000.0;
-			info.innerHTML = gain.toFixed(2) + "%";
-			break;
-			
-		case 8:
-			cell.innerHTML = "Abs. Gain";
-			let x = 0.0;
-			x = oandaAccount.Highest / 1000.0;
-			info.innerHTML = x.toFixed(2) + "%";	
-			colorizeText(info, x);
-			break;
+			case 9:	
+				cell.innerHTML = "Gain";
+				let gain = 0.0;	
+				gain = (accountScript.oandaAccount.basics.balance - accountScript.oandaAccount.initialBalance) / 1000.0;
+				info.innerHTML = gain.toFixed(2) + "%";
+				break;
 				
-		case 7:
-			cell.innerHTML = "Daily";
-			break;
-			
-		case 6:
-			cell.innerHTML = "Monthly";
-			break;
-			
-		case 5: 
-			cell.innerHTML = "Balance";
-			info.innerHTML = formatAsCurrency(oandaAccount.basics.balance);
-			break;
-			
-		case 4:
-			cell.innerHTML = "Highest";
-			info.innerHTML = formatAsCurrency(oandaAccount.Highest);
-			colorizeText(info, oandaAccount.Highest);
-			break;
+			case 8:
+				cell.innerHTML = "Abs. Gain";
+				let x = 0.0;
+				x = accountScript.oandaAccount.Highest / 1000.0;
+				info.innerHTML = x.toFixed(2) + "%";	
+				colorizeText(info, x);
+				break;
+					
+			case 7:
+				cell.innerHTML = "Daily";
+				break;
+				
+			case 6:
+				cell.innerHTML = "Monthly";
+				break;
+				
+			case 5: 
+				cell.innerHTML = "Balance";
+				info.innerHTML = formatAsCurrency(accountScript.oandaAccount.basics.balance);
+				break;
+				
+			case 4:
+				cell.innerHTML = "Highest";
+				info.innerHTML = formatAsCurrency(accountScript.oandaAccount.Highest);
+				colorizeText(info, accountScript.oandaAccount.Highest);
+				break;
 
-		case 3:
-			cell.innerHTML = "Profit";
-			info.innerHTML = formatAsCurrency(oandaAccount.basics.pl);
-			colorizeText(info, oandaAccount.basics.pl);
-			break;
-			
-		case 2:
-			cell.innerHTML = "Interest";
-			info.innerHTML = formatAsCurrency(oandaAccount.basics.financing);
-			colorizeText(info, oandaAccount.basics.financing);
-			break;
-			
-		case 1:
-			cell.innerHTML = "Deposits";
-			info.innerHTML = formatAsCurrency(oandaAccount.deposits);
-			break;
-			
-		case 0:
-			cell.innerHTML = "Withdrawals";
-			info.innerHTML = formatAsCurrency(oandaAccount.withdrawals);
-			break;
+			case 3:
+				cell.innerHTML = "Profit";
+				info.innerHTML = formatAsCurrency(accountScript.oandaAccount.basics.pl);
+				colorizeText(info, accountScript.oandaAccount.basics.pl);
+				break;
 				
-		default: 	break;
+			case 2:
+				cell.innerHTML = "Interest";
+				info.innerHTML = formatAsCurrency(accountScript.oandaAccount.basics.financing);
+				colorizeText(info, accountScript.oandaAccount.basics.financing);
+				break;
+				
+			case 1:
+				cell.innerHTML = "Deposits";
+				info.innerHTML = formatAsCurrency(accountScript.oandaAccount.deposits);
+				break;
+				
+			case 0:
+				cell.innerHTML = "Withdrawals";
+				info.innerHTML = formatAsCurrency(accountScript.oandaAccount.withdrawals);
+				break;
+					
+			default: 	break;
 		}
 	}
 	return true;
