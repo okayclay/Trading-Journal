@@ -4,18 +4,19 @@ const delay = ms => new Promise(res => setTimeout(res, ms));
 export const oandaAccount = new Object();
 let balanceAmount = 0;
 let totalTradeLength = 0;
-let tradeIndex = 0;
 let index = 0;
 
 let globalIndex = 0;
 
-export function grabAccountData()
+export async function grabAccountData()
 {
 	setAccountVariables();
 	//do all api calls first
 	grabALLTransactions();
 	GrabAccountInformation();
-
+	await delay(5000);
+	oandaAccount.trades.sort((a, b) => a.id - b.id);	//sort trades by ID
+	oandaAccount.trades.reverse();	//reverse the order to be from newest to oldest
 	//show finished product
 	console.log(oandaAccount);
 }
@@ -208,8 +209,6 @@ export function getAvgTradeDuration()
     return tradeScript.convertDuration(x);
 }
 
-export function getTrades() { return oandaAccount.trades; }
-
 function saveTrades(trade)
 {
 	if(trade.tradesClosed)
@@ -217,9 +216,11 @@ function saveTrades(trade)
 		let t = findTrade(trade.tradesClosed[0].tradeID);	//find the trade that was closed
 		if(t != null)
 		{
-			t.closeTrade(trade.price, trade.time, trade.tradesClosed[0].realizedPL);	//close the trade
-			updateAccountStats(t);	//update the account stats
-			setPipStats(t.pips, t.profit);	//update the pip stats
+			if(t.closeTrade(trade.price, trade.time, trade.tradesClosed[0].realizedPL))	//close the trade
+			{
+				updateAccountStats(t);	//update the account stats
+				setPipStats(t.pips, t.profit);	//update the pip stats
+			}
 		}
 	}
 	else if (trade.tradeOpened)
