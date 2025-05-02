@@ -85,6 +85,8 @@ async function buildTables()
 
 function buildTradeHistoryTable() 
 {
+	let removeList = [];
+	let rowNum = 0;
 	var table = document.getElementById("log");
     // Create table rows
     for (const object of accountScript.oandaAccount.trades) //loop through trades
@@ -93,7 +95,8 @@ function buildTradeHistoryTable()
 			continue;
 		
         const row = table.insertRow();
-		
+		rowNum++;
+
 		for (let i = 0; i < 12; i++)	//loop through trade data
 		{
 			var cell = row.insertCell(i);
@@ -103,7 +106,18 @@ function buildTradeHistoryTable()
 					cell.innerHTML = new Date(object.openDate);
 				break;
 				case 1:	//close
+				if(object.closeDate == undefined)
+				{
+					console.log("delete");
+					removeList.push(object);
+					document.getElementById("log").deleteRow(rowNum);	//delete the row
+					rowNum--;
+					break;
+				}
+				else
+				{		
 					cell.innerHTML = new Date(object.closeDate);
+				}
 				break;
 				
 				case 2:	//Symbol
