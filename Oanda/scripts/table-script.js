@@ -167,6 +167,12 @@ function buildTradeHistoryTable()
 			}
 		}
     }
+
+	for(const trade in removeList)
+	{
+		accountScript.removeTrade(trade);	//remove the trade from the list
+	}
+	removeList = [];	//clear the list
 	return true;
 }
 

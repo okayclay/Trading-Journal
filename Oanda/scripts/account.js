@@ -345,3 +345,18 @@ function newSymbol(name)
 	}
 	return false;
 }
+
+export function removeTrade(trade)
+{
+	let index = 0;
+	for(const trade in oandaAccount.trades)
+	{
+		if(trade.id == trade.id)
+		{
+			oandaAccount.trades.splice(index, 1);	//remove the trade from the array
+			return true;
+		}
+		index++;
+	}
+	return false;
+}
