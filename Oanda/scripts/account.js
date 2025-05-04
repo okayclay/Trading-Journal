@@ -365,30 +365,18 @@ export function removeTrade(trade)
 
 function populateSL(trade)
 {
-	//console.log("Need a Stop loss for this: %o", trade);
-	
 	let t = findTrade(trade.tradeID);	//find the trade that was closed
 	if(t != null)
 	{
 		t.setStopLoss(trade.price, trade.time);	//set the stop loss for the trade
 	}
-	else
-	{
-		console.log("Trade not found: %o, so stop loss not set", trade);
-	}
 }
 
 function populateTP(trade)
 {
-	//console.log("Need a take profit for this: %o", trade);
-	
 	let t = findTrade(trade.tradeID);	//find the trade that was closed
 	if(t != null)
 	{
 		t.setTakeProfit(trade.price, trade.time);	//set the take profit for the trade
-	}
-	else
-	{
-		console.log("Trade not found: %o, so take profit not set", trade);
 	}
 }

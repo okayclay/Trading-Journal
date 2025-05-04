@@ -160,7 +160,16 @@ function buildTradeHistoryTable()
 				break;
 				
 				case 11:	//duration
+				if(object.duration == "DELETE ME")
+				{
+					removeList.push(object);
+					document.getElementById("log").deleteRow(rowNum);	//delete the row
+					rowNum--;
+				}
+				else
+				{
 					cell.innerHTML = object.duration;
+				}
 					break;
 				
 			  default: console.log("Loop shouldn't get this far"); break;

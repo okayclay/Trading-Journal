@@ -85,13 +85,20 @@ export function convertDuration(diff)
 	const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
 	if(days > 0)
-	durationString += days + ' days ';
+		durationString += days + ' days ';
 
 	if(hours > 0)
 		durationString += hours + ' hours ';
 
 	if(minutes > 0)
+	{
 		durationString += minutes + ' minutes and ';
+	}
+	else if (days == 0 && hours == 0)
+	{
+		//less than a minutes isnt a real trade, remove
+		return "DELETE ME";
+	}
 
 	if(seconds > 0)
 		durationString += seconds + ' seconds';
