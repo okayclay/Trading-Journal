@@ -107,6 +107,8 @@ function filterTransactionTypes(data)
 		{
 			case "ORDER_FILL": 		saveTrades(trade); 		break;
 			case "TRANSFER_FUNDS" :	addUpTransfers(trade);	break;
+			case "STOP_LOSS_ORDER": populateSL(trade);		break;
+			case "TAKE_PROFIT_ORDER": populateTP(trade); 	break;
 			default:										break;
 		}
 	}
@@ -359,4 +361,34 @@ export function removeTrade(trade)
 		index++;
 	}
 	return false;
+}
+
+function populateSL(trade)
+{
+	//console.log("Need a Stop loss for this: %o", trade);
+	
+	let t = findTrade(trade.tradeID);	//find the trade that was closed
+	if(t != null)
+	{
+		t.setStopLoss(trade.price, trade.time);	//set the stop loss for the trade
+	}
+	else
+	{
+		console.log("Trade not found: %o, so stop loss not set", trade);
+	}
+}
+
+function populateTP(trade)
+{
+	//console.log("Need a take profit for this: %o", trade);
+	
+	let t = findTrade(trade.tradeID);	//find the trade that was closed
+	if(t != null)
+	{
+		t.setTakeProfit(trade.price, trade.time);	//set the take profit for the trade
+	}
+	else
+	{
+		console.log("Trade not found: %o, so take profit not set", trade);
+	}
 }

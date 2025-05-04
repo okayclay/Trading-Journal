@@ -105,10 +105,10 @@ function buildTradeHistoryTable()
 				case 0:	//open date
 					cell.innerHTML = new Date(object.openDate);
 				break;
+
 				case 1:	//close
 				if(object.closeDate == undefined)
 				{
-					console.log("delete");
 					removeList.push(object);
 					document.getElementById("log").deleteRow(rowNum);	//delete the row
 					rowNum--;
@@ -133,13 +133,13 @@ function buildTradeHistoryTable()
 				break;
 				
 				case 5:	//SL
-					if(object.stopLossOrder)
-						cell.innerHTML = object.stopLossOrder.price;
+					if(object.stopLoss)
+						cell.innerHTML = object.stopLoss;
 				break;
 				
 				case 6:	//TP
-					if(object.takeProfitOrder)	//we love a null check
-						cell.innerHTML = object.takeProfitOrder.price;
+					if(object.takeProfit)	//we love a null check
+						cell.innerHTML = object.takeProfit;
 				break;
 				
 				case 7:	//open price
@@ -329,7 +329,7 @@ function populateTradesTable()
 	var table = document.getElementById("tradesTable");
 	const rows = table.rows;
 
-// Iterate through rows
+	// Iterate through rows
 	for (let i = 0; i < rows.length; i++) 
 	{
 		const row = rows[i];

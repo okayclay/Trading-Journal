@@ -53,6 +53,26 @@ export class TradeClass
 		//totalTradeLength += diff;	//avg this out later
 		return diff;
 	}
+
+	setStopLoss(SL, time)
+	{
+		let modTime = new Date(time);
+		if( (this.stopLossSetTime > modTime) || this.stopLossSetTime == undefined)	//more recent time, take this modification
+		{
+			this.stopLossSetTime = modTime;
+			this.stopLoss = SL;
+		}	
+	}
+
+	setTakeProfit(TP, time)
+	{
+		let modTime = new Date(time);
+		if( (this.takeProfitSetTime > modTime) || this.takeProfitSetTime == undefined)	//more recent time, take this modification
+		{
+			this.takeProfitSetTime = modTime;
+			this.takeProfit = TP;
+		}	
+	}
 }
 
 export function convertDuration(diff)
