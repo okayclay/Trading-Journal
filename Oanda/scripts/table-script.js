@@ -272,12 +272,14 @@ function buildSummaryTable()
 				case 1:
 					let pb = Math.round((totalWon / accountScript.oandaAccount.symbols[index].totalTrades) * 100)
 					cell.innerHTML =  pb + "%"; 
+					colorizeLogCells(cell, pb);
 				break;
 				case 0: 
 					totalWon = (accountScript.oandaAccount.symbols[index].longsWon + accountScript.oandaAccount.symbols[index].shortsWon);
 					let loss = (accountScript.oandaAccount.symbols[index].totalTrades - totalWon);
 					let percent = Math.round((loss / accountScript.oandaAccount.symbols[index].totalTrades) * 100);
 					cell.innerHTML = percent + "%"; 
+					colorizeLogCells(cell, -percent);
 				break;
 			}
 		}
