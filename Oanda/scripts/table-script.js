@@ -260,7 +260,7 @@ function buildSummaryTable()
 function populateStats()
 {
 	var table = document.getElementById("statsTable");
-	for (let i = 0; i < 10; i++)	//loop through trade data
+	for (let i = 0; i < 8; i++)	//loop through trade data
 	{
 	  var header = table.createTHead();
 	  var row = header.insertRow(0);
@@ -269,27 +269,19 @@ function populateStats()
 	  var info = row.insertCell(1);
 	  switch(i) 
 	  {
-			case 9:	
+			case 7:	
 				cell.innerHTML = "Gain";
 				let gain = 0.0;	
 				gain = (accountScript.oandaAccount.basics.balance - accountScript.oandaAccount.initialBalance) / 1000.0;
 				info.innerHTML = gain.toFixed(2) + "%";
 				break;
 				
-			case 8:
+			case 6:
 				cell.innerHTML = "Abs. Gain";
 				let x = 0.0;
 				x = accountScript.oandaAccount.Highest / 1000.0;
 				info.innerHTML = x.toFixed(2) + "%";	
 				colorizeText(info, x);
-				break;
-					
-			case 7:
-				cell.innerHTML = "Daily";
-				break;
-				
-			case 6:
-				cell.innerHTML = "Monthly";
 				break;
 				
 			case 5: 
