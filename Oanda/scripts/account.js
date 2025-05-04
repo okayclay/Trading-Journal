@@ -218,11 +218,9 @@ function saveTrades(trade)
 		let t = findTrade(trade.tradesClosed[0].tradeID);	//find the trade that was closed
 		if(t != null)
 		{
-			if(t.closeTrade(trade.price, trade.time, trade.tradesClosed[0].realizedPL))	//close the trade
-			{
-				updateAccountStats(t);	//update the account stats
-				setPipStats(t.pips, t.profit);	//update the pip stats
-			}
+			t.closeTrade(trade.price, trade.time, trade.tradesClosed[0].realizedPL);
+			updateAccountStats(t);	//update the account stats
+			setPipStats(t.pips, t.profit);	//update the pip stats	
 		}
 	}
 	else if (trade.tradeOpened)
