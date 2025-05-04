@@ -120,6 +120,8 @@ function setAccountVariables()
 	
 	oandaAccount.bestProfit = 0;
 	oandaAccount.worstLoss = 0;
+	oandaAccount.totalProfits = 0;	//amount of money made
+	oandaAccount.totalLosses = 0;	//amount of money lost
 	
 	oandaAccount.mostPips = 0;
 	oandaAccount.worstPips = 0;
@@ -139,8 +141,6 @@ export function storeMoreValues()
 {
 	oandaAccount.totalTrades = oandaAccount.trades.length;
 	oandaAccount.TradesWon = getLongsWon() + getShortsWon();
-	oandaAccount.totalProfits = 0;	//amount of money made
-	oandaAccount.totalLosses = 0;	//amount of money lost
 }
 
 export function getLongsWon()
@@ -177,7 +177,7 @@ function setBestWorstTrade(num)
 
 function setPipStats(pips, profit)
 {	
-	if(profit < 0)
+	if(parseFloat(profit) < 0)
 	{
 		if(pips > oandaAccount.worstPips)
 			oandaAccount.worstPips = pips;
@@ -220,7 +220,7 @@ function saveTrades(trade)
 		{
 			t.closeTrade(trade.price, trade.time, trade.tradesClosed[0].realizedPL);
 			updateAccountStats(t);	//update the account stats
-			setPipStats(t.pips, t.profit);	//update the pip stats	
+			setPipStats(parseFloat(t.pips), t.profit);	//update the pip stats	
 		}
 	}
 	else if (trade.tradeOpened)
@@ -269,41 +269,42 @@ function updateAccountStats(trade)
 		if(item.name == trade.instrument)
 		{
 			found = true;
+			let profit = parseFloat(trade.profit);
 			
 			//update trade data in the account object
 			if(trade.action == "BUY")
 			{
 				// update long info
 				item.longsTotal++;
-				item.longsProfit += trade.profit;
+				item.longsProfit += profit;
 				
 				if(trade.profit > 0)
 				{
 					item.longsWon++;		
-					oandaAccount.totalProfits += trade.profit;
+					oandaAccount.totalProfits += profit;
 				}
 				else
 				{
-					oandaAccount.totalLosses += trade.profit;
+					oandaAccount.totalLosses += profit;
 				}
 			}
 			else
 			{
 				//update short info
 				item.shortsTotal++;
-				item.shortsProfit += trade.profit;
+				item.shortsProfit += profit;
 				
 				if(trade.profit > 0)
 				{
 					item.shortsWon++;
-					oandaAccount.totalProfits += trade.profit;
+					oandaAccount.totalProfits += profit;
 				}
 				else
 				{
-					oandaAccount.totalLosses += trade.profit;
+					oandaAccount.totalLosses += profit;
 				}
 			}
-			setBestWorstTrade(trade.profit);	//update the best and worst trades
+			setBestWorstTrade(profit);	//update the best and worst trades
 			item.totalTrades++;
 			return;
 		}
