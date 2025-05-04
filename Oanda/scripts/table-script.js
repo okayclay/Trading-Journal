@@ -73,11 +73,11 @@ async function buildTables()
 	let con1 = await buildTradeHistoryTable();
 	accountScript.storeMoreValues();
 	
-	//let con2 = await buildSummaryTable();
+	let con2 = await buildSummaryTable();
 	let con3 = await populateStats();
 	let con4 = await populateTradesTable();
 	
-	while(!con1 && !con3 && !con4)//&& && !con2 && !con3  )
+	while(!con1 && !con2 && !con3 && !con4)
 	{		
 		okayToOpen = false;
 	}
@@ -229,28 +229,46 @@ function buildSummaryTable()
 	let index = 0;
 	
     // Create table rows
-    for (const object of oandaAccount.basics.positions) //loop through trades
-	{	
-        const row = table.insertRow();
-			
-		for (let i = 0; i < 10; i++)	//loop through trade data
+    for (const object of accountScript.oandaAccount.symbols) //loop through trades
+	{	   
+		let totalWon = 0
+		var header = table.createTHead();
+		var row = header.insertRow(0);
+		for (let i = 0; i < 12; i++)	//loop through trade data
 		{
-			var cell = row.insertCell(i);
-			switch(i) 
-			{
-				case 0:	 cell.innerHTML = object.instrument; break;
-				
-				case 1: cell.innerHTML = oandaAccount.symbols[index].longsTotal;	break;
-				
-				case 3:	cell.innerHTML = oandaAccount.symbols[index].longsProfit;	break;		
-				case 4:	cell.innerHTML = oandaAccount.symbols[index].shortsTotal;	break;
-				
-				case 6: cell.innerHTML = oandaAccount.symbols[index].shortsProfit;	break;
-				
-				case 9: cell.innerHTML = object.pl;	break;
-					
-				default:
-					break;
+			var cell = row.insertCell(0);	//for the table header
+		 	switch(i)
+		 	{
+		 		case 11: cell.innerHTML = accountScript.oandaAccount.symbols[index].name; 		break;
+				case 10: cell.innerHTML = accountScript.oandaAccount.symbols[index].longsTotal; break;
+				case 9: cell.innerHTML = "long pips here"; break;
+				case 8: 
+					cell.innerHTML = formatAsCurrency(accountScript.oandaAccount.symbols[index].longsProfit); 
+					colorizeText(cell, accountScript.oandaAccount.symbols[index].longsProfit);
+				break;
+				case 7: cell.innerHTML = accountScript.oandaAccount.symbols[index].shortsTotal; break;
+				case 6: cell.innerHTML = "short pips here"; break;
+				case 5:
+					cell.innerHTML = formatAsCurrency(accountScript.oandaAccount.symbols[index].shortsProfit); 
+					colorizeText(cell, accountScript.oandaAccount.symbols[index].shortsProfit);
+				break;
+				case 4: cell.innerHTML = accountScript.oandaAccount.symbols[index].totalTrades; break;
+				case 3: cell.innerHTML = "total pips"; break;
+				case 2: 
+					let x = accountScript.oandaAccount.symbols[index].shortsProfit + accountScript.oandaAccount.symbols[index].longsProfit;
+					cell.innerHTML = formatAsCurrency(x); 
+					colorizeText(cell, x);
+				break;
+				case 1:
+					let pb = Math.round((totalWon / accountScript.oandaAccount.symbols[index].totalTrades) * 100)
+					cell.innerHTML =  pb + "%"; 
+				break;
+				case 0: 
+					totalWon = (accountScript.oandaAccount.symbols[index].longsWon + accountScript.oandaAccount.symbols[index].shortsWon);
+					let loss = (accountScript.oandaAccount.symbols[index].totalTrades - totalWon);
+					let percent = Math.round((loss / accountScript.oandaAccount.symbols[index].totalTrades) * 100);
+					cell.innerHTML = percent + "%"; 
+				break;
 			}
 		}
 		index++;
