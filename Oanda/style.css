@@ -184,13 +184,6 @@ table.trades td:hover {
   border-top: none;
 }
 
-hr.gradient
-{
-	background: linear-gradient(to right, red, yellow);
-	height: 5px;
-	border: 0;
-}
-
 #loader {
   position: absolute;
   left: 50%;

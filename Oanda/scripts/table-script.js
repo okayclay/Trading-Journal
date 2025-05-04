@@ -355,44 +355,40 @@ function populateTradesTable()
 			   cell3.innerHTML = formatAsCurrency(accountScript.oandaAccount.bestProfit);
 			   colorizeText(cell3, accountScript.oandaAccount.bestProfit);
 			break;
-			
+
 			case 1:
-			  // var cell1 = row.insertCell(1);
-			  // cell1.innerHTML = "Insert Data";   
-			   
-			   var cell2 = row.insertCell(3);
-			   cell2.innerHTML = accountScript.getShortsWon();
-				   
-			   var cell3 = row.insertCell(5);
-			   cell3.innerHTML = formatAsCurrency(accountScript.oandaAccount.worstLoss);
-			   colorizeText(cell3, accountScript.oandaAccount.worstLoss);
-			break;
-			
+				var cell1 = row.insertCell(1);
+				cell1.innerHTML = "Insert Data";
+
+				var cell2 = row.insertCell(3);
+				cell2.innerHTML = accountScript.getShortsWon();
+
+				var cell3 = row.insertCell(5);
+				cell3.innerHTML = formatAsCurrency(accountScript.oandaAccount.worstLoss);
+				colorizeText(cell3, accountScript.oandaAccount.worstLoss);
+				break;
+
 			case 2:
-			   var cell1 = row.insertCell(1);
-			   cell1.innerHTML = "Insert Data";
-			   
-			   var cell2 = row.insertCell(3);
-			   var avg = accountScript.oandaAccount.totalProfits / accountScript.oandaAccount.TradesWon;
-			   cell2.innerHTML = formatAsCurrency(avg);
-			   colorizeText(cell2, avg);
-				   
-			   var cell3 = row.insertCell(5);
-			   cell3.innerHTML = accountScript.oandaAccount.mostPips;
-			break;
-			
-			case 3:
-			   var cell1 = row.insertCell(1);
-			   cell1.innerHTML = accountScript.getAvgTradeDuration();   
-			   
-			   var cell2 = row.insertCell(3);
-			   var avg = accountScript.oandaAccount.totalLosses / (accountScript.oandaAccount.totalTrades - accountScript.oandaAccount.TradesWon);
-			   cell2.innerHTML = formatAsCurrency(avg.toFixed(2));
-			   colorizeText(cell2, avg);
-			   
-			   var cell3 = row.insertCell(5);
-			   cell3.innerHTML = accountScript.oandaAccount.worstPips;
-			break;
+				var cell1 = row.insertCell(1);
+
+				let x = accountScript.oandaAccount.totalProfits / accountScript.oandaAccount.totalTrades;
+				cell1.innerHTML = formatAsCurrency(x);
+				colorizeText(cell1, x);
+
+				var cell2 = row.insertCell(3);
+				cell2.innerHTML = accountScript.oandaAccount.mostPips;
+
+				var cell3 = row.insertCell(5);
+				cell3.innerHTML = accountScript.oandaAccount.worstPips;
+				break;
+
+				case 3:
+					var cell1 = row.insertCell(1);
+	
+					let y = accountScript.oandaAccount.totalLosses / accountScript.oandaAccount.totalTrades;
+					cell1.innerHTML = formatAsCurrency(y);
+					colorizeText(cell1, y);
+					break;
 			
 			default:	break;
 		}

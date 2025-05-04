@@ -120,6 +120,7 @@ function setAccountVariables()
 	
 	oandaAccount.bestProfit = 0;
 	oandaAccount.worstLoss = 0;
+	
 	oandaAccount.totalProfits = 0;	//amount of money made
 	oandaAccount.totalLosses = 0;	//amount of money lost
 	
