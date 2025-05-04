@@ -120,7 +120,7 @@ function setAccountVariables()
 	
 	oandaAccount.bestProfit = 0;
 	oandaAccount.worstLoss = 0;
-	
+
 	oandaAccount.totalProfits = 0;	//amount of money made
 	oandaAccount.totalLosses = 0;	//amount of money lost
 	
@@ -136,6 +136,8 @@ function setAccountVariables()
 	oandaAccount.TradesWon = 0;
 
 	oandaAccount.trades = [];
+
+	oandaAccount.totalTradeDuration = 0;
 }
 
 export function storeMoreValues()
@@ -221,7 +223,8 @@ function saveTrades(trade)
 		{
 			t.closeTrade(trade.price, trade.time, trade.tradesClosed[0].realizedPL);
 			updateAccountStats(t);	//update the account stats
-			setPipStats(parseFloat(t.pips), t.profit);	//update the pip stats	
+			setPipStats(parseFloat(t.pips), t.profit);	//update the pip stats
+			oandaAccount.totalTradeDuration += tradeScript.setTradeDuration(t);	//update the total trade duration
 		}
 	}
 	else if (trade.tradeOpened)

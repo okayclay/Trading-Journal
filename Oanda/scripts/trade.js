@@ -17,7 +17,7 @@ export class TradeClass
 		this.profit = profit;
 		this.setAction();
 		this.pips = calculatePips(this.openPrice, this.closePrice, this.instrument);
-		this.duration = convertDuration(this.setDuration());
+		this.duration = convertDuration(setTradeDuration(this));
 	}
 	
 	setAction()
@@ -39,21 +39,6 @@ export class TradeClass
 		}
 	}
 
-	setDuration() 
-	{
-		const start = new Date(this.openDate).getTime();
-		const end = new Date(this.closeDate).getTime();
-	
-		if (isNaN(start) || isNaN(end)) 
-		{
-			return "Invalid date format";
-		}
-	
-		const diff = end - start;
-		//totalTradeLength += diff;	//avg this out later
-		return diff;
-	}
-
 	setStopLoss(SL, time)
 	{
 		let modTime = new Date(time);
@@ -73,6 +58,20 @@ export class TradeClass
 			this.takeProfit = TP;
 		}	
 	}
+}
+
+export function setTradeDuration(trade)
+{
+	const start = new Date(trade.openDate).getTime();
+	const end = new Date(trade.closeDate).getTime();
+
+	if (isNaN(start) || isNaN(end)) 
+	{
+		return "Invalid date format";
+	}
+
+	const diff = end - start;
+	return diff;
 }
 
 export function convertDuration(diff)

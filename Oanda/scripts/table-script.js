@@ -1,4 +1,5 @@
 import * as accountScript from './account.js';
+import { convertDuration } from './trade.js';
 
 var activeTab ="";
 let okayToOpen = false;
@@ -350,7 +351,7 @@ function populateTradesTable()
 
 			case 1:
 				var cell1 = row.insertCell(1);
-				cell1.innerHTML = "Insert Data";
+				cell1.innerHTML = convertDuration( accountScript.oandaAccount.totalTradeDuration / accountScript.oandaAccount.totalTrades );
 
 				var cell2 = row.insertCell(3);
 				cell2.innerHTML = accountScript.getShortsWon();
@@ -374,13 +375,13 @@ function populateTradesTable()
 				cell3.innerHTML = accountScript.oandaAccount.worstPips;
 				break;
 
-				case 3:
-					var cell1 = row.insertCell(1);
-	
-					let y = accountScript.oandaAccount.totalLosses / accountScript.oandaAccount.totalTrades;
-					cell1.innerHTML = formatAsCurrency(y);
-					colorizeText(cell1, y);
-					break;
+			case 3:
+				var cell1 = row.insertCell(1);
+
+				let y = accountScript.oandaAccount.totalLosses / accountScript.oandaAccount.totalTrades;
+				cell1.innerHTML = formatAsCurrency(y);
+				colorizeText(cell1, y);
+				break;
 			
 			default:	break;
 		}
