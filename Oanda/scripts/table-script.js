@@ -241,19 +241,29 @@ function buildSummaryTable()
 		 	{
 		 		case 11: cell.innerHTML = accountScript.oandaAccount.symbols[index].name; 		break;
 				case 10: cell.innerHTML = accountScript.oandaAccount.symbols[index].longsTotal; break;
-				case 9: cell.innerHTML = "long pips here"; break;
+				case 9: 
+					cell.innerHTML = accountScript.oandaAccount.symbols[index].longPips; 
+					colorizeText(cell, accountScript.oandaAccount.symbols[index].longPips);
+					break;
 				case 8: 
 					cell.innerHTML = formatAsCurrency(accountScript.oandaAccount.symbols[index].longsProfit); 
 					colorizeText(cell, accountScript.oandaAccount.symbols[index].longsProfit);
 				break;
 				case 7: cell.innerHTML = accountScript.oandaAccount.symbols[index].shortsTotal; break;
-				case 6: cell.innerHTML = "short pips here"; break;
+				case 6: 
+					cell.innerHTML = accountScript.oandaAccount.symbols[index].shortPips; 
+					colorizeText(cell, accountScript.oandaAccount.symbols[index].shortPips);
+					break;
 				case 5:
 					cell.innerHTML = formatAsCurrency(accountScript.oandaAccount.symbols[index].shortsProfit); 
 					colorizeText(cell, accountScript.oandaAccount.symbols[index].shortsProfit);
 				break;
 				case 4: cell.innerHTML = accountScript.oandaAccount.symbols[index].totalTrades; break;
-				case 3: cell.innerHTML = "total pips"; break;
+				case 3: 
+					let pips = accountScript.oandaAccount.symbols[index].shortPips + accountScript.oandaAccount.symbols[index].longPips;
+					cell.innerHTML = pips; 
+					colorizeText(cell, pips);
+					break;
 				case 2: 
 					let x = accountScript.oandaAccount.symbols[index].shortsProfit + accountScript.oandaAccount.symbols[index].longsProfit;
 					cell.innerHTML = formatAsCurrency(x); 
