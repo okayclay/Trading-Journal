@@ -83,11 +83,15 @@ export function convertDuration(diff)
 	const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
 	const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-	if(days > 0)
+	if(days > 1)
 		durationString += days + ' days ';
+	else if(days == 1)
+		durationString += days + ' day ';
 
-	if(hours > 0)
+	if(hours > 1)
 		durationString += hours + ' hours ';
+	else if(hours == 1)
+		durationString += hours + ' hour ';
 
 	if(minutes > 0)
 	{
