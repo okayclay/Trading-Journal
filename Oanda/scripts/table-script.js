@@ -16,6 +16,7 @@ $(document).ready(function() {
 function initializePage()
 {
 	displayLoading();	//loading animation
+	checkWindowSize();
 
 	if(accountScript)
 	{
@@ -29,6 +30,9 @@ function initializePage()
 
 function assignEventHandlers()
 {
+	//resizing
+	//window.addEventListener('resize', checkWindowSize);
+
 	//set up tabs
 	const stab = document.getElementById("statsTab");
 	const tTab = document.getElementById("tradesTab");
@@ -482,6 +486,8 @@ function colorizeText(textElement, value)
 
 function getPagination(table) 
 {
+	checkWindowSize();
+
     $('.pagination').html(''); // reset pagination
     var trnum = 0; // reset tr counter
     var maxRows = numRows; // get Max Rows from select option
@@ -521,4 +527,15 @@ function getPagination(table)
       }); // end of for each tr in table
     }); // end of on click pagination list
   // END OF PAGINATION
+}
+
+function checkWindowSize()
+{
+	if (window.matchMedia("(orientation: portrait)").matches) {
+		console.log("you're in PORTRAIT mode");
+	}
+
+	if (window.matchMedia("(orientation: landscape)").matches) {
+		console.log("you're in LANDSCAPE mode");
+	}
 }
