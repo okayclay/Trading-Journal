@@ -6,3 +6,6 @@ temp/
 
 #ignore node_modules, thats not my code
 node_modules
+
+#ignore movie files
+*.mkv
