@@ -246,6 +246,10 @@ table.trades td:hover {
     width: 100%;
     padding: 0;
   }
+  /* body {
+    background-color: olive;
+    color: white;
+  } */
 }
 
 /* Responsive layout - when the screen is less than 400px wide, make the navigation links stack on top of each other instead of next to each other */
@@ -253,5 +257,17 @@ table.trades td:hover {
   .topnav a {
     float: none;
     width: 100%;
+  }
+  /* body {
+    background-color: blue;
+    color: white;
+  } */
+  h1{
+    align-content: center;
+  }
+  table.trades, table.default 
+  {
+    overflow-y:scroll;
+    display:block;
   }
 }
