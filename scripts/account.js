@@ -1,7 +1,7 @@
 import * as tradeScript from './trade.js';
 const delay = ms => new Promise(res => setTimeout(res, ms));
 
-export const oandaAccount = new Object();
+export const accountInfo = new Object();
 let balanceAmount = 0;
 let totalTradeLength = 0;
 let index = 0;
@@ -15,10 +15,10 @@ export async function grabAccountData()
 	grabALLTransactions();
 	GrabAccountInformation();
 	await delay(5000);
-	oandaAccount.trades.sort((a, b) => a.id - b.id);	//sort trades by ID
-	oandaAccount.trades.reverse();	//reverse the order to be from newest to oldest
+	accountInfo.trades.sort((a, b) => a.id - b.id);	//sort trades by ID
+	accountInfo.trades.reverse();	//reverse the order to be from newest to oldest
 	//show finished product
-	console.log(oandaAccount);
+	console.log(accountInfo);
 }
 
 async function grabALLTransactions()
@@ -91,7 +91,7 @@ function GrabAccountInformation()
 	}
   })
   .then(data => {
-	  oandaAccount.basics = data.account;
+	  accountInfo.basics = data.account;
   })
   .catch(error => {
 	// Handle any errors here
@@ -116,40 +116,40 @@ function filterTransactionTypes(data)
 
 function setAccountVariables()
 {
-	oandaAccount.symbols = [];
+	accountInfo.symbols = [];
 	
-	oandaAccount.bestProfit = 0;
-	oandaAccount.worstLoss = 0;
+	accountInfo.bestProfit = 0;
+	accountInfo.worstLoss = 0;
 
-	oandaAccount.totalProfits = 0;	//amount of money made
-	oandaAccount.totalLosses = 0;	//amount of money lost
+	accountInfo.totalProfits = 0;	//amount of money made
+	accountInfo.totalLosses = 0;	//amount of money lost
 	
-	oandaAccount.mostPips = 0;
-	oandaAccount.worstPips = 0;
+	accountInfo.mostPips = 0;
+	accountInfo.worstPips = 0;
 
-	balanceAmount = oandaAccount.initialBalance = 100000;	//TODO: hard code this for now, but circle back
-	oandaAccount.Highest = 0;	//the most profit I've had in the account at once
+	balanceAmount = accountInfo.initialBalance = 100000;	//TODO: hard code this for now, but circle back
+	accountInfo.Highest = 0;	//the most profit I've had in the account at once
 	
-	oandaAccount.deposits = 0;
-	oandaAccount.withdrawals = 0;
+	accountInfo.deposits = 0;
+	accountInfo.withdrawals = 0;
 	
-	oandaAccount.TradesWon = 0;
+	accountInfo.TradesWon = 0;
 
-	oandaAccount.trades = [];
+	accountInfo.trades = [];
 
-	oandaAccount.totalTradeDuration = 0;
+	accountInfo.totalTradeDuration = 0;
 }
 
 export function storeMoreValues()
 {
-	oandaAccount.totalTrades = oandaAccount.trades.length;
-	oandaAccount.TradesWon = getLongsWon() + getShortsWon();
+	accountInfo.totalTrades = accountInfo.trades.length;
+	accountInfo.TradesWon = getLongsWon() + getShortsWon();
 }
 
 export function getLongsWon()
 {
 	let num = 0;
-	oandaAccount.symbols.forEach(function(item) 
+	accountInfo.symbols.forEach(function(item) 
 	{
 		num += item.longsWon;
 	});
@@ -159,7 +159,7 @@ export function getLongsWon()
 export function getShortsWon()
 {
 	let num = 0;
-	oandaAccount.symbols.forEach(function(item) 
+	accountInfo.symbols.forEach(function(item) 
 	{
 		num += item.shortsWon;
 	});
@@ -168,13 +168,13 @@ export function getShortsWon()
 
 function setBestWorstTrade(num)
 {
-	if(num > oandaAccount.bestProfit)
+	if(num > accountInfo.bestProfit)
 	{
-		oandaAccount.bestProfit = num;
+		accountInfo.bestProfit = num;
 	}
-	else if (num < oandaAccount.worstLoss)
+	else if (num < accountInfo.worstLoss)
 	{
-		oandaAccount.worstLoss = num;
+		accountInfo.worstLoss = num;
 	}
 }
 
@@ -182,13 +182,13 @@ function setPipStats(pips, profit)
 {	
 	if(parseFloat(profit) < 0)
 	{
-		if(pips > oandaAccount.worstPips)
-			oandaAccount.worstPips = pips;
+		if(pips > accountInfo.worstPips)
+			accountInfo.worstPips = pips;
 	}
 	else
 	{
-		if(pips > oandaAccount.mostPips)
-			oandaAccount.mostPips = pips;
+		if(pips > accountInfo.mostPips)
+			accountInfo.mostPips = pips;
 	}
 }
 
@@ -202,15 +202,15 @@ function findHighest(data)
 		}
 	}
 	//then at the end subtract the initial account Balance from this to get the Profit
-	if( (oandaAccount.Highest + oandaAccount.initialBalance) < balanceAmount)	//to avoid multiple subtracts
+	if( (accountInfo.Highest + accountInfo.initialBalance) < balanceAmount)	//to avoid multiple subtracts
 	{
-		oandaAccount.Highest = balanceAmount - oandaAccount.initialBalance;
+		accountInfo.Highest = balanceAmount - accountInfo.initialBalance;
 	}
 }
 
 export function getAvgTradeDuration()
 {
-    var x = totalTradeLength / oandaAccount.totalTrades;
+    var x = totalTradeLength / accountInfo.totalTrades;
     return tradeScript.convertDuration(x);
 }
 
@@ -224,14 +224,14 @@ function saveTrades(trade)
 			t.closeTrade(trade.price, trade.time, trade.tradesClosed[0].realizedPL);
 			updateAccountStats(t);	//update the account stats
 			setPipStats(parseFloat(t.pips), t.profit);	//update the pip stats
-			oandaAccount.totalTradeDuration += tradeScript.setTradeDuration(t);	//update the total trade duration
+			accountInfo.totalTradeDuration += tradeScript.setTradeDuration(t);	//update the total trade duration
 		}
 	}
 	else if (trade.tradeOpened)
 	{
 		//this is where we use the new TradeClass
 		let x = new tradeScript.TradeClass(trade.accountID, trade.instrument, trade.id, trade.price, trade.time, trade.units);
-		oandaAccount.trades[index] = x;
+		accountInfo.trades[index] = x;
 		index++;
 	}
 }
@@ -240,22 +240,22 @@ function addUpTransfers(transfer)
 {
 	if(transfer.amount > 0)	//deposit
 	{
-		oandaAccount.deposits += transfer.amount;
+		accountInfo.deposits += transfer.amount;
 	}
 	else
 	{
 		//withdrawal
-		oandaAccount.withdrawals -= transfer.amount;
+		accountInfo.withdrawals -= transfer.amount;
 	}
 }
 
 function findTrade(id)
 {
-	for (let i = 0; i < oandaAccount.trades.length; i++) 
+	for (let i = 0; i < accountInfo.trades.length; i++) 
 	{
-		if(oandaAccount.trades[i].id == id)
+		if(accountInfo.trades[i].id == id)
 		{
-			return oandaAccount.trades[i];
+			return accountInfo.trades[i];
 		}
 	}
 	return null;
@@ -268,7 +268,7 @@ function updateAccountStats(trade)
 	if(newSymbol(trade.instrument))
 		globalIndex++;
 	
-	oandaAccount.symbols.forEach(function(item) 
+	accountInfo.symbols.forEach(function(item) 
 	{
 		if(item.name == trade.instrument)
 		{
@@ -286,12 +286,12 @@ function updateAccountStats(trade)
 				if(trade.profit > 0)
 				{
 					item.longsWon++;		
-					oandaAccount.totalProfits += profit;
+					accountInfo.totalProfits += profit;
 					item.longPips += pips;
 				}
 				else
 				{
-					oandaAccount.totalLosses += profit;
+					accountInfo.totalLosses += profit;
 					item.longPips -= pips;
 				}		
 			}
@@ -304,12 +304,12 @@ function updateAccountStats(trade)
 				if(trade.profit > 0)
 				{
 					item.shortsWon++;
-					oandaAccount.totalProfits += profit;
+					accountInfo.totalProfits += profit;
 					item.shortPips += pips;
 				}
 				else
 				{
-					oandaAccount.totalLosses += profit;
+					accountInfo.totalLosses += profit;
 					item.shortPips -= pips;
 				}
 			}
@@ -326,9 +326,9 @@ function updateAccountStats(trade)
 function newSymbol(name)
 {	
 	let valid = true;
-	if(oandaAccount.symbols.length > 0)
+	if(accountInfo.symbols.length > 0)
 	{
-		oandaAccount.symbols.forEach(function(item) 
+		accountInfo.symbols.forEach(function(item) 
 		{
 			if(item.name == name)
 				valid = false;
@@ -353,7 +353,7 @@ function newSymbol(name)
 		instrument.longPips = 0;
 		instrument.shortPips = 0;
 		
-		oandaAccount.symbols[globalIndex] = instrument;
+		accountInfo.symbols[globalIndex] = instrument;
 		return true;
 	}
 	return false;
@@ -362,11 +362,11 @@ function newSymbol(name)
 export function removeTrade(trade)
 {
 	let index = 0;
-	for(const trade in oandaAccount.trades)
+	for(const trade in accountInfo.trades)
 	{
 		if(trade.id == trade.id)
 		{
-			oandaAccount.trades.splice(index, 1);	//remove the trade from the array
+			accountInfo.trades.splice(index, 1);	//remove the trade from the array
 			return true;
 		}
 		index++;
