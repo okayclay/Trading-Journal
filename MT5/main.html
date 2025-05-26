@@ -5,8 +5,7 @@
     <title>Trading Journal</title>
 	<link rel="stylesheet" href="../style.css">
 	<!-- Include jQuery library -->
-	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script language="JavaScript" type = "module" src="../Oanda/scripts/table-script.js"></script>
+    <script language="JavaScript" type = "module" src="loader.js"></script>
 	</head>
 	<body>
   		<input type="file" id="csvFile" accept=".csv">
@@ -19,7 +18,8 @@
 		</div>
 		<div id="loader" style="display:none;"></div>
 		<div style="display:none;" id="myDiv" class="animate-bottom">
-			<div class="tab">
+			<div id="tableContainer"></div>
+			<!-- <div class="tab">
 			  <button class="tablinks" id="statsTab">Stats</button>
 			  <button class="tablinks" id="tradesTab">Trades</button>
 			  <button class="tablinks" id="summaryTab">Summary</button>
@@ -102,7 +102,7 @@
                     <ul class="pagination"></ul>
                 </nav>
             </div>
-			</div>			
+			</div>	 -->		
 		</div>
 	</body>
 </html>

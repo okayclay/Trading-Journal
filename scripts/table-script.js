@@ -30,9 +30,6 @@ function initializePage()
 
 function assignEventHandlers()
 {
-	//resizing
-	//window.addEventListener('resize', checkWindowSize);
-
 	//set up tabs
 	const stab = document.getElementById("statsTab");
 	const tTab = document.getElementById("tradesTab");
