@@ -25,6 +25,7 @@ body {
 
 /* Style the top navigation bar */
 .topnav {
+  width: 100%;
   overflow: hidden;
   background-color: #333;
 }
@@ -233,7 +234,6 @@ table.trades td:hover {
   display: none;
   text-align: center;
 }
-
 
 /* color palette */
 .lossCell {background-color:  #FF5858; }

@@ -1,0 +1,108 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Journal</title>
+	<link rel="stylesheet" href="style.css">
+	<!-- Include jQuery library -->
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script language="JavaScript" type = "module" src="../Oanda/scripts/table-script.js"></script>
+	</head>
+	<body>
+		<div class="header">
+		  <h1>MT5 Account</h1>
+		</div>
+		<div class="topnav">
+		  <a href="../Oanda/oandaPage.html"><img src="../Oanda/company_logo.png" alt="Oanda Company Logo" style="width:42px;height:42px;"/></a>
+		  <a href="main.html" class="active"><img src="icon.png" alt="Meta Trader 5 Icon" style="width:42px;height:42px;"/></a>
+		</div>
+		<div id="loader" style="display:none;"></div>
+		<div style="display:none;" id="myDiv" class="animate-bottom">
+			<div class="tab">
+			  <button class="tablinks" id="statsTab">Stats</button>
+			  <button class="tablinks" id="tradesTab">Trades</button>
+			  <button class="tablinks" id="summaryTab">Summary</button>
+			  <button class="tablinks" id="historyTab">Trade History</button>
+			</div>
+			
+			<div id="US" class="tabcontent">
+				<table class="stats" id="statsTable">
+				</table>
+			</div>
+
+			<div id="London" class="tabcontent">
+				<table class="trades" id="tradesTable">
+				<tr>
+					<th>Trades:</th>
+					<th>Longs Won:</th>
+					<th>Best Trade ($):</th>
+				</tr>
+				<tr>
+					<th>Average Trade Length:</th>
+					<th>Shorts Won:</th>
+					<th>Worst Trade ($):</th>
+				</tr>
+				<tr>
+					<th>Average Win:</th>
+					<th>Best Trade (Pips):</th>
+					<th>Worst Trade (Pips):</th>
+				</tr>
+				<tr>			
+					<th>Average Loss:</th>
+				</tr>
+				</table>
+			</div>
+
+			<div id="Paris" class="tabcontent">
+				<table class="default">
+					<tr>
+						<th colspan="4">Longs</th>
+						<th colspan="3">Shorts</th>
+						<th colspan="5">Total</th>
+					</tr>
+					<tr>
+						<th>Currency</th>
+						<th>Trades</th>
+						<th>Pips</th>
+						<th>Profit ($)</th>
+						<th>Trades</th>
+						<th>Pips</th>
+						<th>Profit ($)</th>
+						<th>Trades</th>
+						<th>Pips</th>
+						<th>Profit ($)</th>
+						<th>Won ($)</th>
+						<th>Lost ($)</th>
+					</tr>
+				</table>
+				<table class="default" id="summary">
+				</table>
+			</div>
+
+			<div id="Tokyo" class="tabcontent">
+				<table class="default" id="log">
+				  <tr>
+					<th>Open Date</th>
+					<th>Close Date</th>
+					<th>Symbol</th>
+					<th>Action</th>
+					<th>Units</th>
+					<th>SL (Price)</th>
+					<th>TP (Price)</th>
+					<th>Open Price</th>
+					<th>Close Price</th>
+					<th>Pips</th>
+					<th>Profit</th>
+					<th>Duration</th>
+				  </tr>
+				</table>
+            <div>
+                <nav>
+                    <ul class="pagination"></ul>
+                </nav>
+            </div>
+			</div>
+					
+		</div>
+	</body>
+</html>
