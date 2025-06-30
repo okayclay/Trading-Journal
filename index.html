@@ -2,54 +2,57 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script language="JavaScript" type = "module" src="/scripts/utility.js"></script>
     <title>Trade Journal</title>
 	<link rel="stylesheet" href="style.css">
 	</head>
 	<body>
 		<div class="header">
-		  <h1>My Website</h1>
+		  <h1>Trading Journal</h1>
 		</div>
 		<div class="topnav">
-		  <a href="Oanda/oandaPage.html"><img src="Oanda/company_logo.png" alt="Oanda Company Logo" style="width:42px;height:42px;"/></a>
-		  <a href="MT5/main.html"><img src="MT5/icon.png" alt="Meta Trader 5 Icon" style="width:42px;height:42px;"/></a>
+			<a href="Oanda/oandaPage.html"><img src="Oanda/company_logo.png" alt="Oanda Company Logo" style="width:42px;height:42px;"/></a>
+			<a href="MT5/main.html"><img src="MT5/icon.png" alt="Meta Trader 5 Icon" style="width:42px;height:42px;"/></a>
 		</div>
-		<div class="row">
-		  <div class="leftcolumn">
-			<div class="card">
-			  <h2>TITLE HEADING</h2>
-			  <h5>Title description, Dec 7, 2017</h5>
-			  <div class="fakeimg" style="height:200px;">Image</div>
-			  <p>Some text..</p>
-			  <p>Sunt in culpa qui officia deserunt mollit anim id est laborum consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
-			</div>
-			<div class="card">
-			  <h2>TITLE HEADING</h2>
-			  <h5>Title description, Sep 2, 2017</h5>
-			  <div class="fakeimg" style="height:200px;">Image</div>
-			  <p>Some text..</p>
-			  <p>Sunt in culpa qui officia deserunt mollit anim id est laborum consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
-			</div>
-		  </div>
-		  <div class="rightcolumn">
-			<div class="card">
-			  <h2>About Me</h2>
-			  <div class="fakeimg" style="height:100px;">Image</div>
-			  <p>Some text about me in culpa qui officia deserunt mollit anim..</p>
-			</div>
-			<div class="card">
-			  <h3>Popular Post</h3>
-			  <div class="fakeimg"><p>Image</p></div>
-			  <div class="fakeimg"><p>Image</p></div>
-			  <div class="fakeimg"><p>Image</p></div>
-			</div>
-			<div class="card">
-			  <h3>Follow Me</h3>
-			  <p>Some text..</p>
-			</div>
-		  </div>
+		<div class="container">
+			<button type="button" class="btn btn-default btn-lg" id="myBtn">Login</button>
 		</div>
-		<div class="footer">
-		  <h2>Footer</h2>
+		<!-- Modal -->
+		<div class="modal fade" id="myModal" role="dialog">
+			<div class="modal-dialog">	
+			<!-- Modal content-->
+			<div class="modal-content">
+				<div class="modal-header" style="padding:35px 50px;">
+				<button type="button" class="close" data-dismiss="modal">&times;</button>
+				<h4><span class="glyphicon glyphicon-lock"></span> Login</h4>
+				</div>
+				<div class="modal-body" style="padding:40px 50px;">
+				<form role="form">
+					<div class="form-group">
+					<label for="usrname"><span class="glyphicon glyphicon-user"></span> Username</label>
+					<input type="text" class="form-control" id="usrname" placeholder="Enter email">
+					</div>
+					<div class="form-group">
+					<label for="psw"><span class="glyphicon glyphicon-eye-open"></span> Password</label>
+					<input type="text" class="form-control" id="psw" placeholder="Enter password">
+					</div>
+					<div class="checkbox">
+					<label><input type="checkbox" value="" checked>Remember me</label>
+					</div>
+					<button type="submit" class="btn btn-success btn-block"><span class="glyphicon glyphicon-off"></span> Login</button>
+				</form>
+				</div>
+				<div class="modal-footer">
+				<button type="submit" class="btn btn-danger btn-default pull-left" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span> Cancel</button>
+				<p>Not a member? <a href="#">Sign Up</a></p>
+				<p>Forgot <a href="#">Password?</a></p>
+				</div>
+			</div>
+			
+			</div>
 		</div>
 	</body>
 </html>

@@ -308,6 +308,16 @@ table.trades td:hover {
   text-align: center;
 }
 
+.modal-header, h4, .close {
+    background-color: #5cb85c;
+    color:white !important;
+    text-align: center;
+    font-size: 30px;
+  }
+  .modal-footer {
+    background-color: #f9f9f9;
+  }
+
 /* color palette */
 .lossCell {background-color:  #FF5858; }
 .gainCell {background-color:  #6AE05E; }
