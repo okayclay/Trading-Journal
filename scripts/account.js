@@ -23,9 +23,9 @@ export async function grabAccountData()
 
 async function grabALLTransactions()
 {
-	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/transactions/?from=2024-06-22T00:11:53.871960883Z', {
+	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/transactions/idrange?from=1069&to=2089', {
 	  headers: {
-		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
+		'Authorization': 'Bearer 7e4b43a75b75bf66f602df6c4f97315d-f4b947ecc6f1750130a91c07bc9c56ef'
 	  }
 	})
   .then(response => {
@@ -36,7 +36,8 @@ async function grabALLTransactions()
 	}
   })
   .then(data => {
-	loopThroughAllTransactions(data);
+	console.log("Loop through these transactions: %s", data);
+	loopThroughAllTransactions(data.transactions);	//loop through all transactions
   })
   .catch(error => {
 	// Handle any errors here
@@ -46,7 +47,7 @@ async function grabALLTransactions()
 
 function loopThroughAllTransactions(data)
 {
-	data.pages.forEach(function(item) 
+	data.forEach(function(item) 
 	{
 		grabSpecificTransactionPage(item);
 	});
@@ -56,7 +57,7 @@ function grabSpecificTransactionPage(page)
 {
 	fetch(page, {
 	  headers: {
-		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
+		'Authorization': 'Bearer 7e4b43a75b75bf66f602df6c4f97315d-f4b947ecc6f1750130a91c07bc9c56ef'
 	  }
 	})
   .then(response => {
@@ -80,7 +81,7 @@ function GrabAccountInformation()
 {
 	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/', {
 	  headers: {
-		'Authorization': 'Bearer 82ee27471b816c6e08171a0085fc4c30-64edd7e625e10df5609a60b8b7018d8f'
+		'Authorization': 'Bearer 7e4b43a75b75bf66f602df6c4f97315d-f4b947ecc6f1750130a91c07bc9c56ef'
 	  }
 	})
   .then(response => {
