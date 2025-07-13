@@ -92,7 +92,7 @@ function buildTradeHistoryTable()
 	let rowNum = 0;
 	var table = document.getElementById("log");
     // Create table rows
-    for (const object of accountScript.oandaAccount.trades) //loop through trades
+    for (const object of accountScript.accountInfo.trades) //loop through trades
 	{	
 		if(object.realizedPL == 0)
 			continue;
@@ -235,7 +235,7 @@ function buildSummaryTable()
 	let index = 0;
 	
     // Create table rows
-    for (const object of accountScript.oandaAccount.symbols) //loop through trades
+    for (const object of accountScript.accountInfo.symbols) //loop through trades
 	{	   
 		let totalWon = 0
 		var row = table.insertRow(0);	//add a row
@@ -245,72 +245,72 @@ function buildSummaryTable()
 		 	switch(i)
 		 	{
 		 		case 11: 
-				cell.innerHTML = accountScript.oandaAccount.symbols[index].name; 
+				cell.innerHTML = accountScript.accountInfo.symbols[index].name; 
 				cell.style.width = "10.5%";
 				break;
 
 				case 10: 
-				cell.innerHTML = accountScript.oandaAccount.symbols[index].longsTotal;
+				cell.innerHTML = accountScript.accountInfo.symbols[index].longsTotal;
 				cell.style.width = "8%";
 				break;
 
 				case 9: 
-				cell.innerHTML = accountScript.oandaAccount.symbols[index].longPips; 
-				colorizeText(cell, accountScript.oandaAccount.symbols[index].longPips);
+				cell.innerHTML = accountScript.accountInfo.symbols[index].longPips; 
+				colorizeText(cell, accountScript.accountInfo.symbols[index].longPips);
 				cell.style.width = "6%";
 				break;
 
 				case 8: 
-				cell.innerHTML = formatAsCurrency(accountScript.oandaAccount.symbols[index].longsProfit); 
-				colorizeText(cell, accountScript.oandaAccount.symbols[index].longsProfit);
+				cell.innerHTML = formatAsCurrency(accountScript.accountInfo.symbols[index].longsProfit); 
+				colorizeText(cell, accountScript.accountInfo.symbols[index].longsProfit);
 				cell.style.width = "10%";
 				break;
 
 				case 7: 
-				cell.innerHTML = accountScript.oandaAccount.symbols[index].shortsTotal;
+				cell.innerHTML = accountScript.accountInfo.symbols[index].shortsTotal;
 				cell.style.width = "8%";
 				break;
 
 				case 6: 
-				cell.innerHTML = accountScript.oandaAccount.symbols[index].shortPips; 
-				colorizeText(cell, accountScript.oandaAccount.symbols[index].shortPips);
+				cell.innerHTML = accountScript.accountInfo.symbols[index].shortPips; 
+				colorizeText(cell, accountScript.accountInfo.symbols[index].shortPips);
 				cell.style.width = "6%";
 				break;
 
 				case 5:
-				cell.innerHTML = formatAsCurrency(accountScript.oandaAccount.symbols[index].shortsProfit); 
-				colorizeText(cell, accountScript.oandaAccount.symbols[index].shortsProfit);
+				cell.innerHTML = formatAsCurrency(accountScript.accountInfo.symbols[index].shortsProfit); 
+				colorizeText(cell, accountScript.accountInfo.symbols[index].shortsProfit);
 				cell.style.width = "10%";
 				break;
 
 				case 4: 
-				cell.innerHTML = accountScript.oandaAccount.symbols[index].totalTrades;
+				cell.innerHTML = accountScript.accountInfo.symbols[index].totalTrades;
 				cell.style.width = "8%"; 
 				break;
 
 				case 3: 
-				let pips = accountScript.oandaAccount.symbols[index].shortPips + accountScript.oandaAccount.symbols[index].longPips;
+				let pips = accountScript.accountInfo.symbols[index].shortPips + accountScript.accountInfo.symbols[index].longPips;
 				cell.innerHTML = pips; 
 				colorizeText(cell, pips);
 				cell.style.width = "6%";
 				break;
 
 				case 2: 
-				let x = accountScript.oandaAccount.symbols[index].shortsProfit + accountScript.oandaAccount.symbols[index].longsProfit;
+				let x = accountScript.accountInfo.symbols[index].shortsProfit + accountScript.accountInfo.symbols[index].longsProfit;
 				cell.innerHTML = formatAsCurrency(x); 
 				colorizeText(cell, x);
 				cell.style.width = "9.75%";
 				break;
 
 				case 1:
-					let pb = Math.round((totalWon / accountScript.oandaAccount.symbols[index].totalTrades) * 100)
+					let pb = Math.round((totalWon / accountScript.accountInfo.symbols[index].totalTrades) * 100)
 					cell.innerHTML =  pb + "%"; 
 					colorizeLogCells(cell, pb);
 				break;
 				case 0: 
-					totalWon = (accountScript.oandaAccount.symbols[index].longsWon + accountScript.oandaAccount.symbols[index].shortsWon);
-					let loss = (accountScript.oandaAccount.symbols[index].totalTrades - totalWon);
-					let percent = Math.round((loss / accountScript.oandaAccount.symbols[index].totalTrades) * 100);
+					totalWon = (accountScript.accountInfo.symbols[index].longsWon + accountScript.accountInfo.symbols[index].shortsWon);
+					let loss = (accountScript.accountInfo.symbols[index].totalTrades - totalWon);
+					let percent = Math.round((loss / accountScript.accountInfo.symbols[index].totalTrades) * 100);
 					cell.innerHTML = percent + "%"; 
 					colorizeLogCells(cell, -percent);
 				break;
@@ -336,49 +336,49 @@ function populateStats()
 			case 7:	
 				cell.innerHTML = "Gain";
 				let gain = 0.0;	
-				gain = (accountScript.oandaAccount.basics.balance - accountScript.oandaAccount.initialBalance) / 1000.0;
+				gain = (accountScript.accountInfo.basics.balance - accountScript.accountInfo.initialBalance) / 1000.0;
 				info.innerHTML = gain.toFixed(2) + "%";
 				break;
 				
 			case 6:
 				cell.innerHTML = "Abs. Gain";
 				let x = 0.0;
-				x = accountScript.oandaAccount.Highest / 1000.0;
+				x = accountScript.accountInfo.Highest / 1000.0;
 				info.innerHTML = x.toFixed(2) + "%";	
 				colorizeText(info, x);
 				break;
 				
 			case 5: 
 				cell.innerHTML = "Balance";
-				info.innerHTML = formatAsCurrency(accountScript.oandaAccount.basics.balance);
+				info.innerHTML = formatAsCurrency(accountScript.accountInfo.basics.balance);
 				break;
 				
 			case 4:
 				cell.innerHTML = "Highest";
-				info.innerHTML = formatAsCurrency(accountScript.oandaAccount.Highest);
-				colorizeText(info, accountScript.oandaAccount.Highest);
+				info.innerHTML = formatAsCurrency(accountScript.accountInfo.Highest);
+				colorizeText(info, accountScript.accountInfo.Highest);
 				break;
 
 			case 3:
 				cell.innerHTML = "Profit";
-				info.innerHTML = formatAsCurrency(accountScript.oandaAccount.basics.pl);
-				colorizeText(info, accountScript.oandaAccount.basics.pl);
+				info.innerHTML = formatAsCurrency(accountScript.accountInfo.basics.pl);
+				colorizeText(info, accountScript.accountInfo.basics.pl);
 				break;
 				
 			case 2:
 				cell.innerHTML = "Interest";
-				info.innerHTML = formatAsCurrency(accountScript.oandaAccount.basics.financing);
-				colorizeText(info, accountScript.oandaAccount.basics.financing);
+				info.innerHTML = formatAsCurrency(accountScript.accountInfo.basics.financing);
+				colorizeText(info, accountScript.accountInfo.basics.financing);
 				break;
 				
 			case 1:
 				cell.innerHTML = "Deposits";
-				info.innerHTML = formatAsCurrency(accountScript.oandaAccount.deposits);
+				info.innerHTML = formatAsCurrency(accountScript.accountInfo.deposits);
 				break;
 				
 			case 0:
 				cell.innerHTML = "Withdrawals";
-				info.innerHTML = formatAsCurrency(accountScript.oandaAccount.withdrawals);
+				info.innerHTML = formatAsCurrency(accountScript.accountInfo.withdrawals);
 				break;
 					
 			default: 	break;
@@ -402,46 +402,46 @@ function populateTradesTable()
 		{
 			case 0:	
 			   var cell1 = row.insertCell(1);
-			   cell1.innerHTML = accountScript.oandaAccount.totalTrades;   
+			   cell1.innerHTML = accountScript.accountInfo.totalTrades;   
 			   
 			   var cell2 = row.insertCell(3);
 			   cell2.innerHTML = accountScript.getLongsWon();
 				   
 			   var cell3 = row.insertCell(5);
-			   cell3.innerHTML = formatAsCurrency(accountScript.oandaAccount.bestProfit);
-			   colorizeText(cell3, accountScript.oandaAccount.bestProfit);
+			   cell3.innerHTML = formatAsCurrency(accountScript.accountInfo.bestProfit);
+			   colorizeText(cell3, accountScript.accountInfo.bestProfit);
 			break;
 
 			case 1:
 				var cell1 = row.insertCell(1);
-				cell1.innerHTML = convertDuration( accountScript.oandaAccount.totalTradeDuration / accountScript.oandaAccount.totalTrades );
+				cell1.innerHTML = convertDuration( accountScript.accountInfo.totalTradeDuration / accountScript.accountInfo.totalTrades );
 
 				var cell2 = row.insertCell(3);
 				cell2.innerHTML = accountScript.getShortsWon();
 
 				var cell3 = row.insertCell(5);
-				cell3.innerHTML = formatAsCurrency(accountScript.oandaAccount.worstLoss);
-				colorizeText(cell3, accountScript.oandaAccount.worstLoss);
+				cell3.innerHTML = formatAsCurrency(accountScript.accountInfo.worstLoss);
+				colorizeText(cell3, accountScript.accountInfo.worstLoss);
 				break;
 
 			case 2:
 				var cell1 = row.insertCell(1);
 
-				let x = accountScript.oandaAccount.totalProfits / accountScript.oandaAccount.totalTrades;
+				let x = accountScript.accountInfo.totalProfits / accountScript.accountInfo.totalTrades;
 				cell1.innerHTML = formatAsCurrency(x);
 				colorizeText(cell1, x);
 
 				var cell2 = row.insertCell(3);
-				cell2.innerHTML = accountScript.oandaAccount.mostPips;
+				cell2.innerHTML = accountScript.accountInfo.mostPips;
 
 				var cell3 = row.insertCell(5);
-				cell3.innerHTML = accountScript.oandaAccount.worstPips;
+				cell3.innerHTML = accountScript.accountInfo.worstPips;
 				break;
 
 			case 3:
 				var cell1 = row.insertCell(1);
 
-				let y = accountScript.oandaAccount.totalLosses / accountScript.oandaAccount.totalTrades;
+				let y = accountScript.accountInfo.totalLosses / accountScript.accountInfo.totalTrades;
 				cell1.innerHTML = formatAsCurrency(y);
 				colorizeText(cell1, y);
 				break;

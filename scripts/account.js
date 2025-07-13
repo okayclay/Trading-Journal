@@ -36,7 +36,7 @@ async function grabALLTransactions()
 	}
   })
   .then(data => {
-	console.log("Loop through these transactions: %s", data);
+	//console.log(data);
 	loopThroughAllTransactions(data.transactions);	//loop through all transactions
   })
   .catch(error => {
@@ -49,7 +49,8 @@ function loopThroughAllTransactions(data)
 {
 	data.forEach(function(item) 
 	{
-		grabSpecificTransactionPage(item);
+		//grabSpecificTransactionPage(item);
+	  filterTransactionTypes(item);
 	});
 }
 
@@ -68,7 +69,7 @@ function grabSpecificTransactionPage(page)
 	}
   })
   .then(data => {
-	  findHighest(data.transactions);
+	//  findHighest(data.transactions);
 	  filterTransactionTypes(data.transactions);
   })
   .catch(error => {
@@ -100,10 +101,10 @@ function GrabAccountInformation()
   });
 }
 
-function filterTransactionTypes(data)
+function filterTransactionTypes(trade)
 {
-	for (const trade of data) //loop through trades
-	{
+	//for (const trade of data) //loop through trades
+	//{
 		switch(trade.type)
 		{
 			case "ORDER_FILL": 		saveTrades(trade); 		break;
@@ -112,7 +113,7 @@ function filterTransactionTypes(data)
 			case "TAKE_PROFIT_ORDER": populateTP(trade); 	break;
 			default:										break;
 		}
-	}
+	//}
 }
 
 function setAccountVariables()
