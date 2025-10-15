@@ -1,11 +1,12 @@
 import './navbar.css'
+import logo from './assets/Final-Logo.png'
 
 export default function Navbar()
 {
   return (
     <>
       <ul>
-        <li><a href="#home">Home</a></li>
+        <li><a href="#home"><img src={logo}></img></a></li>
         <li><a href="#news">News</a></li>
         <li class="dropdown">
           <a href="javascript:void(0)" className="dropbtn">Dropdown</a>
@@ -15,11 +16,6 @@ export default function Navbar()
             <a href="#">Link 3</a>
           </div>
         </li>
-        <div class="search-container">
-            <form>
-                <button type="submit"><i class="fas fa-search"></i><span class="text">Search</span></button>
-            </form>
-        </div>
     </ul>
     </>
   )
