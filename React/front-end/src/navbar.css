@@ -28,7 +28,8 @@ li a, .dropbtn {
 }
 
 li a:hover, .dropdown:hover .dropbtn {
-  background-color: red;
+  background-color: #76489D;
+  color:black;
 }
 
 li.dropdown {
@@ -52,8 +53,18 @@ li.dropdown {
   text-align: left;
 }
 
-.dropdown-content a:hover {background-color: #f1f1f1;}
+.dropdown-content a:hover {background-color: #966EB8;}
 
 .dropdown:hover .dropdown-content {
   display: block;
 }
+
+@media screen and (max-width: 600px) {
+  ul li {float: none;}
+}
+
+/*color palette
+Dark purple - #481A70 
+Hover purple - #76489D
+In between above & below - #966EB8
+Light purple - #BFA1D8 */
