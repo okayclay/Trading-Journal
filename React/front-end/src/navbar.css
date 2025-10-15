@@ -1,18 +1,11 @@
-body {
-  margin: 0;
-  padding: 0;
-}
-
-h2, p {
-  margin: 10px;
-}
-
 ul {
   list-style-type: none;
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-color: #38444d;
+  background-color: black;
+  position:sticky;
+  top:0;
 }
 
 li {
@@ -23,45 +16,18 @@ li a, .dropbtn {
   display: inline-block;
   color: white;
   text-align: center;
-  padding: 14px 16px;
+  padding: 2px 10px;
   text-decoration: none;
 }
 
-li a:hover, .dropdown:hover .dropbtn {
-  background-color: #76489D;
+li a:hover{
+  background-color: #6B6B6B;
   color:black;
 }
 
-li.dropdown {
-  display: inline-block;
-}
-
-.dropdown-content {
-  display: none;
-  position: absolute;
-  background-color: #f9f9f9;
-  min-width: 160px;
-  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-  z-index: 1;
-}
-
-.dropdown-content a {
-  color: black;
-  padding: 12px 16px;
-  text-decoration: none;
-  display: block;
-  text-align: left;
-}
-
-.dropdown-content a:hover {background-color: #966EB8;}
-
-.dropdown:hover .dropdown-content {
-  display: block;
-}
-
 img {
-  width: 75px; /* Sets a fixed width of 300 pixels */
-  height: 60px; /* Sets a fixed height of 200 pixels */
+  width: 53px; /* Sets a fixed width of 300 pixels */
+  height: 53px; /* Sets a fixed height of 200 pixels */
 }
 
 @media screen and (max-width: 600px) {
@@ -69,6 +35,8 @@ img {
 }
 
 /*color palette
+Plum - #0F0419
+Gray - #6B6B6B
 Dark purple - #481A70 
 Hover purple - #76489D
 In between above & below - #966EB8
