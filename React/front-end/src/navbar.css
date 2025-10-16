@@ -28,6 +28,12 @@ li a:hover{
 img {
   width: 53px; /* Sets a fixed width of 300 pixels */
   height: 53px; /* Sets a fixed height of 200 pixels */
+  pointer-events: all;
+}
+
+img:hover{
+  cursor: pointer;
+  background-color: #6B6B6B;
 }
 
 @media screen and (max-width: 600px) {
