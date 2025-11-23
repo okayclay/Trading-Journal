@@ -23,9 +23,9 @@ export async function grabAccountData()
 
 async function grabALLTransactions()
 {
-	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/transactions/idrange?from=1069&to=2089', {
+	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/transactions/', {
 	  headers: {
-		'Authorization': 'Bearer 7e4b43a75b75bf66f602df6c4f97315d-f4b947ecc6f1750130a91c07bc9c56ef'
+		'Authorization': 'Bearer c8b1ae8fa4d258655b73971aa65d46f6-68660daf0f498286407b14045fa952f7'
 	  }
 	})
   .then(response => {
@@ -37,7 +37,7 @@ async function grabALLTransactions()
   })
   .then(data => {
 	//console.log(data);
-	loopThroughAllTransactions(data.transactions);	//loop through all transactions
+	loopThroughAllTransactions(data.pages);	//loop through all transactions
   })
   .catch(error => {
 	// Handle any errors here
@@ -49,8 +49,8 @@ function loopThroughAllTransactions(data)
 {
 	data.forEach(function(item) 
 	{
-		//grabSpecificTransactionPage(item);
-	  filterTransactionTypes(item);
+		grabSpecificTransactionPage(item);
+		//filterTransactionTypes(item);
 	});
 }
 
@@ -58,7 +58,7 @@ function grabSpecificTransactionPage(page)
 {
 	fetch(page, {
 	  headers: {
-		'Authorization': 'Bearer 7e4b43a75b75bf66f602df6c4f97315d-f4b947ecc6f1750130a91c07bc9c56ef'
+		'Authorization': 'Bearer c8b1ae8fa4d258655b73971aa65d46f6-68660daf0f498286407b14045fa952f7'
 	  }
 	})
   .then(response => {
@@ -82,7 +82,7 @@ function GrabAccountInformation()
 {
 	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/', {
 	  headers: {
-		'Authorization': 'Bearer 7e4b43a75b75bf66f602df6c4f97315d-f4b947ecc6f1750130a91c07bc9c56ef'
+		'Authorization': 'Bearer c8b1ae8fa4d258655b73971aa65d46f6-68660daf0f498286407b14045fa952f7'
 	  }
 	})
   .then(response => {
@@ -101,10 +101,10 @@ function GrabAccountInformation()
   });
 }
 
-function filterTransactionTypes(trade)
+function filterTransactionTypes(data)
 {
-	//for (const trade of data) //loop through trades
-	//{
+	for (const trade of data) //loop through trades
+	{
 		switch(trade.type)
 		{
 			case "ORDER_FILL": 		saveTrades(trade); 		break;
@@ -113,7 +113,7 @@ function filterTransactionTypes(trade)
 			case "TAKE_PROFIT_ORDER": populateTP(trade); 	break;
 			default:										break;
 		}
-	//}
+	}
 }
 
 function setAccountVariables()
