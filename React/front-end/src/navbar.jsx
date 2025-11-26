@@ -1,6 +1,5 @@
 import './navbar.css'
 import logo from './assets/Final-Logo.png';
-import {Alert} from 'react-native';
 
 function openPopup() 
 {
