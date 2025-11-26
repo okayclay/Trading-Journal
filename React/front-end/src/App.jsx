@@ -10,7 +10,7 @@ import Dashboard from './pages/Dashboard'
 import CreateAccountPage from './pages/CreateAccountPage'
 
 const routes = [{
-  path: '/',
+  path: '/home',
   element: <HomePage/>,
   errorElement: <NotFoundPage/>
 },

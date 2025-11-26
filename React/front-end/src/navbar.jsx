@@ -2,6 +2,7 @@ import './styles/navbar.css';
 import logo from './assets/Final-Logo.png';
 import LogInIcon from './assets/LogIn.png';
 import LogOutIcon from './assets/LogOut.png';
+import {Link, useNavigate} from "react-router-dom";
 
 function openPopup() 
 {
@@ -26,8 +27,8 @@ export default function Navbar()
   return (
     <>
       <ul>
-        <li><a href="#home"><img src={logo}></img></a></li>
-        <li className='right-aligned-item'><img src={LogInIcon} onClick={openPopup}></img></li>
+        <li><a href="/home"><img src={logo}></img></a></li>
+        <li className='right-aligned-item'><a href="/login"><img src={LogInIcon}></img></a></li>
     </ul>
     </>
   )
