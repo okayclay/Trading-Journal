@@ -1,5 +1,7 @@
-import './navbar.css'
+import './styles/navbar.css';
 import logo from './assets/Final-Logo.png';
+import LogInIcon from './assets/LogIn.png';
+import LogOutIcon from './assets/LogOut.png';
 
 function openPopup() 
 {
@@ -25,10 +27,7 @@ export default function Navbar()
     <>
       <ul>
         <li><a href="#home"><img src={logo}></img></a></li>
-        <button
-          text="Login"
-          onClick={() => Alert.alert('Login Button pressed')}/>
-        {/* <li><img src={OandaLogo} onClick={openPopup}></img></li> */}
+        <li className='right-aligned-item'><img src={LogInIcon} onClick={openPopup}></img></li>
     </ul>
     </>
   )
