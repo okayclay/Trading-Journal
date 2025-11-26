@@ -1,6 +1,7 @@
 import {useState} from "react";
 import {Link, useNavigate} from "react-router-dom";
 import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+import '../styles/Pages.css'
 
 export default function LoginPage()
 {
@@ -10,14 +11,12 @@ export default function LoginPage()
     const auth = getAuth();
     const [error, setError] = useState('');
 
-    const navigateToDashboard = ();
-
     async function logIn()
     {
         try
         {
             await signInWithEmailAndPassword(auth, email, password);
-            navigate('/dashboard')
+            navigate('/dashboard');
         }
         catch(e)
         {
@@ -30,9 +29,9 @@ export default function LoginPage()
         <h1>Login Page</h1>
         {error && <p>{error}</p>}
         <input type="text" placeholder="Your email"
-            value={email}
+            value={email} className="my_input"
             onChange={e => setEmail(e.target.value)}/>
-        <input type="text" placeholder="Ypur password" type="password"
+        <input placeholder="Your password" type="password"
             value={password}
             onChange={e => setPassword(e.target.value)}/>
         <button text="Login" onClick={logIn}/>

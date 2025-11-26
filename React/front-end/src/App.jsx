@@ -5,6 +5,8 @@ import HomePage from './pages/HomePage'
 import AccountPage from './pages/AccountPage'
 import NotFoundPage from './pages/NotFoundPage'
 import Navbar from './navbar'
+import loginPage from './pages/loginPage'
+import Dashboard from './pages/Dashboard'
 
 const routes = [{
   path: '/',
@@ -14,6 +16,14 @@ const routes = [{
 {
   path: '/account',
   element: <AccountPage/>
+},
+{
+  path: '/login',
+  element: <loginPage/>
+},
+{
+  path: '/dashboard',
+  element: <Dashboard/>
 }]
 
 const router = createBrowserRouter(routes);
