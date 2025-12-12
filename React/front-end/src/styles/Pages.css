@@ -9,14 +9,59 @@ h1 {
 }
 
 .my-input {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  font-size: 16px;
-  width: 100%;
+  background-color: #76489D;
+  color: black;
+  border: 2px solid #481A70;
+  margin-right: 10px;
 }
 
+/* Change the color on focus */
 .my-input:focus {
-  border-color: blue;
-  box-shadow: 0 0 5px rgba(0, 0, 255, 0.5);
+  background-color: white;
+  border-color: green;
+  outline: none; /* Removes the default browser outline */
 }
+
+/* Change the placeholder color */
+.my-input::placeholder {
+  color: white;
+}
+
+.my-button {
+  background-color: #76489D ; /* Purple background */
+  border: none;
+  color: white; /* White text */
+  padding: 10px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.my-button:hover {
+  background-color: #481A70;
+}
+
+/* Styles all anchor tags in your application */
+a {
+  color: black; /* Your desired link color */
+  text-decoration: none; /* Optional: removes the default underline */
+  margin:7px;
+}
+
+/* Style for when the user hovers over a link */
+a:hover {
+  color: #76489D; /* Color on hover */
+  text-decoration: underline; /* Optional: adds underline on hover */
+}
+
+/* Style for visited links */
+a:visited {
+  color: #481A70; /* Color for visited links */
+}
+
+/* Color palette: 
+Logo color: #76489D 
+But darker: 481A70*/

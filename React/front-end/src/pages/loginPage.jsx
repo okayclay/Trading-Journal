@@ -29,12 +29,12 @@ export default function LoginPage()
         <h1>Login Page</h1>
         {error && <p>{error}</p>}
         <input type="text" placeholder="Your email"
-            value={email} className="my_input"
+            value={email} className="my-input"
             onChange={e => setEmail(e.target.value)}/>
         <input placeholder="Your password" type="password"
-            value={password}
+            value={password}  className="my-input"
             onChange={e => setPassword(e.target.value)}/>
-        <button text="Login" onClick={logIn}/>
+        <button text="Login" onClick={logIn} className="my-button"/>
         <Link to='/create-account'>Create an Account</Link>
         </>
     )
