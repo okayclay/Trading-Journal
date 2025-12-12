@@ -34,7 +34,7 @@ export default function LoginPage()
         <input placeholder="Your password" type="password"
             value={password}  className="my-input"
             onChange={e => setPassword(e.target.value)}/>
-        <button text="Login" onClick={logIn} className="my-button"/>
+        <button onClick={logIn} className="my-button">Log In</button>
         <Link to='/create-account'>Create an Account</Link>
         </>
     )
