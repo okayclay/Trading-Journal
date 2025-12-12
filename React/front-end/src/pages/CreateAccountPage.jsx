@@ -36,15 +36,15 @@ export default function CreateAccountPage()
         <h1>Create Account</h1>
         {error && <p>{error}</p>}
         <input type="text" placeholder="Your email"
-            value={email} className="my_input"
+            value={email} className="my-input"
             onChange={e => setEmail(e.target.value)}/>
         <input placeholder="Your password" type="password"
-            value={password}
+            value={password} className="my-input"
             onChange={e => setPassword(e.target.value)}/>
         <input placeholder="Confirm password" type="password"
-            value={confirmPassword}
+            value={confirmPassword} className="my-input"
             onChange={e => setConfirmPassword(e.target.value)}/>
-        <button text="Create Account" onClick={createAccount}/>
+        <button onClick={createAccount} className="my-button">Create Account</button>
         <Link to='/login'>Log In</Link>
         </>
     )
