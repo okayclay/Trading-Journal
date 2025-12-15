@@ -2,7 +2,9 @@ import './styles/navbar.css';
 import logo from './assets/Final-Logo.png';
 import LogInIcon from './assets/LogIn.png';
 import LogOutIcon from './assets/LogOut.png';
-import {Link, useNavigate} from "react-router-dom";
+import {getAuth, signOut} from "firebase/auth";
+import useUser from './useUser.js';
+import {useNavigate} from "react-router-dom";
 
 function openPopup() 
 {
@@ -22,13 +24,39 @@ function openPopup()
   }
 }
 
+async function logOut()
+{
+  const auth = getAuth();
+  signOut(auth).then(() => 
+  {
+    // Sign-out successful.
+    console.log('User signed out!'); //
+  }).catch((error) => {
+    // An error happened.
+    console.error('Sign Out Error', error); //
+  });
+}
+
 export default function Navbar()
 {
+  const {isloading, user} = useUser();
+
   return (
     <>
       <ul>
         <li><a href="/home"><img src={logo}></img></a></li>
-        <li className='right-aligned-item'><a href="/login"><img src={LogInIcon}></img></a></li>
+        {isloading ? <li>Loading...</li> : (
+          <>      
+          {user && (
+            <li><p>Logged in as {user.email}</p></li>
+          )}
+          <li className='right-aligned-item'>
+            { user
+            ? <a href="/home" onClick={logOut}><img src={LogOutIcon}></img></a>
+            : <a href="/login"><img src={LogInIcon}></img></a>}
+            </li>
+          </>     
+        )}
     </ul>
     </>
   )
