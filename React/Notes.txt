@@ -1,1 +1,2 @@
 Start front-end: npm run dev
+Start server: npx nodemon src/server.js
