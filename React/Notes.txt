@@ -1,2 +1,4 @@
 Start front-end: npm run dev
 Start server: npx nodemon src/server.js
+
+We've moved to expo, use: npx expo start
