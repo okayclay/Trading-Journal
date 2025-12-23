@@ -13,5 +13,5 @@
     "**/*.tsx",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
-  ]
+, "components/Pages/TestPage.js", "components/Pages/DetailsPage.js", "components/Pages/Home.js", "components/Pages/Home.js"  ]
 }
