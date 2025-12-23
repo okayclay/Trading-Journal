@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { Pressable, Text, View, StyleSheet, Image } from 'react-native';
-import logo from '../assets/Final-Logo.png';
+import React, { useState } from "react";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import logo from "../../assets/images/Final-Logo.png";
 
 const MyHoverableItem = ({ id, msg }) => {
   const [isHovered, setIsHovered] = useState(false);
@@ -9,40 +9,65 @@ const MyHoverableItem = ({ id, msg }) => {
     <Pressable
       onHoverIn={() => setIsHovered(true)}
       onHoverOut={() => setIsHovered(false)}
-      style={({ pressed }) => [ 
-        styles.button, 
+      style={({ pressed }) => [
+        styles.button,
         isHovered && styles.buttonHovered,
         pressed && styles.buttonPressed,
-        ]}>
+      ]}
+    >
       <Text style={styles.text}>{msg}</Text>
     </Pressable>
   );
 };
 
 const App = () => {
-  return (        
-  <React.Fragment>
-      <View style={[styles.container,{flexDirection: 'column',},]}>
-        <View style={{flex: 1, alignItems:"space-between", flexDirection:'row'}}>
+  return (
+    <React.Fragment>
+      <View style={[styles.container, { flexDirection: "column" }]}>
+        <View
+          style={{ flex: 1, alignItems: "space-between", flexDirection: "row" }}
+        >
           <Image style={styles.logo} source={logo} />
           <Text style={styles.title}>Trading Journal</Text>
         </View>
       </View>
-    <View style={[styles.container, { flexDirection: 'row', marginTop: -550},]}>
-      <View style={[styles.box, {flex:1, backgroundColor: 'lightgray', justifyContent:'center',}]}>
-        <MyHoverableItem msg={"Stats"}/>
+      <View
+        style={[styles.container, { flexDirection: "row", marginTop: -550 }]}
+      >
+        <View
+          style={[
+            styles.box,
+            { flex: 1, backgroundColor: "lightgray", justifyContent: "center" },
+          ]}
+        >
+          <MyHoverableItem msg={"Stats"} />
+        </View>
+        <View
+          style={[
+            styles.box,
+            { flex: 1, backgroundColor: "lightgray", justifyContent: "center" },
+          ]}
+        >
+          <MyHoverableItem msg={"Trades"} />
+        </View>
+        <View
+          style={[
+            styles.box,
+            { flex: 1, backgroundColor: "lightgray", justifyContent: "center" },
+          ]}
+        >
+          <MyHoverableItem msg={"Summary"} />
+        </View>
+        <View
+          style={[
+            styles.box,
+            { flex: 1, backgroundColor: "lightgray", justifyContent: "center" },
+          ]}
+        >
+          <MyHoverableItem msg={"Trade History"} />
+        </View>
       </View>
-      <View style={[styles.box, {flex:1, backgroundColor: 'lightgray', justifyContent:'center',}]}>
-        <MyHoverableItem msg={"Trades"}/>
-      </View>
-      <View style={[styles.box, {flex: 1, backgroundColor: 'lightgray', justifyContent:'center',}]}>
-        <MyHoverableItem msg={"Summary"}/>
-      </View>
-      <View style={[styles.box, {flex: 1, backgroundColor: 'lightgray', justifyContent:'center',}]}>
-        <MyHoverableItem msg={"Trade History"}/>
-      </View>
-    </View>
-  </React.Fragment>
+    </React.Fragment>
   );
 };
 
@@ -56,14 +81,14 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   buttonHovered: {
-    backgroundColor: 'gray',
+    backgroundColor: "gray",
   },
   buttonPressed: {
     opacity: 0.7,
   },
   text: {
     fontSize: 16,
-    textAlign: 'center',
+    textAlign: "center",
   },
   box: {
     width: 50,
@@ -75,10 +100,10 @@ const styles = StyleSheet.create({
     height: 50,
   },
   title: {
-    fontSize: '16',
-    fontWeight: 'bold',
-    display: 'flex',
-    color:"black",
+    fontSize: "16",
+    fontWeight: "bold",
+    display: "flex",
+    color: "black",
     margin: 30,
   },
 });

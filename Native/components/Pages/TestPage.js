@@ -1,6 +1,5 @@
-import React, {useState, useEffect} from 'react';
-import {SafeAreaView, View, Text, ScrollView, StyleSheet} from 'react-native';
-import Constants from 'expo-constants';
+import React, { useEffect, useState } from 'react';
+import { SafeAreaView, ScrollView, Text } from 'react-native';
 
 export default function App()
 {
