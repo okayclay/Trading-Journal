@@ -1,9 +1,11 @@
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import { Image, Modal, Pressable, StyleSheet, Text, View } from "react-native";
 
 import logo from "../../assets/images/Final-Logo.png";
 import LogInIcon from "../../assets/images/LogIn-black.png";
 
 const Flex = ({ navigation }) => {
+  const [showModal, setShowModal] = useState(false);
   return (
     <View style={[styles.container, { flexDirection: "column" }]}>
       <View
@@ -11,10 +13,32 @@ const Flex = ({ navigation }) => {
       >
         <Image style={styles.logo} source={logo} />
         <Text style={styles.title}>Trading Journal</Text>
-        <Pressable onPress={() => navigation.navigate("LogIn Page")}>
+        <Pressable onPress={() => setShowModal(true)}>
           <Image style={styles.logo} source={LogInIcon} />
         </Pressable>
       </View>
+      {showModal ? (
+        <View style={{ flex: 1, backgroundColor: "white" }}>
+          <Modal
+            animationType="slide"
+            transparent={true}
+            visible={showModal}
+            onRequestClose={() => {
+              setShowModal(!showModal);
+            }}
+          >
+            <View style={styles.modalView}>
+              <Text style={styles.modalText}>Hello World!</Text>
+              <Pressable
+                style={[styles.button, styles.buttonClose]}
+                onPress={() => setShowModal(false)}
+              >
+                <Text style={styles.textStyle}>Hide Modal</Text>
+              </Pressable>
+            </View>
+          </Modal>
+        </View>
+      ) : null}
       <View style={{ flex: 9, backgroundColor: "white" }}></View>
     </View>
   );
@@ -41,6 +65,30 @@ const styles = StyleSheet.create({
     height: 65,
     width: 65,
     margin: 15,
+  },
+  modalView: {
+    margin: 20,
+    backgroundColor: "white",
+    borderRadius: 20,
+    padding: 35,
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+  },
+  modalText: {
+    marginBottom: 15,
+    textAlign: "center",
+  },
+  buttonClose: {
+    backgroundColor: "#2196F3",
+  },
+  textStyle: {
+    color: "white",
+    fontWeight: "bold",
+    textAlign: "center",
   },
 });
 
