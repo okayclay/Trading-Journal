@@ -1,7 +1,7 @@
-import { Button, Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
 import logo from "../../assets/images/Final-Logo.png";
-import oandaLogo from "../../assets/images/oanda-logo.png";
+import LogInIcon from "../../assets/images/LogIn-black.png";
 
 const Flex = ({ navigation }) => {
   return (
@@ -11,26 +11,11 @@ const Flex = ({ navigation }) => {
       >
         <Image style={styles.logo} source={logo} />
         <Text style={styles.title}>Trading Journal</Text>
-      </View>
-      <View
-        style={{ flex: 1, alignItems: "space-between", flexDirection: "row" }}
-      >
-        <Pressable
-          onPress={() => {
-            navigation.navigate("Details Page");
-            // testFunction();
-          }}
-        >
-          <Image style={styles.image} source={oandaLogo} />
+        <Pressable onPress={() => navigation.navigate("LogIn Page")}>
+          <Image style={styles.logo} source={LogInIcon} />
         </Pressable>
-        <Button
-          onPress={navigation.navigate("Test Page")}
-          title="Tester"
-          color="#841584"
-          accessibilityLabel="Learn more about this purple button"
-        />
       </View>
-      <View style={{ flex: 6, backgroundColor: "white" }}></View>
+      <View style={{ flex: 9, backgroundColor: "white" }}></View>
     </View>
   );
 };
