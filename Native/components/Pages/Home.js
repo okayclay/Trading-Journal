@@ -18,7 +18,7 @@ const Flex = ({ navigation }) => {
         </Pressable>
       </View>
       {showModal ? (
-        <View style={{ flex: 1, backgroundColor: "white" }}>
+        <View>
           <Modal
             animationType="slide"
             transparent={true}
@@ -67,11 +67,13 @@ const styles = StyleSheet.create({
     margin: 15,
   },
   modalView: {
+    flex: 8,
+    justifyContent: "center",
+    alignItems: "center",
     margin: 20,
     backgroundColor: "white",
     borderRadius: 20,
     padding: 35,
-    alignItems: "center",
     shadowColor: "#000",
     shadowOffset: {
       width: 0,
@@ -84,6 +86,9 @@ const styles = StyleSheet.create({
   },
   buttonClose: {
     backgroundColor: "#2196F3",
+    borderColor: "black",
+    borderWidth: 1,
+    padding: 10,
   },
   textStyle: {
     color: "white",
