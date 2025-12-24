@@ -1,11 +1,48 @@
 import { useState } from "react";
-import { Image, Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  Button,
+  Image,
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 
 import logo from "../../assets/images/Final-Logo.png";
 import LogInIcon from "../../assets/images/LogIn-black.png";
 
 const Flex = ({ navigation }) => {
   const [showModal, setShowModal] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [errors, setErrors] = useState({});
+
+  const validateForm = () => {
+    let formErrors = {};
+    if (!email || !/\S+@\S+\.\S+/.test(email)) {
+      formErrors.email = "Valid email is required";
+    }
+    if (!password) {
+      formErrors.password = "Password is required";
+    }
+    return formErrors;
+  };
+  const handleSubmit = () => {
+    const formErrors = validateForm();
+    if (Object.keys(formErrors).length === 0) {
+      Alert.alert("Form Submitted!", `Email: ${email}, Password: ${password}`);
+      showModal(false); // Close modal on success
+      setPassword("");
+      setEmail("");
+      setErrors({});
+    } else {
+      setErrors(formErrors);
+    }
+  };
+
+  //UI
   return (
     <View style={[styles.container, { flexDirection: "column" }]}>
       <View
@@ -24,17 +61,37 @@ const Flex = ({ navigation }) => {
             transparent={true}
             visible={showModal}
             onRequestClose={() => {
-              setShowModal(!showModal);
+              setShowModal(false);
             }}
           >
             <View style={styles.modalView}>
-              <Text style={styles.modalText}>Hello World!</Text>
-              <Pressable
-                style={[styles.button, styles.buttonClose]}
+              <Text style={styles.modalTitle}>Fill in log in information</Text>
+              <TextInput
+                style={styles.input}
+                placeholder="Your email"
+                value={email}
+                onChangeText={(e) => setEmail(e.target.value)}
+                keyboardType="email-address"
+              />
+              {errors.email && (
+                <Text style={styles.errorText}>{errors.email}</Text>
+              )}
+              <TextInput
+                style={styles.input}
+                placeholder="Your password"
+                value={password}
+                onChangeText={(e) => setPassword(e.target.value)}
+                keyboardType="password"
+              />
+              {errors.email && (
+                <Text style={styles.errorText}>{errors.email}</Text>
+              )}
+              <Button title="Submit" onPress={handleSubmit} />
+              <Button
+                title="Close"
                 onPress={() => setShowModal(false)}
-              >
-                <Text style={styles.textStyle}>Hide Modal</Text>
-              </Pressable>
+                color="red"
+              />
             </View>
           </Modal>
         </View>
@@ -60,6 +117,10 @@ const styles = StyleSheet.create({
     display: "flex",
     color: "black",
     margin: 30,
+  },
+  modalTitle: {
+    fontSize: 18,
+    marginBottom: 10,
   },
   image: {
     height: 65,
@@ -94,6 +155,10 @@ const styles = StyleSheet.create({
     color: "white",
     fontWeight: "bold",
     textAlign: "center",
+  },
+  errorText: {
+    color: "red",
+    marginBottom: 10,
   },
 });
 
