@@ -48,11 +48,14 @@ const Flex = ({ navigation }) => {
         setPassword("");
         setEmail("");
         setErrors({});
+        console.log("Form Submitted", { email, password });
       } catch (e) {
         setErrors(e.message);
+        console.log(e.message);
       }
     } else {
       setErrors(formErrors);
+      console.log("Validation Failed", formErrors);
     }
   };
 
@@ -101,7 +104,7 @@ const Flex = ({ navigation }) => {
               {errors.email && (
                 <Text style={styles.errorText}>{errors.email}</Text>
               )}
-              <TouchableOpacity style={styles.button}>
+              <TouchableOpacity style={styles.button} onPress={handleSubmit}>
                 <Text style={styles.buttonText}>Submit</Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -193,7 +196,7 @@ const styles = StyleSheet.create({
   inputStyle: {
     backgroundColor: "gray",
     borderWidth: 2,
-    borderColor: "light gray",
+    borderColor: "lightgray",
     marginBottom: 3,
   },
 });
