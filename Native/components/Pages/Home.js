@@ -1,15 +1,18 @@
 import { useState } from "react";
 import {
-  Button,
+  Alert,
   Image,
   Modal,
   Pressable,
   StyleSheet,
   Text,
   TextInput,
+  TouchableOpacity,
   View,
 } from "react-native";
 
+import { Link } from "expo-router";
+import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import logo from "../../assets/images/Final-Logo.png";
 import LogInIcon from "../../assets/images/LogIn-black.png";
 
@@ -18,6 +21,7 @@ const Flex = ({ navigation }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
+  const auth = getAuth();
 
   const validateForm = () => {
     let formErrors = {};
@@ -29,14 +33,24 @@ const Flex = ({ navigation }) => {
     }
     return formErrors;
   };
-  const handleSubmit = () => {
+
+  const handleSubmit = async () => {
     const formErrors = validateForm();
     if (Object.keys(formErrors).length === 0) {
-      Alert.alert("Form Submitted!", `Email: ${email}, Password: ${password}`);
-      showModal(false); // Close modal on success
-      setPassword("");
-      setEmail("");
-      setErrors({});
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+
+        Alert.alert(
+          "Form Submitted!",
+          `Email: ${email}, Password: ${password}`
+        );
+        showModal(false); // Close modal on success
+        setPassword("");
+        setEmail("");
+        setErrors({});
+      } catch (e) {
+        setErrors(e.message);
+      }
     } else {
       setErrors(formErrors);
     }
@@ -67,31 +81,36 @@ const Flex = ({ navigation }) => {
             <View style={styles.modalView}>
               <Text style={styles.modalTitle}>Fill in log in information</Text>
               <TextInput
-                style={styles.input}
-                placeholder="Your email"
+                placeholder="Enter email"
                 value={email}
-                onChangeText={(e) => setEmail(e.target.value)}
+                onChangeText={setEmail}
                 keyboardType="email-address"
+                style={styles.inputStyle}
               />
               {errors.email && (
                 <Text style={styles.errorText}>{errors.email}</Text>
               )}
               <TextInput
-                style={styles.input}
-                placeholder="Your password"
+                placeholder="Enter password"
                 value={password}
-                onChangeText={(e) => setPassword(e.target.value)}
+                onChangeText={setPassword}
                 keyboardType="password"
+                style={styles.inputStyle}
+                secureTextEntry={true}
               />
               {errors.email && (
                 <Text style={styles.errorText}>{errors.email}</Text>
               )}
-              <Button title="Submit" onPress={handleSubmit} />
-              <Button
-                title="Close"
+              <TouchableOpacity style={styles.button}>
+                <Text style={styles.buttonText}>Submit</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.button}
                 onPress={() => setShowModal(false)}
-                color="red"
-              />
+              >
+                <Text style={styles.buttonText}>Close</Text>
+              </TouchableOpacity>
+              <Link href="/create-account">Create an Account</Link>
             </View>
           </Modal>
         </View>
@@ -121,6 +140,8 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 18,
     marginBottom: 10,
+    color: "white",
+    fontFamily: "PlayfairDisplay-Black.ttf",
   },
   image: {
     height: 65,
@@ -128,11 +149,11 @@ const styles = StyleSheet.create({
     margin: 15,
   },
   modalView: {
-    flex: 8,
+    flex: 1,
     justifyContent: "center",
     alignItems: "center",
     margin: 20,
-    backgroundColor: "white",
+    backgroundColor: "rgba(0, 0, 0, 0.75)",
     borderRadius: 20,
     padding: 35,
     shadowColor: "#000",
@@ -159,6 +180,21 @@ const styles = StyleSheet.create({
   errorText: {
     color: "red",
     marginBottom: 10,
+  },
+  button: {
+    backgroundColor: "#76489D",
+    padding: 10,
+    marginBottom: 5,
+    borderRadius: 5,
+  },
+  buttonText: {
+    color: "white",
+  },
+  inputStyle: {
+    backgroundColor: "gray",
+    borderWidth: 2,
+    borderColor: "light gray",
+    marginBottom: 3,
   },
 });
 

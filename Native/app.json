@@ -8,13 +8,17 @@
     "scheme": "native",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
-"splash": {
+    "splash": {
       "image": "./assets/images/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.kcsolutionsllc.TradingJournal",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -24,7 +28,8 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.kcsolutionsllc.TradingJournal"
     },
     "web": {
       "output": "single",
@@ -43,11 +48,34 @@
             "backgroundColor": "#000000"
           }
         }
+      ],
+      [
+        "expo-font",
+        {
+          "PlayfairDisplay-Black": "./assets/fonts/PlayfairDisplay-Black.ttf",
+          "PlayfairDisplay-Bold": "./assets/fonts/PlayfairDisplay-Bold.ttf",
+          "PlayfairDisplay-Regular": "./assets/fonts/PlayfairDisplay-Regular.ttf",
+          "PlayfairDisplay-Italic": "./assets/fonts/PlayfairDisplay-Italic.ttf",
+          "PlayfairDisplay-BoldItalic": "./assets/fonts/PlayfairDisplay-BoldItalic.ttf",
+          "PlayfairDisplay-SemiBold": "./assets/fonts/PlayfairDisplay-SemiBold.ttf",
+          "PlayfairDisplay-SemiBoldItalic": "./assets/fonts/PlayfairDisplay-SemiBoldItalic.ttf",
+          "PlayfairDisplay-BlackItalic": "./assets/fonts/PlayfairDisplay-BlackItalic.ttf",
+          "PlayfairDaisplay-Medium": "./assets/fonts/PlayfairDisplay-Medium.ttf",
+          "PlayfairDisplay-MediumItalic": "./assets/fonts/PlayfairDisplay-MediumItalic.ttf",
+          "PlayfairDaisplay-ExtraBold": "./assets/fonts/PlayfairDisplay-ExtraBold.ttf",
+          "PlayfairDisplay-ExtraBoldItalic": "./assets/fonts/PlayfairDisplay-ExtraBoldItalic.ttf"
+        }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "5c6ef122-8ba7-4b20-bb87-18b8c452b1b1"
+      }
     }
   }
 }
