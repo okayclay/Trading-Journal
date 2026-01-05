@@ -12,8 +12,8 @@ import {
 } from "react-native";
 
 import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
-import logo from "../../assets/images/Final-Logo.png";
-import LogInIcon from "../../assets/images/LogIn-black.png";
+import logo from "../assets/images/Final-Logo.png";
+import LogInIcon from "../assets/images/LogIn-black.png";
 
 const Flex = () => {
   const [showModal, setShowModal] = useState(false);

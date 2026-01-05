@@ -11,6 +11,8 @@ export const unstable_settings = {
   anchor: '(tabs)',
 };
 
+SplashScreen.preventAutoHideAsync();
+
 export default function RootLayout() {
   const colorScheme = useColorScheme();
 
@@ -40,6 +42,8 @@ export default function RootLayout() {
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+        <Stack.Screen name="not-found" options={{ title: 'Not Found' }} />
+        <Stack.Screen name="dashboard" options={{ title: 'Dashboard' }} />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>
