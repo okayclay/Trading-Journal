@@ -11,12 +11,11 @@ import {
   View,
 } from "react-native";
 
-import { Link } from "expo-router";
 import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import logo from "../../assets/images/Final-Logo.png";
 import LogInIcon from "../../assets/images/LogIn-black.png";
 
-const Flex = ({ navigation }) => {
+const Flex = () => {
   const [showModal, setShowModal] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -113,7 +112,9 @@ const Flex = ({ navigation }) => {
               >
                 <Text style={styles.buttonText}>Close</Text>
               </TouchableOpacity>
-              <Link href="/create-account">Create an Account</Link>
+              <Pressable>
+                <Text>Create an Account</Text>
+              </Pressable>
             </View>
           </Modal>
         </View>
@@ -135,16 +136,16 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: "16",
-    fontWeight: "bold",
     display: "flex",
     color: "black",
     margin: 30,
+    fontFamily: "Bold",
   },
   modalTitle: {
     fontSize: 18,
     marginBottom: 10,
     color: "white",
-    fontFamily: "PlayfairDisplay-Black.ttf",
+    fontFamily: "Regular",
   },
   image: {
     height: 65,
@@ -168,6 +169,7 @@ const styles = StyleSheet.create({
   modalText: {
     marginBottom: 15,
     textAlign: "center",
+    fontFamily: "Regular",
   },
   buttonClose: {
     backgroundColor: "#2196F3",
@@ -177,12 +179,13 @@ const styles = StyleSheet.create({
   },
   textStyle: {
     color: "white",
-    fontWeight: "bold",
+    fontFamily: "Bold",
     textAlign: "center",
   },
   errorText: {
     color: "red",
     marginBottom: 10,
+    fontFamily: "BoldItalic",
   },
   button: {
     backgroundColor: "#76489D",
@@ -191,7 +194,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   buttonText: {
-    color: "white",
+    fontFamily: "Regular",
   },
   inputStyle: {
     backgroundColor: "gray",
