@@ -21,6 +21,8 @@ const Flex = () => {
   const [password, setPassword] = useState("");
   const [errors, setErrors] = useState({});
   const auth = getAuth();
+  const [createAccount, setCreateAccount] = useState(false);
+  const [confirmPassword, setConfirmPassword] = useState("");
 
   const validateForm = () => {
     let formErrors = {};
@@ -55,6 +57,27 @@ const Flex = () => {
     } else {
       setErrors(formErrors);
       console.log("Validation Failed", formErrors);
+    }
+  };
+
+  const handleCreateAccount = async () => {
+    if (password !== confirmPassword) {
+      setErrors("Passwords do not match");
+      return;
+    }
+
+    try {
+      await createUserWithEmailAndPassword(auth, email, password);
+
+      showModal(false); // Close modal on success
+      setPassword("");
+      setEmail("");
+      setErrors({});
+      console.log("Account Created", { email, password });
+
+      navigate("/dashboard");
+    } catch (e) {
+      setErrors(e.message);
     }
   };
 
@@ -103,18 +126,44 @@ const Flex = () => {
               {errors.email && (
                 <Text style={styles.errorText}>{errors.email}</Text>
               )}
-              <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-                <Text style={styles.buttonText}>Submit</Text>
-              </TouchableOpacity>
+              {createAccount && (
+                <TextInput
+                  placeholder="Confirm password"
+                  value={confirmPassword}
+                  onChangeText={setConfirmPassword}
+                  keyboardType="password"
+                  style={styles.inputStyle}
+                  secureTextEntry={true}
+                />
+              )}
+              {!createAccount && ( //not creating an account, logging in
+                <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+                  <Text style={styles.buttonText}>Submit</Text>
+                </TouchableOpacity>
+              )}
+              {createAccount && ( //for creaing an account
+                <TouchableOpacity
+                  style={styles.button}
+                  onPress={handleCreateAccount}
+                >
+                  <Text style={styles.buttonText}>Create Account</Text>
+                </TouchableOpacity>
+              )}
               <TouchableOpacity
                 style={styles.button}
                 onPress={() => setShowModal(false)}
               >
                 <Text style={styles.buttonText}>Close</Text>
               </TouchableOpacity>
-              <Pressable>
-                <Text>Create an Account</Text>
-              </Pressable>
+              {!createAccount ? (
+                <Pressable onPress={() => setCreateAccount(!createAccount)}>
+                  <Text>Create an Account</Text>
+                </Pressable>
+              ) : (
+                <Pressable onPress={() => setCreateAccount(!createAccount)}>
+                  <Text>Already have an account? Log in</Text>
+                </Pressable>
+              )}
             </View>
           </Modal>
         </View>
