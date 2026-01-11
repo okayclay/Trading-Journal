@@ -40,6 +40,13 @@ img {
 	height:500px;
 	object-fit: contain;
 }
+
+.linkIMG{
+  width: 42px;
+  height: 42px;
+  margin: 0 8px;
+}
+
 * {
   box-sizing: border-box;
 }
