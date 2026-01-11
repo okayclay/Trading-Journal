@@ -136,6 +136,7 @@ body {
   display: table;
   clear: both;
 }
+
 /* Table 
 
 tr == row
@@ -175,8 +176,7 @@ table.stats {
     border-collapse: collapse;
 }
 
-table.stats th
-{
+table.stats th{
     border: none;
     padding: 8px;
     text-align: center;
@@ -190,6 +190,7 @@ table.stats td {
     padding: 8px;
     text-align: center;
 }
+
 table.stats tr:hover {
 	font-weight: bold
 }
@@ -201,11 +202,10 @@ table.trades {
     border-collapse: collapse;
 }
 
-table.trades th
-{
-    border: none;
-    padding: 8px;
-    text-align: center;
+table.trades th{
+  border: none;
+  padding: 8px;
+  text-align: center;
 	background-color: transparent;
 	color: black;
 	font-weight: normal;
@@ -320,10 +320,11 @@ table.trades td:hover {
     color:white !important;
     text-align: center;
     font-size: 30px;
-  }
-  .modal-footer {
-    background-color: #f9f9f9;
-  }
+}
+
+.modal-footer {
+  background-color: #f9f9f9;
+}
 
 /* color palette */
 .lossCell {background-color:  #FF5858; }
