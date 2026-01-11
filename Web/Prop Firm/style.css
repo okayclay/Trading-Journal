@@ -6,13 +6,12 @@
   align-content: center;
   overflow-y: auto;
   overflow-x: hidden;
-  background-color: DodgerBlue;
   margin-left: auto; /* Equal left margin */
   margin-right: auto; /* Equal right margin */
 }
 
 .container div {
-  background-color: #f1f1f1;
+  background-color: dodgerblue;
   width: 100px;
   margin: 5px;
   text-align: center;  
@@ -23,6 +22,19 @@
   width: 42px;
   height: 42px;
   margin: 0 8px;
+}
+
+.navBtn
+{
+  width: 72px;
+  height: 60px;
+  margin: 0 8px;
+}
+
+.navBtn:hover
+{
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add a subtle shadow */
 }
 
 /* Header/Blog Title */
