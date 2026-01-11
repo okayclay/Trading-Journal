@@ -1,20 +1,22 @@
-.parent {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    grid-template-rows: repeat(6, 1fr);
-    grid-column-gap: 10px;
-    grid-row-gap: 10px;
+.container {
+  display: flex;
+  height: 80%;
+  width: 100%;
+  flex-wrap: wrap;
+  align-content: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: DodgerBlue;
+  margin-left: auto; /* Equal left margin */
+  margin-right: auto; /* Equal right margin */
 }
 
-.leftMenu {
-  background-color: lightblue;
-  /* Starts at the first row line and ends at the last row line (-1) */
-  grid-row: 1 / -1;
-}
-
-.other-element {
-  background-color: lightgreen;
-  padding: 10px;
+.container div {
+  background-color: #f1f1f1;
+  width: 100px;
+  margin: 5px;
+  text-align: center;  
+  font-size: 30px;
 }
 
 .linkIMG{
