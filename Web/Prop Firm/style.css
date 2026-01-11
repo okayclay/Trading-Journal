@@ -6,6 +6,17 @@
     grid-row-gap: 10px;
 }
 
+.leftMenu {
+  background-color: lightblue;
+  /* Starts at the first row line and ends at the last row line (-1) */
+  grid-row: 1 / -1;
+}
+
+.other-element {
+  background-color: lightgreen;
+  padding: 10px;
+}
+
 .linkIMG{
   width: 42px;
   height: 42px;
