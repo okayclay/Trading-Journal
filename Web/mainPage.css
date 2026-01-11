@@ -42,6 +42,45 @@ img.avatar {
   border-radius: 50%;
 }
 
+.linkIMG{
+  width: 42px;
+  height: 42px;
+  margin: 0 8px;
+}
+
+/* Style the top navigation bar */
+.topnav {
+  width: 100%;
+  overflow: hidden;
+  background-color: #333;
+}
+
+/* Style the topnav links */
+.topnav a {
+  float: left;
+  display: block;
+  color: #f2f2f2;
+  text-align: center;
+  padding: 14px 4px;
+  text-decoration: none;
+}
+
+/* Change color on hover */
+.topnav a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+/* selected link */
+.topnav a:active {
+  color: blue;
+}
+
+/* visited link */
+.topnav a:visited {
+  color: green;
+}
+
 .container {
   padding: 16px;
 }
