@@ -25,7 +25,6 @@ async function grabALLTransactions()
 {
 	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/transactions/', {
 	  headers: {
-		'Authorization': 'Bearer c8b1ae8fa4d258655b73971aa65d46f6-68660daf0f498286407b14045fa952f7'
 	  }
 	})
   .then(response => {
@@ -58,7 +57,6 @@ function grabSpecificTransactionPage(page)
 {
 	fetch(page, {
 	  headers: {
-		'Authorization': 'Bearer c8b1ae8fa4d258655b73971aa65d46f6-68660daf0f498286407b14045fa952f7'
 	  }
 	})
   .then(response => {
@@ -82,7 +80,6 @@ function GrabAccountInformation()
 {
 	fetch('https://api-fxpractice.oanda.com/v3/accounts/101-001-26119648-001/', {
 	  headers: {
-		'Authorization': 'Bearer c8b1ae8fa4d258655b73971aa65d46f6-68660daf0f498286407b14045fa952f7'
 	  }
 	})
   .then(response => {
